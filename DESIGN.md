@@ -346,7 +346,7 @@ Soft Ink aside (metric conversion, "mains × crosses", "tip / middle / shaft").
 - **Do** use the width axis of Archivo for hierarchy, tabular numerals for specs.
 
 ### Don't:
-- **Don't** show brand logos, wordmarks or string stencils anywhere; names are plain text.
+- **Don't** show brand logos, wordmarks or string stencils anywhere; names are plain text. (A model may carry its own model name on the throat, `paint.lettering`; the site adds none.)
 - **Don't** add an accent colour, a dark mode painted by category, or neon tennis-ball yellow.
 - **Don't** put racquets in cards, boxes or shadowed tiles.
 - **Don't** add eyebrow labels above headings or a second motion effect that competes with

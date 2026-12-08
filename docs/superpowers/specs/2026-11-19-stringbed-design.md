@@ -38,7 +38,11 @@ string pattern, and colourway.
 ## Anti-goals
 
 - **Brand logos, wordmarks and string stencils.** The repo is public. Shapes and colourways
-  are reproduced; trademarks are not. Model names are used only as labels.
+  are reproduced; trademarks are not. Model names are used only as labels. Owner's exception
+  (2026-12-08): `paint.lettering` sets a racquet's model name up the throat arms, in letterforms
+  drawn in `src/core/lettering.ts` (no font, no maker artwork), as fine stripes on the front of the
+  right arm and the back of the left; the Pure Aero 2026 frames say "AERO". Maker logos and maker
+  names stay out.
 - **Hand-edited meshes.** If a `.glb` cannot be regenerated from its data file, the
   customization and style plans both break.
 - **Intricate detail.** Individual grommet holes, real string weave, paint text and decals

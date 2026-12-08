@@ -12,7 +12,11 @@ Start here, in this order:
 
 Rules that are easy to break by accident:
 
-- No brand logos, wordmarks or string stencils in any asset or on the site.
+- No brand logos, wordmarks or string stencils in any asset or on the site. One exception, the
+  owner's (2026-12-08): a spec may set `paint.lettering` to put its *model* name up the throat arms
+  in our own letterforms (`src/core/lettering.ts`; the Pure Aero 2026 frames say "AERO"). Still out:
+  maker logos, maker names, any real typeface or artwork, string stencils. Do not widen this to
+  another racquet or another word without the owner asking.
 - Never hand-edit files in `assets/`. They are generated from `racquets/**/*.json` and
   `strings/**/*.json` (and the spool, from `src/core/spool.ts`).
 - Part names and the coordinate convention in the design doc are a public contract.

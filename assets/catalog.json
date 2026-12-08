@@ -44,8 +44,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-aero-junior-25-2026.glb",
-          "bytes": 124860,
-          "triangles": 21269
+          "bytes": 130108,
+          "triangles": 21793
         }
       },
       "lineage": "babolat-pure-aero",
@@ -130,8 +130,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-aero-junior-26-2026.glb",
-          "bytes": 128280,
-          "triangles": 21269
+          "bytes": 133648,
+          "triangles": 21813
         }
       },
       "lineage": "babolat-pure-aero",
@@ -1539,8 +1539,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-100.glb",
-          "bytes": 131244,
-          "triangles": 21681
+          "bytes": 136920,
+          "triangles": 22269
         }
       },
       "lineage": "babolat-pure-aero",
@@ -1877,8 +1877,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-98-2026.glb",
-          "bytes": 130648,
-          "triangles": 21573
+          "bytes": 136340,
+          "triangles": 22173
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2006,8 +2006,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-junior-25-2026.glb",
-          "bytes": 126708,
-          "triangles": 21149
+          "bytes": 132012,
+          "triangles": 21673
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2134,8 +2134,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-junior-26-2026.glb",
-          "bytes": 130112,
-          "triangles": 21561
+          "bytes": 135480,
+          "triangles": 22105
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2263,8 +2263,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-lite-2026.glb",
-          "bytes": 131256,
-          "triangles": 21681
+          "bytes": 136932,
+          "triangles": 22269
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2391,8 +2391,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-plus-2026.glb",
-          "bytes": 131876,
-          "triangles": 21743
+          "bytes": 137652,
+          "triangles": 22355
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2734,8 +2734,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-super-lite-2026.glb",
-          "bytes": 131268,
-          "triangles": 21681
+          "bytes": 136944,
+          "triangles": 22269
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2864,8 +2864,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-team-2026.glb",
-          "bytes": 131256,
-          "triangles": 21681
+          "bytes": 136932,
+          "triangles": 22269
         }
       },
       "lineage": "babolat-pure-aero",
@@ -18356,7 +18356,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-aero-junior-25-2026.glb",
-      "bytes": 124860
+      "bytes": 130108
     },
     {
       "id": "babolat-aero-junior-26",
@@ -18386,7 +18386,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-aero-junior-26-2026.glb",
-      "bytes": 128280
+      "bytes": 133648
     },
     {
       "id": "babolat-b-fly-19-2023",
@@ -18881,7 +18881,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-100.glb",
-      "bytes": 131244
+      "bytes": 136920
     },
     {
       "id": "babolat-pure-aero-100-2018",
@@ -18941,7 +18941,7 @@
       "colourwayName": "Grey/Yellow",
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-98-2026.glb",
-      "bytes": 130648
+      "bytes": 136340
     },
     {
       "id": "babolat-pure-aero-junior-25-2019gen",
@@ -18986,7 +18986,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-junior-25-2026.glb",
-      "bytes": 126708
+      "bytes": 132012
     },
     {
       "id": "babolat-pure-aero-junior-26-2019gen",
@@ -19031,7 +19031,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-junior-26-2026.glb",
-      "bytes": 130112
+      "bytes": 135480
     },
     {
       "id": "babolat-pure-aero-lite-2018",
@@ -19076,7 +19076,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-lite-2026.glb",
-      "bytes": 131256
+      "bytes": 136932
     },
     {
       "id": "babolat-pure-aero-plus-2019gen",
@@ -19121,7 +19121,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-plus-2026.glb",
-      "bytes": 131876
+      "bytes": 137652
     },
     {
       "id": "babolat-pure-aero-rafa-2021",
@@ -19226,7 +19226,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-super-lite-2026.glb",
-      "bytes": 131268
+      "bytes": 136944
     },
     {
       "id": "babolat-pure-aero-team-2018",
@@ -19271,7 +19271,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-team-2026.glb",
-      "bytes": 131256
+      "bytes": 136932
     },
     {
       "id": "babolat-pure-aero-tour-2019",

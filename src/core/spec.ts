@@ -114,6 +114,12 @@ export interface RacquetSpec {
     // `bridge: false` leaves the bridge out of a zone that runs across the throat junction. Default: in.
     zones: Array<{ from: number; to: number; color: HexColor; blend?: number; faces?: BeamFace[]; side?: RacquetSide; bridge?: false }>;
     pattern?: { type: 'camo'; color: HexColor; scale: number; seed: number };
+    /**
+     * The model name in dotted capitals up the throat arms (`core/lettering.ts`). The owner's one
+     * exception to the no-wordmarks rule: a model name only (never a maker's name or logo), in our
+     * own letterforms, and only the letters that module draws.
+     */
+    lettering?: { text: string; color: HexColor };
   };
   parts: {
     grip: { color: HexColor };
@@ -190,6 +196,10 @@ const paintSchema = z
     zones: z.array(zone),
     pattern: z
       .object({ type: z.literal('camo'), color: hex, scale: z.number().positive(), seed: z.number().int() })
+      .strict()
+      .optional(),
+    lettering: z
+      .object({ text: z.string().regex(/^[AERO]{1,6}$/, 'lettering is drawn for the letters A, E, R and O only'), color: hex })
       .strict()
       .optional(),
   })

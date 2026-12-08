@@ -2,6 +2,7 @@ import type * as THREE from 'three';
 import { buildFrame } from './frame';
 import { buildButtCap, buildCollar, buildGrip } from './handle';
 import { computeLayout } from './layout';
+import { applyLettering } from './lettering';
 import { applyPaint } from './paint';
 import { HOOP_RADIAL } from './section';
 import type { Finish, HexColor, RacquetSpec } from './spec';
@@ -40,6 +41,7 @@ export function buildRacquet(spec: RacquetSpec): RacquetModel {
 
   const frame = buildFrame(spec, layout);
   applyPaint(frame, spec.paint);
+  applyLettering(frame, spec, layout);
 
   // The grommets geometry has a `color` attribute when the spec has o-ports or the part follows
   // the frame paint. That attribute already holds the final colour, so the surface colour is white

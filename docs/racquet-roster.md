@@ -22,12 +22,15 @@ Paint zones can target single faces (`faces`: outer, inner, front, back) and the
 can be a channel (`parts.grommets.channel`), so these differences can be modelled.
 Example (Babolat Pure Aero 2026): the inner edge is slate, yellow only inside the two bands;
 the bands wrap the face and outer edge with the dark grommet channel running through them; a
-thin yellow line runs under the bridge; the throat-arm yellow is lettering, so it is left out.
+thin yellow line runs under the bridge; the throat-arm yellow is lettering (see below).
 Rechecked 2026-12-08 against the six TW product photos (BPAR26-1 to -6) once the fine model showed
 the trim: the head is a darker blue-grey from the tip down to about 3 o'clock; the bumper, the side
 grommet strips and the collar are black; the grommets in the bumper's piece (every main's top and the
 top few crosses, and the strip seen in the bumper's channel) and the six centre mains' holes on the
-bridge are neon yellow. Still left out: the lettering and logos, the printed spec list inside the
+bridge are neon yellow. The big "AERO" up the throat arm is now on the model (owner's exception to the no-wordmarks rule,
+2026-12-08: `paint.lettering`, in our own letterforms and as fine stripes, not the printed dots;
+one arm on each face, a guess from the one face photographed; not on the Carlitos Juniors, whose
+own graphics were not checked). Still left out: the maker's logo and name, the small "PURE", the printed spec list inside the
 hoop, the dot texture on the upper head, and two small yellow ticks on the bridge's face.
 
 **Generations.** A new generation is a new frame: its own spec file (a frame family), with its

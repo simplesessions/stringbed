@@ -66,7 +66,11 @@
           "outer"
         ]
       }
-    ]
+    ],
+    "lettering": {
+      "text": "AERO",
+      "color": "#d2f53a"
+    }
   },
   "parts": {
     "grip": {
@@ -148,7 +152,11 @@
             "color": "#d2f53a",
             "bridge": false
           }
-        ]
+        ],
+        "lettering": {
+          "text": "AERO",
+          "color": "#d2f53a"
+        }
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Pure_Aero_98_2026/descpageRCBAB-BPA98R.html"
@@ -305,6 +313,37 @@
         ],
         "unstrungWeightG": 165
       },
+      "paint": {
+        "base": "#55626a",
+        "finish": "gloss",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#3c4850",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_19_Junior/descpageRCBAB-BCJR19.html"
       ]
@@ -326,6 +365,37 @@
           19
         ],
         "unstrungWeightG": 180
+      },
+      "paint": {
+        "base": "#55626a",
+        "finish": "gloss",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#3c4850",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_21_Junior/descpageRCBAB-BCJR21.html"
@@ -349,6 +419,37 @@
         ],
         "unstrungWeightG": 200
       },
+      "paint": {
+        "base": "#55626a",
+        "finish": "gloss",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#3c4850",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_23_Junior/descpageRCBAB-BCJR23.html"
       ]
@@ -371,6 +472,37 @@
         ],
         "unstrungWeightG": 230
       },
+      "paint": {
+        "base": "#55626a",
+        "finish": "gloss",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#3c4850",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_25_Junior/descpageRCBAB-BCJR25.html"
       ]
@@ -392,6 +524,37 @@
           20
         ],
         "unstrungWeightG": 240
+      },
+      "paint": {
+        "base": "#55626a",
+        "finish": "gloss",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#3c4850",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_26_Junior/descpageRCBAB-BCJR26.html"
