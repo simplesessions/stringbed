@@ -194,7 +194,39 @@
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Clash_100_Pro_v3/descpageRCWILSON-CL1P3V.html"
       ],
-      "colourway": "Black/Red"
+      "colourway": "Black/Red",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100_Pro_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-clash-108-v3-2025",
@@ -215,7 +247,39 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Clash_108_v3/descpageRCWILSON-CL183V.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_108_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-clash-100l-v3-2025",
@@ -236,7 +300,71 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Clash_100L_v3/descpageRCWILSON-CL1L3V.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100L_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     }
-  ]
+  ],
+  "stringing": {
+    "mainsStart": "throat",
+    "mainsSkip": [
+      "7H",
+      "9H",
+      "7T",
+      "9T"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "6T"
+      ],
+      "crossesStart": "7H",
+      "crossesTieOff": [
+        "5H",
+        "8T"
+      ]
+    },
+    "onePiece": {
+      "mainsTieOff": [
+        "6T"
+      ],
+      "crossesStart": "7T",
+      "crossesTieOff": [
+        "5H"
+      ]
+    },
+    "source": {
+      "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100_StringingInstructions.pdf",
+      "by": "maker"
+    }
+  }
 }

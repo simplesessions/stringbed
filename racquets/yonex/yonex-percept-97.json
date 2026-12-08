@@ -116,7 +116,30 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_Percept_100/descpageRCYONEX-PERC.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "7T",
+          "9H",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-97d-2023",
@@ -138,7 +161,30 @@
       },
       "sources": [
         "https://tennisexpress.com/blogs/news/yonex-percept-tennis-racquets-midnight-navy"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H",
+          "10H",
+          "10T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "9T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "10T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-97h-2023",
@@ -160,7 +206,28 @@
       },
       "sources": [
         "https://tennisexpress.com/blogs/news/yonex-percept-tennis-racquets-midnight-navy"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-97l-2023",
@@ -181,7 +248,28 @@
       },
       "sources": [
         "https://tennisexpress.com/blogs/news/yonex-percept-tennis-racquets-midnight-navy"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-100d-2023",
@@ -225,7 +313,30 @@
       },
       "sources": [
         "https://tennisexpress.com/blogs/news/yonex-percept-tennis-racquets-midnight-navy"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "7T",
+          "9H",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-game-2025",
@@ -247,7 +358,30 @@
       },
       "sources": [
         "https://www.tennisnuts.com/shop/tennis/tennis-rackets/yonex/percept.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "7T",
+          "9H",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     }
   ],
   "variantLabel": "97",

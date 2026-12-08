@@ -172,7 +172,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_98_2025/descpageRCYONEX-EZ98BB.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-98-tour-2025",
@@ -193,7 +214,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_98_Tour_2025/descpageRCYONEX-TEZ98B.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-105-2025",
@@ -214,7 +256,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_105_2025/descpageRCYONEX-EZ105B.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-110-2025",
@@ -235,7 +298,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_110_2025/descpageRCYONEX-EZ110B.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-115-2025",
@@ -256,7 +340,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_115_2025/descpageRCYONEX-EZ115B.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-100-plus-2025",
@@ -277,7 +382,29 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_100_2025/descpageRCYONEX-LEZ10B.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-98-plus-2025",
@@ -298,7 +425,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_98_2025/descpageRCYONEX-LEZ98B.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-100-sl-2025",
@@ -319,7 +467,29 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_100_SL_2025/descpageRCYONEX-EZ1SLB.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-100l-2025",
@@ -340,7 +510,29 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_100L_2025/descpageRCYONEX-EZ1LBB.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-junior-26",
@@ -361,7 +553,29 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_26_Junior/descpageRCYONEX-EZOJ26.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-jr-25",
@@ -403,8 +617,52 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_EZONE_25_Junior/descpageRCYONEX-EZOJ25.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     }
   ],
-  "variantLabel": "100"
+  "variantLabel": "100",
+  "stringing": {
+    "mainsStart": "throat",
+    "mainsSkip": [
+      "8H",
+      "7T",
+      "9T"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "8T"
+      ],
+      "crossesStart": "8H",
+      "crossesTieOff": [
+        "6H",
+        "9T"
+      ]
+    },
+    "source": {
+      "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+      "by": "maker"
+    }
+  }
 }

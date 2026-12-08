@@ -94,9 +94,70 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Ultra_Pro_18x20_v4/descpageRCWILSON-WUPRO8.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "9T",
+          "8H",
+          "10H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "12T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "9T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/UltraPro%2818x20%29_2022.pdf",
+          "by": "maker"
+        }
+      }
     }
   ],
   "variantLabel": "16x19",
-  "lineage": "wilson-ultra-pro"
+  "lineage": "wilson-ultra-pro",
+  "stringing": {
+    "mainsStart": "throat",
+    "mainsSkip": [
+      "8T",
+      "8H"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "6T"
+      ],
+      "crossesStart": "8H",
+      "crossesTieOff": [
+        "5H",
+        "11T"
+      ]
+    },
+    "onePiece": {
+      "mainsTieOff": [
+        "6T"
+      ],
+      "crossesStart": "8T",
+      "crossesTieOff": [
+        "5H"
+      ]
+    },
+    "source": {
+      "url": "https://storage.googleapis.com/wilson-public/stringing/UltraPro%2816x19%29_2022.pdf",
+      "by": "maker"
+    }
+  }
 }

@@ -12773,7 +12773,37 @@
       },
       "lineage": "wilson-blade",
       "variantLabel": "100",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "9T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_100_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-100l-v10-2026",
@@ -12816,7 +12846,37 @@
       },
       "lineage": "wilson-blade",
       "variantLabel": "100L",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "9T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_100L_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-100ul-v10-2026",
@@ -12859,7 +12919,37 @@
       },
       "lineage": "wilson-blade",
       "variantLabel": "100UL",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "9T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_100UL_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-104-v10-2026",
@@ -12902,7 +12992,38 @@
       },
       "lineage": "wilson-blade",
       "variantLabel": "104",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "8T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_104_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-25-v10-2026",
@@ -13074,7 +13195,37 @@
           "id": "wilson-blade-25-v10-2026",
           "label": "Junior 25"
         }
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "5H",
+            "7T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_98_16x19_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-98-18x20-v10-2026",
@@ -13117,7 +13268,39 @@
       },
       "lineage": "wilson-blade",
       "variantLabel": "98 18x20",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "10H",
+          "8T",
+          "10T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "9T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "9T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_98_18x20_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-98s-v9",
@@ -13201,7 +13384,39 @@
       },
       "lineage": "wilson-blade",
       "variantLabel": "Pro 100",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "8T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Blade_v10_Pro_100_StringingInstructions_2026.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-pro-98-16x19-v10-2026",
@@ -13244,7 +13459,39 @@
       "lineage": "wilson-blade",
       "variantLabel": "Pro 98",
       "variantOf": "wilson-blade-98-v10",
-      "colourway": "Green"
+      "colourway": "Green",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260219_Blade_v10_Pro_98_16x19_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-blade-pro-98-18x20-v10-2026",
@@ -13287,7 +13534,38 @@
       },
       "lineage": "wilson-blade",
       "variantLabel": "Pro 98 18x20",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "10H",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "9T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/20260219_Blade_v10_Pro_98_18x20_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-burn-100ls-v6-2026",
@@ -13504,7 +13782,39 @@
             }
           }
         }
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-clash-100-pro-v3-2025",
@@ -13547,7 +13857,39 @@
       "lineage": "wilson-clash",
       "variantLabel": "100 Pro",
       "variantOf": "wilson-clash-100-v3",
-      "colourway": "Black/Red"
+      "colourway": "Black/Red",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100_Pro_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-clash-100l-v3-2025",
@@ -13589,7 +13931,39 @@
       },
       "lineage": "wilson-clash",
       "variantLabel": "100L",
-      "variantOf": "wilson-clash-100-v3"
+      "variantOf": "wilson-clash-100-v3",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100L_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-clash-108-v3-2025",
@@ -13631,7 +14005,39 @@
       },
       "lineage": "wilson-clash",
       "variantLabel": "108",
-      "variantOf": "wilson-clash-100-v3"
+      "variantOf": "wilson-clash-100-v3",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_108_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-clash-25-v2",
@@ -13732,7 +14138,37 @@
           "label": "100UL"
         }
       ],
-      "colourway": "Red"
+      "colourway": "Red",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-defyer-100l",
@@ -13774,7 +14210,37 @@
       },
       "lineage": "wilson-defyer",
       "variantLabel": "100L",
-      "variantOf": "wilson-defyer-100"
+      "variantOf": "wilson-defyer-100",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100L_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-defyer-100ul",
@@ -13816,7 +14282,37 @@
       },
       "lineage": "wilson-defyer",
       "variantLabel": "100UL",
-      "variantOf": "wilson-defyer-100"
+      "variantOf": "wilson-defyer-100",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100UL_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-defyer-98-pro",
@@ -13858,7 +14354,39 @@
       },
       "lineage": "wilson-defyer",
       "variantLabel": "98 Pro",
-      "variantOf": "wilson-defyer-100"
+      "variantOf": "wilson-defyer-100",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "8T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_98Pro_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-hyper-hammer-5-3-stretch-os",
@@ -13971,7 +14499,39 @@
             }
           }
         }
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7T",
+          "9T",
+          "7H",
+          "9H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_v14_97_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-pro-staff-97l-classic",
@@ -14014,7 +14574,39 @@
       "lineage": "wilson-pro-staff",
       "variantLabel": "97L Classic",
       "variantOf": "wilson-pro-staff-97-v14",
-      "colourway": "Classic"
+      "colourway": "Classic",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7T",
+          "9T",
+          "7H",
+          "9H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_Classic_97L_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-pro-staff-team-classic",
@@ -14057,7 +14649,39 @@
       "lineage": "wilson-pro-staff",
       "variantLabel": "Team Classic",
       "variantOf": "wilson-pro-staff-97-v14",
-      "colourway": "Classic"
+      "colourway": "Classic",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "6T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_Classic_Team_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-rf-01",
@@ -14099,7 +14723,39 @@
       },
       "lineage": "wilson-rf-01",
       "variantLabel": "RF 01",
-      "variantOf": "wilson-rf-01-pro"
+      "variantOf": "wilson-rf-01-pro",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/RF_01_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-rf-01-future",
@@ -14141,7 +14797,39 @@
       },
       "lineage": "wilson-rf-01",
       "variantLabel": "Future",
-      "variantOf": "wilson-rf-01-pro"
+      "variantOf": "wilson-rf-01-pro",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/RF_01_Future_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-rf-01-pro",
@@ -14197,7 +14885,39 @@
           "label": "Future"
         }
       ],
-      "colourway": "Black"
+      "colourway": "Black",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/RF_01_Pro_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-triad-five",
@@ -14364,7 +15084,37 @@
           "label": "Junior 25"
         }
       ],
-      "colourway": "Blue"
+      "colourway": "Blue",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-100l-v5-2025",
@@ -14406,7 +15156,37 @@
       },
       "lineage": "wilson-ultra",
       "variantLabel": "100L",
-      "variantOf": "wilson-ultra-100-v5-2025"
+      "variantOf": "wilson-ultra-100-v5-2025",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100L.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-100ul-v5-2025",
@@ -14448,7 +15228,37 @@
       },
       "lineage": "wilson-ultra",
       "variantLabel": "100UL",
-      "variantOf": "wilson-ultra-100-v5-2025"
+      "variantOf": "wilson-ultra-100-v5-2025",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100UL.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-111-v5-2025",
@@ -14490,7 +15300,39 @@
       },
       "lineage": "wilson-ultra",
       "variantLabel": "111",
-      "variantOf": "wilson-ultra-100-v5-2025"
+      "variantOf": "wilson-ultra-100-v5-2025",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_111.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-25-v5",
@@ -14532,7 +15374,37 @@
       },
       "lineage": "wilson-ultra",
       "variantLabel": "Junior 25",
-      "variantOf": "wilson-ultra-100-v5-2025"
+      "variantOf": "wilson-ultra-100-v5-2025",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_25-26.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-99-pro-v5",
@@ -14574,7 +15446,39 @@
       },
       "lineage": "wilson-ultra",
       "variantLabel": "99 Pro",
-      "variantOf": "wilson-ultra-100-v5-2025"
+      "variantOf": "wilson-ultra-100-v5-2025",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_99Pro.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-pro-16x19-v4",
@@ -14626,7 +15530,37 @@
           "label": "18x20"
         }
       ],
-      "colourway": "Blue"
+      "colourway": "Blue",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "5H",
+            "11T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/UltraPro%2816x19%29_2022.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-pro-18x20-v4",
@@ -14668,7 +15602,38 @@
       },
       "lineage": "wilson-ultra-pro",
       "variantLabel": "18x20",
-      "variantOf": "wilson-ultra-pro-16x19-v4"
+      "variantOf": "wilson-ultra-pro-16x19-v4",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "9T",
+          "8H",
+          "10H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "12T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "9T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/UltraPro%2818x20%29_2022.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-team-v5-2025",
@@ -14822,7 +15787,29 @@
             }
           }
         }
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-100-sl-2025",
@@ -14864,7 +15851,29 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "100 SL",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-100-plus-2025",
@@ -14906,7 +15915,29 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "100 Plus",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-100l-2025",
@@ -14948,7 +15979,29 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "100L",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-105-2025",
@@ -14990,7 +16043,28 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "105",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-110-2025",
@@ -15032,7 +16106,28 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "110",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-115-2025",
@@ -15074,7 +16169,28 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "115",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-junior-25",
@@ -15116,7 +16232,29 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "Junior 25",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-junior-26",
@@ -15158,7 +16296,29 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "Junior 26",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-98-2025",
@@ -15200,7 +16360,28 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "98",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-98-tour-2025",
@@ -15242,7 +16423,28 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "98 Tour",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-98-plus-2025",
@@ -15284,7 +16486,28 @@
       },
       "lineage": "yonex-ezone",
       "variantLabel": "98 Plus",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-ace",
@@ -15344,7 +16567,28 @@
           "label": "Alpha SL"
         }
       ],
-      "colourway": "Blue"
+      "colourway": "Blue",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-alpha",
@@ -15386,7 +16630,29 @@
       },
       "lineage": "yonex-ezone-ace",
       "variantLabel": "Alpha",
-      "variantOf": "yonex-ezone-ace"
+      "variantOf": "yonex-ezone-ace",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-alpha-l",
@@ -15428,7 +16694,29 @@
       },
       "lineage": "yonex-ezone-ace",
       "variantLabel": "Alpha L",
-      "variantOf": "yonex-ezone-ace"
+      "variantOf": "yonex-ezone-ace",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-alpha-sl",
@@ -15470,7 +16758,29 @@
       },
       "lineage": "yonex-ezone-ace",
       "variantLabel": "Alpha SL",
-      "variantOf": "yonex-ezone-ace"
+      "variantOf": "yonex-ezone-ace",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-ezone-jr-25",
@@ -15855,7 +17165,30 @@
       },
       "lineage": "yonex-percept",
       "variantLabel": "100",
-      "variantOf": "yonex-percept-97"
+      "variantOf": "yonex-percept-97",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "7T",
+          "9H",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-100d-2023",
@@ -15941,7 +17274,30 @@
       },
       "lineage": "yonex-percept",
       "variantLabel": "100L",
-      "variantOf": "yonex-percept-97"
+      "variantOf": "yonex-percept-97",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "7T",
+          "9H",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-97",
@@ -16061,7 +17417,30 @@
       },
       "lineage": "yonex-percept",
       "variantLabel": "97D",
-      "variantOf": "yonex-percept-97"
+      "variantOf": "yonex-percept-97",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H",
+          "10H",
+          "10T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "9T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "10T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-97h-2023",
@@ -16104,7 +17483,28 @@
       },
       "lineage": "yonex-percept",
       "variantLabel": "97H",
-      "variantOf": "yonex-percept-97"
+      "variantOf": "yonex-percept-97",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-97l-2023",
@@ -16146,7 +17546,28 @@
       },
       "lineage": "yonex-percept",
       "variantLabel": "97L",
-      "variantOf": "yonex-percept-97"
+      "variantOf": "yonex-percept-97",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8T",
+          "8H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-percept-game-2025",
@@ -16189,7 +17610,30 @@
       },
       "lineage": "yonex-percept",
       "variantLabel": "Game",
-      "variantOf": "yonex-percept-97"
+      "variantOf": "yonex-percept-97",
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "7T",
+          "9H",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "yonex-vcore-100",

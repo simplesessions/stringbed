@@ -70,7 +70,10 @@ can be swapped or restyled later.
   strings them in their colours and gauges, gives their tensions and cutting lengths, and handles
   hybrids. It shows from the start which holes will take two strings (the tie-off holes), has you
   leave a pull loop in each as its first string goes in, and lists gentler ways through than an awl.
-  A generic two-piece method; the guide says the maker's own instructions win.
+  Where we have the maker's own stringing instructions (53 frames so far, Wilson and Yonex,
+  `docs/stringing-roster.md`), the guide follows them: the end the mains start at, the holes they
+  skip, the tie-off holes and where the crosses start, linked to the maker's sheet. Elsewhere it is a
+  generic two-piece method, and its first step says to check the maker's pattern before starting.
 - Planned, not built: downloading the restrung racquet, leather grips, butt-cap lead, string
   weave, build presets, more string brands and further visual styles (toon, voxel).
 - At most two WebGL contexts on the page however many racquets exist; works without WebGL

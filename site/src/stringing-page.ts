@@ -93,7 +93,9 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   let build: Build | null = query ? parseBuild(query, null).build : null;
   let chosen: { mains: Chosen; crosses: Chosen } | null = null;
   let lengths: Lengths | null = null;
-  let steps: Step[] = stringingSteps(pattern);
+  // The maker's own holes (skips, tie-offs), where we have their instructions for this frame.
+  const maker = base.stringing ? { brand: base.brand, pattern: base.stringing } : null;
+  let steps: Step[] = stringingSteps(pattern, { maker });
   let at = 0;
   let beds: Beds | null = null;
   let scene: GuideScene | null = null;
@@ -113,7 +115,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   }
   const strands = (): Strands | null => (chosen ? { mains: strandOf(chosen.mains), crosses: strandOf(chosen.crosses) } : null);
   function restep() {
-    steps = stringingSteps(pattern, { lengths, setup: setup() });
+    steps = stringingSteps(pattern, { lengths, setup: setup(), maker });
     at = Math.min(at, steps.length - 1);
   }
 
@@ -290,7 +292,9 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     counter.textContent = `Step ${at + 1} of ${steps.length} · ${PHASE_LABEL[step.phase]}`;
     title.textContent = step.title;
     beatLine.textContent = step.beats[0]?.label ?? '';
-    says.replaceChildren(...step.says.map((s) => el('p', {}, s)));
+    says.replaceChildren(...step.says.map((s) => el('p', {}, s)),
+      ...(step.source ? [el('p', { class: 'guide-source' }, el('a', { href: step.source.url, target: '_blank', rel: 'noopener' },
+        step.source.by === 'maker' ? `${step.source.brand}’s stringing instructions for this frame` : `This frame’s stringing pattern, as a retailer lists it`), step.source.url.endsWith('.pdf') ? ' (PDF)' : '')] : []));
     knot?.stop();
     knot = step.knot ? knotFigure(step.knot) : null;
     knotSlot.replaceChildren(...(knot ? [knot.node] : []));

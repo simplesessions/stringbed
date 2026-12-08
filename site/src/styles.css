@@ -1883,6 +1883,8 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-beat { min-height: 1.4em; margin: 0 0 10px; color: var(--signal-ink); font: 700 0.875rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
 .guide-says p { margin: 0 0 8px; line-height: 1.5; text-wrap: pretty; }
 .guide-says p:last-child { margin-bottom: 0; }
+.guide-source { font-size: 0.875rem; }
+.guide-source a { color: var(--ink); font-weight: 640; text-underline-offset: 3px; }
 .guide-card .guide-says { animation: guide-in 0.45s var(--ease-out); }
 @keyframes guide-in { from { opacity: 0; transform: translateY(6px); } }
 .guide-knot:not([hidden]) { margin-top: 14px; }

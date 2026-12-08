@@ -4,7 +4,7 @@
 export { buildRacquet, triangleCount } from './core/build';
 export type { Part, PartName, RacquetModel } from './core/build';
 export { lineageOf, parseSpec, racquetSpecSchema, withColourway, withVariant } from './core/spec';
-export type { Colourway, RacquetSpec, Variant } from './core/spec';
+export type { Colourway, HoleLabel, RacquetSpec, StringingPattern, Variant } from './core/spec';
 export { loadAllSpecs } from './core/spec';
 export { placeholderSchema, loadPlaceholders } from './placeholders';
 export type { Placeholder } from './placeholders';
@@ -21,6 +21,6 @@ export { placeTape, tapeAt, tapeGeometry } from './tape';
 export type { PlacedTape, TapePiece, TapeZone } from './tape';
 export { baseline, dampenerMass, DAMPENER_G, DENSITY, OVERGRIP_G, overgripMass, pitchHz, PUBLISHED_BED, readout, REFERENCE_BED, stringMasses, TAPE_G_PER_INCH, tapeMasses, WRAP_M } from './mass';
 export type { Baseline, PointMass, Readout, Strung } from './mass';
-export { KNOTS, PHASES, PHASE_LABEL, SHARED_WAYS, STOCK_SETUP, sharedHoles, beatMs, isHybrid, lengthsOf, mainOrder, phaseStarts, pullsOf, stepMs, stringingSteps } from './stringing';
-export type { Axis, Beat, End, EndRef, Knot, KnotId, Lengths, LineRef, Mark, Phase, Piece, Pull, SharedHole, SharedWay, Setup, Step, StepOptions, View } from './stringing';
+export { KNOTS, PHASES, PHASE_LABEL, SHARED_WAYS, STOCK_SETUP, holeOf, planOf, sharedHoles, beatMs, isHybrid, lengthsOf, mainOrder, phaseStarts, pullsOf, stepMs, stringingSteps } from './stringing';
+export type { Axis, Beat, End, EndRef, Knot, KnotId, Lengths, LineRef, Maker, Mark, Phase, Piece, Plan, Pull, SharedHole, SharedWay, Setup, Side, Step, StepOptions, Tie, View } from './stringing';
 export type { Catalog, StringCatalog } from './catalog';

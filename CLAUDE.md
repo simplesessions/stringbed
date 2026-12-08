@@ -6,6 +6,7 @@ Start here, in this order:
 
 1. `docs/superpowers/specs/2026-11-19-stringbed-design.md` — the approved design
 2. `docs/racquet-roster.md` — the 358 racquets, their sources and trust notes
+   (and `docs/stringing-roster.md`, the makers' stringing instructions the guide follows)
 3. `docs/superpowers/plans/2026-11-19-stringbed-v1.md` — the build plan
 4. `docs/roadmap.md` — future customization and visual styles
 
@@ -33,6 +34,7 @@ Layout: `racquets/` specs → `src/core` (model, named parts) → `src/styles` +
 `assets/catalog.json`.
 `strings/` holds one JSON per string (`docs/string-roster.md`, `src/string-spec.ts`); `generate` writes them to `assets/strings.json` and builds `assets/models/string-spool.glb` (`src/core/spool.ts`).
 `src/stringing.ts` is the stringing guide's steps (two-piece: centre mains from the throat outwards, crosses from the head down; starting knot, double half hitch, Parnell): nine grouped steps, each played as a few beats, worded for the strings and tensions of a build (`#/stringing/<racquet>?<build query>&step=n`, linked from the Build page) and for hybrids; it marks the holes that take two strings (the tie-off holes, `sharedHoles`) from the first step and says how to get through them without forcing an awl (`SHARED_WAYS`); `site/src/stringing-page.ts`, `guide-scene.ts` (the 3D arrows and close-ups) and `knot-figure.ts` (the animated knot diagrams) draw it.
+A racquet spec's optional `stringing` is the maker's own stringing instructions (`docs/stringing-roster.md`); the guide follows it (`planOf`, `holeOf`). Only fill it from the maker's own sheet, read in full, never from a search summary or a guess, and check it with the guide's test.
 `src/restring.ts`, `tape.ts`, `mass.ts` and `play.ts` are the browser-safe build logic (strings on the bed, lead tape, weight/balance/swingweight, play estimate); all but `play.ts` are exported from `src/index.ts`. In `site/src`, `routes.ts` holds every `#/` address; `strings-page.ts`, `string-view.ts` and `strings-data.ts` are the Strings room; `build-page.ts` is the Build page and `build-state.ts` holds the Build page's address (`#/build/<racquet>?v=1&...`, stable: do not change what a `v=1` link means). Design: `docs/superpowers/specs/2026-11-24-strings-and-build-design.md`.
 `placeholders/` holds research-only records for racquets not yet modelled
 (see `docs/placeholder-roster.md`); no model is built from it, but `generate` copies it into

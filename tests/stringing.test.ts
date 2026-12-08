@@ -1,6 +1,6 @@
 import { test, expect } from 'bun:test';
 import { bedLines } from '../src/restring';
-import { KNOTS, SET_M, SHARED_WAYS, STOCK_SETUP, sharedHoles, beatMs, isHybrid, lengthsOf, mainOrder, phaseStarts, pullsOf, stepMs, stringingSteps, type LineRef, type Setup } from '../src/stringing';
+import { KNOTS, SET_M, SHARED_WAYS, STOCK_SETUP, holeOf, planOf, sharedHoles, beatMs, isHybrid, lengthsOf, mainOrder, phaseStarts, pullsOf, stepMs, stringingSteps, type LineRef, type Setup } from '../src/stringing';
 import { catalog, load } from './models';
 
 const patterns = [...new Set(catalog.racquets.map((r) => r.specs.stringPattern.join('x')))].map((p) => p.split('x').map(Number) as [number, number]);
@@ -138,4 +138,61 @@ test('ways through a shared hole start gentle and keep the awl off the grommet',
   expect(awl.says).toContain('rounded tip');
   expect(awl.says).toContain('not the grommet wall');
   expect(SHARED_WAYS.findIndex((w) => w === awl)).toBeGreaterThan(2);
+});
+
+// Maker data: Wilson's Blade 98 16x19 v10 sheet. Mains from the head, skip 8H and 8T; two-piece: mains tie off
+// at 6H, crosses start at 8H and tie off at 5H and 7T.
+const blade = { brand: 'Wilson', pattern: { mainsStart: 'head' as const, mainsSkip: ['8H', '8T'], twoPiece: { mainsTieOff: ['6H'], crossesStart: '8H', crossesTieOff: ['5H', '7T'] }, source: { url: 'https://example.com/b.pdf', by: 'maker' as const } } };
+
+test('maker hole labels count from the centre, skipped holes and past the last main are crosses', () => {
+  const skips = { from: [8], to: [8] };
+  const { left, right } = mainOrder(16);
+  // The centre mains' holes, then the outer ones.
+  expect(holeOf('1H', 'left', [16, 19], skips)).toEqual({ axis: 'mains', index: left[0], end: 'to' });
+  expect(holeOf('1T', 'right', [16, 19], skips)).toEqual({ axis: 'mains', index: right[0], end: 'from' });
+  expect(holeOf('7H', 'left', [16, 19], skips)).toEqual({ axis: 'mains', index: left[6], end: 'to' });
+  // 8H is skipped: the top cross's hole. 9H is the last main; 10H the cross below the top.
+  expect(holeOf('8H', 'left', [16, 19], skips)).toEqual({ axis: 'crosses', index: 18, end: 'from' });
+  expect(holeOf('9H', 'left', [16, 19], skips)).toEqual({ axis: 'mains', index: left[7], end: 'to' });
+  expect(holeOf('10H', 'right', [16, 19], skips)).toEqual({ axis: 'crosses', index: 17, end: 'to' });
+  // At the throat, the bottom cross first.
+  expect(holeOf('8T', 'right', [16, 19], skips)).toEqual({ axis: 'crosses', index: 0, end: 'to' });
+  expect(holeOf('bad', 'left', [16, 19], skips)).toBeNull();
+});
+
+test('a maker’s plan: its tie-offs and crosses start are the shared holes, and the guide says them', () => {
+  const plan = planOf([16, 19], blade);
+  expect(plan.mainsFrom).toBe('to');
+  expect(plan.mainsTies.map((t) => t.name)).toEqual(['6H on the left', '6H on the right']);
+  expect(plan.crossesIn.name).toBe('8H on the left');
+  expect(plan.crossesIn.at).toEqual({ axis: 'crosses', index: 18, end: 'from' });
+  expect(plan.startTie?.name).toBe('5H on the left');
+  expect(plan.crossesTie?.name).toBe('7T on the right');
+  expect(sharedHoles([16, 19], blade).map((h) => h.what).sort()).toEqual(['crosses tie-off', 'crosses tie-off', 'mains tie-off', 'mains tie-off']);
+  const steps = stringingSteps([16, 19], { maker: blade });
+  expect(steps[0].source?.url).toBe(blade.pattern.source.url);
+  const text = steps.flatMap((s) => s.says).join(' ');
+  expect(text).toContain('Wilson');
+  expect(text).toContain('8H');
+  expect(text).not.toContain('We have not checked');
+  // The crosses' tail is tied off in 5H, so no starting knot.
+  expect(steps.flatMap((s) => s.knot ? [s.knot] : [])).not.toContain('starting');
+  // Without maker data the guide says to check the maker's pattern.
+  expect(stringingSteps([16, 19])[0].says.join(' ')).toContain('We have not checked');
+});
+
+test.each(catalog.racquets.filter((r) => r.stringing).map((r) => [r.id, r] as const))('%s: the maker’s holes all land on the model', (_, r) => {
+  const plan = planOf(r.specs.stringPattern as [number, number], { brand: r.brand, pattern: r.stringing! });
+  for (const t of plan.mainsTies) expect(t.into).not.toBeNull();
+  if (plan.startTie) expect(plan.startTie.into).not.toBeNull();
+  expect(plan.crossesTie?.into).not.toBeNull();
+  expect(plan.shared.length).toBeGreaterThanOrEqual(3);
+  expect(stringingSteps(r.specs.stringPattern as [number, number], { maker: { brand: r.brand, pattern: r.stringing! } }).length).toBe(9);
+});
+
+test('variants do not inherit a base frame’s maker data', () => {
+  // The Percept 97H and 97L are on Yonex's sheet; the plain Percept 97 base is not.
+  const by = (id: string) => catalog.racquets.find((r) => r.id === id)!;
+  expect(by('yonex-percept-97h-2023').stringing).toBeDefined();
+  expect(by('yonex-percept-97').stringing).toBeUndefined();
 });
