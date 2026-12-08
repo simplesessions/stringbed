@@ -42,9 +42,10 @@ import {
   type Style,
   brandNamed,
 } from './catalog-view';
-import { buildRoute, findRoute, isStringsRoute, parseHash, stringRoute } from './routes';
+import { buildRoute, findRoute, isStringsRoute, parseHash, stringRoute, stringingRoute } from './routes';
 import { chooseString, emptyBuild, formatBuild } from './build-state';
 import type { BuildHost, BuildPage } from './build-page';
+import type { GuideHost, GuidePage } from './stringing-page';
 import { searchAll, type Hit } from './string-view';
 import type { StringSpec } from '../../src/string-spec';
 import { aisleView } from './aisle-view';
@@ -127,6 +128,7 @@ const INSTEAD = {
   racquets: 'racquets show as colour silhouettes. Specs and downloads still work.',
   strings: 'strings show as colour discs. Facts and ratings still work.',
   build: 'the racquet shows as a colour silhouette.',
+  guide: 'the racquet shows as a colour silhouette. Every step and knot still reads.',
 };
 
 /** The notice: what there is to say about this address, then the standing word on missing 3D. */
@@ -837,13 +839,16 @@ function route() {
   const { racquetId, colourway } =
     parsed.kind === 'racquet' ? { racquetId: parsed.id, colourway: parsed.colourway }
     : parsed.kind === 'build' ? { racquetId: parsed.id, colourway: parsed.colourway }
+    : parsed.kind === 'stringing' ? { racquetId: parsed.id, colourway: parsed.colourway }
     : parsed.kind === 'brand' && !brand && !parsed.lineage ? { racquetId: 'b', colourway: parsed.slug }
     : { racquetId: null, colourway: null };
   const r = racquetId ? a.catalog.racquets.find((x) => x.id === racquetId) : undefined;
   const p = racquetId && !r ? a.stockOrder.find((x) => x.id === racquetId) : undefined;
   if (parsed.kind === 'build' && r) return showBuild(a, r, parsed);
+  if (parsed.kind === 'stringing' && r) return showGuide(a, r, parsed);
   const missing = racquetId && !r && !p ? `There is no racquet with the id “${racquetId}”. Here are the brands.`
-    : parsed.kind === 'build' && p ? `The ${p.model} has no 3D model yet, so there is nothing to build on.` : '';
+    : parsed.kind === 'build' && p ? `The ${p.model} has no 3D model yet, so there is nothing to build on.`
+    : parsed.kind === 'stringing' && p ? `The ${p.model} has no 3D model yet, so it has no stringing guide.` : '';
   note(missing);
   // A racquet's own page leaves the filter alone; a floor's address says what it is.
   const find = parsed.kind === 'find' ? parseRacquetFind(parsed.query) : NO_RACQUET_FIND;
@@ -972,9 +977,59 @@ function buildHost(a: App): BuildHost {
   };
 }
 
+// The stringing guide is its own chunk too.
+let guides: GuidePage | null = null;
+let guideCode: Promise<typeof import('./stringing-page')> | null = null;
+const loadGuideCode = () =>
+  (guideCode ??= import('./stringing-page').catch((err) => {
+    guideCode = null;
+    throw err;
+  }));
+
+function showGuide(a: App, r: Racquet, to: { colourway: string | null; step: number | null; query: string }) {
+  builds?.leave();
+  if (guides) return guides.route(r, to);
+  const at = location.hash;
+  loadGuideCode().then(
+    (m) => {
+      guides ??= m.stringingPage(guideHost(a));
+      if (location.hash === at) route();
+    },
+    (err) => {
+      if (location.hash !== at) return;
+      note('');
+      present(() => {
+        inRacquets(a);
+        openDetail('Stringing guide', () => [faultPage('The stringing guide did not load.', err, route)]);
+        markSigns(a.brand);
+      });
+    },
+  );
+}
+
+/** What the stringing guide borrows. */
+function guideHost(a: App): GuideHost {
+  return {
+    gl: () => a.gl,
+    present,
+    showDetail(base, title, nodes) {
+      inRacquets(a);
+      openDetail(title, nodes);
+      document.body.dataset.view = 'guide'; // the guide takes the whole window
+      a.lastOpened = familyOf(a.catalog, base).id;
+      markSigns(a.brand);
+    },
+    note: (text) => note(text, 'guide'),
+    announce: (text) => (announce.textContent = text),
+    stage: (r, ready) => stage(a, exhibitOf(a, r), { flat: silhouette(r.specs.headSizeSqIn), parts: false, compact: true, without: 'The 3D guide needs WebGL. Every step and knot below still reads.', ready }),
+    exhibit: (r) => exhibitOf(a, r),
+  };
+}
+
 function clearDetail(a: App) {
   if (detail.hidden) return;
   builds?.leave();
+  guides?.leave();
   a.viewer?.detach();
   a.viewer?.clear();
   detail.hidden = true;
@@ -985,6 +1040,7 @@ function clearDetail(a: App) {
 /** Give the detail view the page, from its top. `nodes` is called once the last page is out of the way. */
 function openDetail(title: string, nodes: () => Node[]) {
   builds?.leave();
+  guides?.leave();
   page = null;
   wall.hidden = true;
   detail.hidden = false;
@@ -1022,6 +1078,7 @@ function showDetail(a: App, r: Racquet, colourway: string | null = null) {
 
 function showPlaceholder(a: App, p: Placeholder) {
   builds?.leave();
+  guides?.leave();
   page = null;
   a.viewer?.detach();
   a.viewer?.clear();
@@ -1385,7 +1442,9 @@ function fileArea(a: App, base: Racquet, r: Racquet, colourway: string | null): 
   if (!exhibitOf(a, r).url) return getFile(a, r);
   const build = el('a', { class: 'build-open', href: buildRoute(base.id, colourway) }, 'Build', el('span', { class: 'build-what' }, ' this racquet'));
   for (const reach of ['pointerenter', 'focus']) build.addEventListener(reach, () => void loadBuildCode().catch(() => {}), { once: true });
-  return [build, ...getFile(a, r)];
+  const guide = el('a', { class: 'build-open guide-open', href: stringingRoute(base.id, colourway) }, 'Stringing', el('span', { class: 'build-what' }, ' guide'));
+  for (const reach of ['pointerenter', 'focus']) guide.addEventListener(reach, () => void loadGuideCode().catch(() => {}), { once: true });
+  return [build, guide, ...getFile(a, r)];
 }
 
 /** The nav's one button and the dialog it opens: the download, loading it in code, file facts and part names. */

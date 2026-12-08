@@ -6,3 +6,5 @@ export { Viewer } from './viewer';
 export { loadModel } from './studio';
 export { bedLines } from '../../src/restring';
 export { placeTape, tapeAt } from '../../src/tape';
+// The stringing guide's drawing on the racquet.
+export { GuideScene } from './guide-scene';

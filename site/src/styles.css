@@ -1832,3 +1832,129 @@ html:has(.is-full) body { background: var(--niche); }
   .is-full :is(.full-facts, .reading-cells) { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
   .is-full .beam { display: none; }
 }
+
+/* ---------- stringing guide ---------- */
+
+/* The guide takes the whole window: the racquet, the step, and nothing else of the site. */
+html.is-guided, html.is-guided body { overflow: hidden; }
+.guide-open { border-style: dashed; }
+.guide-focus {
+  --signal: #ff5a1f; --signal-ink: oklch(0.52 0.17 42); --panel: 420px;
+  position: fixed; inset: 0; z-index: 30;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--panel);
+  background: var(--wall);
+}
+.guide-view { position: relative; min-width: 0; min-height: 0; padding: 16px 0 8px 16px; display: flex; }
+.guide-view .stage { position: relative; top: 0; flex: 1 1 auto; height: auto; min-height: 0; }
+.guide-view .stage-full, .guide-view .stage-hint, .guide-view .hint-open { display: none; }
+.guide-view .stage-controls { gap: 8px; padding: 8px 0 0; }
+.guide-view .stage-controls .reset-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.guide-view .look-menu { margin-inline-start: auto; }
+
+.guide-panel { display: flex; flex-direction: column; min-height: 0; padding: 16px 20px 0; }
+.guide-top { display: flex; align-items: flex-start; gap: 12px; }
+.guide-who { flex: 1 1 auto; min-width: 0; }
+.guide-name { margin: 0; font: 800 1.125rem/1.1 var(--sans); font-stretch: 84%; }
+.guide-name:focus { outline: none; }
+.guide-sub { margin: 2px 0 0; color: var(--ink-2); font-size: 0.875rem; }
+.guide-close {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+  border: 1.5px solid var(--line); color: var(--ink);
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.guide-close:hover { background: var(--ink); color: var(--wall); }
+.guide-close .icon { width: 18px; height: 18px; }
+
+.guide-phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.guide-phase {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 6px 0; border: 0; background: none;
+  color: var(--ink-2); font: 720 0.75rem/1 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; text-align: start; cursor: pointer;
+}
+.guide-phase.is-now { color: var(--ink); }
+.guide-phase-bar { display: block; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.guide-phase-fill { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--done, 0)); transition: transform 0.45s var(--ease-out); }
+.guide-phase.is-now .guide-phase-fill { background: var(--signal); }
+.guide-phase:focus-visible, .guide-dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+.guide-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 12px -20px 0; padding: 0 20px 16px; }
+.guide-card { padding: 16px 18px 18px; border-radius: 12px; background: var(--wall-2); border-left: 4px solid var(--signal); }
+.guide-count { margin: 0; color: var(--ink-2); font: 720 0.75rem/1.2 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; }
+.guide-step-title { margin: 6px 0 4px; font: 800 1.625rem/1.02 var(--sans); font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance; }
+.guide-beat { min-height: 1.4em; margin: 0 0 10px; color: var(--signal-ink); font: 700 0.875rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.guide-says p { margin: 0 0 8px; line-height: 1.5; text-wrap: pretty; }
+.guide-says p:last-child { margin-bottom: 0; }
+.guide-card .guide-says { animation: guide-in 0.45s var(--ease-out); }
+@keyframes guide-in { from { opacity: 0; transform: translateY(6px); } }
+.guide-knot:not([hidden]) { margin-top: 14px; }
+.guide-card .knot-picture { max-width: 320px; }
+.guide-detail { margin-top: 12px; }
+.guide-detail[hidden] { display: none; }
+.guide-detail summary { cursor: pointer; font-size: 0.875rem; font-weight: 640; }
+.guide-detail-list { margin: 6px 0 0; padding-inline-start: 1.4em; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.55; }
+.guide-strings { display: grid; gap: 2px; margin: 14px 0 0; font-size: 0.875rem; line-height: 1.45; }
+.guide-strings-head { color: var(--ink-2); font: 720 0.75rem/1.2 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; }
+.guide-piece b { font-weight: 700; }
+.guide-strings a { justify-self: start; color: var(--ink); font-weight: 620; text-decoration-color: var(--rail); text-underline-offset: 0.25em; }
+.guide-fine { margin: 12px 0 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.45; text-wrap: pretty; }
+
+/* Back and Next never move: always at the foot of the panel, the step's dots above them. */
+.guide-nav { flex: none; margin: 0 -20px; padding: 10px 20px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--wall); }
+.guide-dots { display: flex; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.guide-dots li { flex: 1 1 0; }
+.guide-dot { display: block; width: 100%; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.guide-dot::before { content: ''; display: block; height: 6px; border-radius: 999px; background: var(--line); transition: background-color 0.25s var(--ease-out); }
+.guide-dot.is-done::before { background: var(--ink-2); }
+.guide-dot.is-now::before { background: var(--signal); }
+.guide-dot:hover::before { background: var(--ink); }
+.guide-buttons { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+.guide-buttons .button { min-height: 52px; font-size: 1rem; }
+.guide-buttons .guide-play { min-width: 76px; }
+
+@media (max-width: 899px) {
+  /* A phone: the racquet on top, the step under it, Back and Next under the thumb. */
+  .guide-focus { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; }
+  .guide-view { padding: 8px 8px 0; }
+  /* Every bit of height goes to the racquet and the step: the view's own buttons wait for a wider screen. */
+  .guide-view .stage-controls { display: none; }
+  .guide-panel { max-height: 56dvh; padding: 10px 16px 0; }
+  .guide-body { margin-inline: -16px; padding-inline: 16px; }
+  .guide-nav { margin-inline: -16px; padding-inline: 16px; }
+  .guide-phases { margin-top: 10px; }
+  .guide-phase { padding: 4px 0; }
+  .guide-sub { display: none; }
+  .guide-top { align-items: center; }
+  .guide-name { font-size: 1rem; }
+  .guide-close { width: 40px; height: 40px; }
+  .guide-step-title { font-size: 1.3rem; }
+  .guide-card { padding: 12px 14px 14px; }
+  .guide-dots { margin-bottom: 6px; }
+  .guide-dot { height: 16px; }
+}
+
+/* ---- a knot, drawn ---- */
+.knot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }
+.knot.is-compact { padding: 14px; border-radius: 12px; background: var(--wall-2); }
+.knot-picture { border-radius: 10px; background: var(--niche-lit); }
+.knot-art { display: block; width: 100%; height: auto; overflow: visible; }
+.knot-frame { fill: var(--rail); }
+.knot-hole { fill: var(--ink); }
+.knot-anchor { stroke: #b8b2a6; stroke-width: 6; stroke-linecap: round; }
+.knot-label { fill: var(--ink-2); font: 600 8px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.knot-string { fill: none; stroke: var(--signal-ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.knot-under .knot-string { opacity: 0.35; }
+.knot-string.is-new { opacity: 1; stroke: var(--signal); stroke-dasharray: 1; stroke-dashoffset: 1; animation: knot-draw 1.4s var(--ease-out) forwards; }
+.knot-under .knot-string.is-new { opacity: 0.7; }
+@keyframes knot-draw { to { stroke-dashoffset: 0; } }
+.knot-head { fill: var(--ink); offset-rotate: auto; offset-distance: 100%; }
+.knot-head.is-riding { animation: knot-ride 1.4s var(--ease-out) forwards; }
+@keyframes knot-ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.knot-name { margin: 0; font: 800 1.0625rem/1.1 var(--sans); font-stretch: 84%; }
+.knot-use { margin: 2px 0 6px; color: var(--ink-2); font-size: 0.875rem; line-height: 1.4; }
+.knot-steps { margin: 0; padding-inline-start: 1.4em; font-size: 0.875rem; line-height: 1.45; }
+.knot-steps li { padding: 2px 4px; border-radius: 4px; color: var(--ink-2); cursor: pointer; }
+.knot-steps li.is-now { color: var(--ink); background: oklch(0.9 0.06 50 / 0.6); }
+.knot-steps li:focus-visible { outline: 2px solid var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .knot-string.is-new, .knot-head.is-riding, .guide-card .guide-says { animation: none; stroke-dashoffset: 0; }
+  .guide-phase-fill, .guide-dot::before { transition: none; }
+}
