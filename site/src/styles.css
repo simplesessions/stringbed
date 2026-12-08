@@ -1887,6 +1887,19 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 @keyframes guide-in { from { opacity: 0; transform: translateY(6px); } }
 .guide-knot:not([hidden]) { margin-top: 14px; }
 .guide-card .knot-picture { max-width: 320px; }
+.guide-shared { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--wall); border: 1.5px solid var(--line); }
+.guide-shared[hidden] { display: none; }
+.guide-shared-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 720 0.75rem/1.2 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; }
+/* The same picture as on the frame: a ring with two strings in it. */
+.guide-shared-mark { position: relative; flex: none; width: 18px; height: 18px; border: 2px solid var(--signal); border-radius: 50%; }
+.guide-shared-mark::before, .guide-shared-mark::after { content: ''; position: absolute; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--signal); }
+.guide-shared-mark::before { left: 2px; }
+.guide-shared-mark::after { right: 2px; }
+.guide-shared-says p { margin: 0 0 6px; font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+.guide-ways summary { cursor: pointer; font-size: 0.875rem; font-weight: 640; }
+.guide-ways-list { margin: 6px 0 0; padding-inline-start: 1.4em; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.55; }
+.guide-ways-list li + li { margin-top: 6px; }
+.guide-ways-list strong { color: var(--ink); font-weight: 680; }
 .guide-detail { margin-top: 12px; }
 .guide-detail[hidden] { display: none; }
 .guide-detail summary { cursor: pointer; font-size: 0.875rem; font-weight: 640; }

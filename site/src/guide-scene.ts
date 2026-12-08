@@ -89,7 +89,6 @@ export class GuideScene implements Overlay {
   readonly hides = ['strings_mains', 'strings_crosses'];
   private readonly frameParts: Mesh[] = [];
   private readonly centre: Vector3;
-  private readonly spacing: { mains: number; crosses: number };
   private readonly stock: { color: string; finish: 'satin' };
   /** The stock strings, for a step shown with none chosen. */
   get stockStrands(): Strands {
@@ -123,8 +122,6 @@ export class GuideScene implements Overlay {
     }
     const ys = beds.crosses.lines.map((l) => l.at);
     this.centre = new Vector3(0, (Math.min(...ys) + Math.max(...ys)) / 2, beds.mains.z);
-    const gap = (b: Bed) => b.lines.length > 1 ? (b.lines[b.lines.length - 1].at - b.lines[0].at) / (b.lines.length - 1) : 0.012;
-    this.spacing = { mains: gap(beds.mains), crosses: gap(beds.crosses) };
     const strings = root.getObjectByName('strings_mains') as Mesh<BufferGeometry, MeshStandardMaterial> | undefined;
     this.stock = { color: `#${(strings?.material?.color ?? new Color(0xeeeeee)).getHexString()}`, finish: 'satin' };
     const stock: Strand = { color: this.stock.color as Strand['color'], finish: 'satin', gaugeMm: 1.3, sides: 0 };
@@ -183,14 +180,6 @@ export class GuideScene implements Overlay {
 
   private holeOutside(e: EndRef): Vector3 {
     return this.outside(this.endPoint(e), this.outward(e));
-  }
-
-  /** The next hole along the frame from this end, away from the middle: the tie-off hole. */
-  private tieHole(e: EndRef): Vector3 {
-    const p = this.endPoint(e);
-    if (e.axis === 'mains') p.x += Math.sign(p.x || 1) * this.spacing.mains;
-    else p.y -= this.spacing.crosses;
-    return this.outside(p, this.outward(e));
   }
 
   private mount(where: 'head' | 'throat' | 'left' | 'right'): { at: Vector3; dir: Vector3 } {
@@ -415,18 +404,44 @@ export class GuideScene implements Overlay {
       this.ring(at, 0.008, shown);
       return;
     }
-    const at = m.kind === 'tie' ? this.tieHole(m.at) : this.holeOutside(m.at);
-    this.ring(at, m.kind === 'tie' ? 0.006 : 0.005, shown);
+    if (m.kind === 'shared') {
+      this.shared(m.at, shown);
+      return;
+    }
+    const at = this.holeOutside(m.kind === 'tie' ? m.into : m.at);
+    // A tie-off hole is a shared one, and the step marks it so: no second ring over it.
+    if (m.kind === 'hole') this.ring(at, 0.005, shown);
     if (m.kind === 'tie') {
-      // The knot itself: a small fat lump of string round the anchor.
+      // The knot itself: a small fat lump of string round the anchor, just past the hole.
       const g = new CylinderGeometry(0.0022, 0.0022, 0.006, 10);
       const k = this.put(new Mesh(g, this.accent), g, undefined, true);
-      k.position.copy(at);
+      const past = at.clone().sub(this.holeOutside(m.at)).setZ(0).normalize();
+      k.position.copy(at).addScaledVector(past, 0.0105);
       k.quaternion.setFromUnitVectors(UP, m.at.axis === 'mains' ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0));
       shown.live.add(k);
       // From the last string's end, round to the tie-off hole.
       const from = this.holeOutside(m.at);
       this.trace([from, from.clone().add(at).multiplyScalar(0.5).addScaledVector(this.outward(m.at), 0.004), at], this.radius(m.at.axis), 1, shown);
+    }
+  }
+
+  /**
+   * A hole that takes two strings: a wide steady ring with two dots in it side by side, the two
+   * strings, along the line of the frame. They face the camera; the ring does not ripple.
+   */
+  private shared(e: EndRef, shown: Shown): void {
+    const at = this.holeOutside(e);
+    const along = e.axis === 'mains' ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0);
+    const parts: Array<[RingGeometry, Vector3]> = [[new RingGeometry(0.0068, 0.0084, 40), at]];
+    for (const side of [-1, 1]) parts.push([new RingGeometry(0, 0.0016, 20), at.clone().addScaledVector(along, side * 0.0026)]);
+    for (const [g, p] of parts) {
+      const mesh = this.put(new Mesh(g, this.ringMaterial), g, undefined, true);
+      mesh.name = 'guide_shared';
+      mesh.position.copy(p);
+      mesh.renderOrder = 13;
+      mesh.userData.ripple = false;
+      shown.live.add(mesh);
+      shown.rings.push(mesh);
     }
   }
 

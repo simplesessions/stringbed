@@ -6,7 +6,7 @@
 import { pitchHz, type Strung } from '../../src/mass';
 import type { Beds } from '../../src/restring';
 import type { StringSpec } from '../../src/string-spec';
-import { PHASES, PHASE_LABEL, STOCK_SETUP, isHybrid, lengthsOf, phaseStarts, stepMs, stringingSteps, type Lengths, type Setup, type Step, type View } from '../../src/stringing';
+import { PHASES, PHASE_LABEL, SHARED_WAYS, STOCK_SETUP, isHybrid, lengthsOf, phaseStarts, stepMs, stringingSteps, type Lengths, type Setup, type Step, type View } from '../../src/stringing';
 import { parseBuild, type Build } from './build-state';
 import { chosenStrings, type Chosen } from './build-view';
 import { formatPattern, inColourway, type Racquet } from './catalog-view';
@@ -163,7 +163,14 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   const detailList = el('ol', { class: 'guide-detail-list' });
   const detail = el('details', { class: 'guide-detail' }, el('summary', {}, 'String by string'), detailList);
   let knot: ReturnType<typeof knotFigure> | null = null;
-  const card = el('section', { class: 'guide-card', 'aria-live': 'polite', 'aria-atomic': 'true' }, counter, title, beatLine, says, knotSlot, detail);
+  // Two strings through one hole: what to do about it in this step, and the ways through.
+  const sharedSays = el('div', { class: 'guide-shared-says' });
+  const ways = el('details', { class: 'guide-ways' },
+    el('summary', {}, 'Ways through without forcing an awl'),
+    el('ol', { class: 'guide-ways-list' }, ...SHARED_WAYS.map((w) => el('li', {}, el('strong', {}, w.title), ' ', w.says))));
+  const shared = el('aside', { class: 'guide-shared', 'aria-label': 'Two strings, one hole' },
+    el('p', { class: 'guide-shared-head' }, el('span', { class: 'guide-shared-mark', 'aria-hidden': 'true' }), 'Two strings, one hole'), sharedSays, ways);
+  const card = el('section', { class: 'guide-card', 'aria-live': 'polite', 'aria-atomic': 'true' }, counter, title, beatLine, says, shared, knotSlot, detail);
 
   const stringsNote = el('p', { class: 'guide-strings' });
   const fine = el('p', { class: 'guide-fine' }, 'A common two-piece method worked out from this racquet’s pattern. The maker’s instructions win where they differ.');
@@ -288,6 +295,10 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     knot = step.knot ? knotFigure(step.knot) : null;
     knotSlot.replaceChildren(...(knot ? [knot.node] : []));
     knotSlot.hidden = !knot;
+    sharedSays.replaceChildren(...step.shared.map((s) => el('p', {}, s)));
+    shared.hidden = !step.shared.length;
+    // Open where you get ready for them; a tap away where you meet one.
+    ways.open = step.phase === 'prepare';
     detailList.replaceChildren(...step.detail.map((d) => el('li', {}, d)));
     detail.hidden = step.detail.length < 2;
     prev.disabled = at === 0;

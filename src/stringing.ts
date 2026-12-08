@@ -36,8 +36,10 @@ export interface Pull {
 /** Something to point at on the frame. */
 export type Mark =
   | { kind: 'hole'; at: EndRef }
-  /** The hole next to `at` along the frame, away from the bed's middle: where a string is tied off. */
-  | { kind: 'tie'; at: EndRef }
+  /** The string ending at `at` goes round into the tie-off hole `into` and is knotted there. */
+  | { kind: 'tie'; at: EndRef; into: EndRef }
+  /** A hole that takes two strings, named by the string that goes through it first. */
+  | { kind: 'shared'; at: EndRef }
   | { kind: 'mount'; where: 'head' | 'throat' | 'left' | 'right' }
   /** A clamp holding the string just inside the frame at this end. */
   | { kind: 'clamp'; at: EndRef };
@@ -74,6 +76,51 @@ export interface Step {
   knot: KnotId | null;
   /** String by string, for whoever wants every one. */
   detail: string[];
+  /** What to do in this step about the holes that take two strings; empty where there is nothing to do. */
+  shared: string[];
+}
+
+/** A hole that takes two strings: one string through it first, then a tie-off end beside it. */
+export interface SharedHole {
+  /** The hole, named by the string that goes through it first. */
+  at: EndRef;
+  /** What goes through it second. */
+  second: 'mains tie-off' | 'crosses tie-off';
+}
+
+/** A way to get a second string through a hole that already holds one. */
+export interface SharedWay {
+  title: string;
+  says: string;
+}
+
+/** Ways through a hole that already holds a string without forcing an awl through the grommet, gentlest first. */
+export const SHARED_WAYS: readonly SharedWay[] = [
+  { title: 'Leave a pull loop in it',
+    says: 'Fold about 30 cm of thin, slick string (an offcut of old polyester or monofilament, or strong fishing line) into a loop. When the first string is through the hole but not yet tensioned, slip the loop through beside it, eye on the side the second string will come from, and leave it there. When the time comes, put the end through the eye and pull the loop’s tails: it draws the string through with nothing sharp near the grommet.' },
+  { title: 'Get there while the hole is loose',
+    says: 'A hole is easiest while the string in it is slack. Where your maker’s diagram has the first cross going into a hole the last main also uses, weave that cross in before you tension the last main.' },
+  { title: 'Cut a point on the end',
+    says: 'Cut the end at a steep angle with sharp cutters so it ends in a point, and straighten the last few centimetres between your fingers so no kink catches. A multifilament or gut end that frays can be stiffened with a twist of tape, or a drop of glue left to dry.' },
+  { title: 'Pull it through, do not push',
+    says: 'Once a few millimetres show, take the point in smooth-jawed pliers and pull straight along the line of the hole. Never lever against the frame or the grommet.' },
+  { title: 'If you use an awl, open beside the string',
+    says: 'Use a stringing awl with a rounded tip, never a sharp one. Go in from the side the second string will enter, along the string already there, and ease that string aside with a gentle twist: the awl opens the gap between the strings, not the grommet wall. Feed the end in along the awl and draw the awl out. A pointed offcut of string makes a softer awl.' },
+  { title: 'Check the grommets first',
+    says: 'A split or flattened grommet makes every shared hole harder and can cut the string. Grommet strips are a cheap wear part: replace a damaged one before you string.' },
+];
+
+/** The holes this guide's method sends two strings through, in the order their first string goes in. */
+export function sharedHoles(pattern: readonly [number, number]): SharedHole[] {
+  const [mains, crosses] = pattern;
+  const { left, right } = mainOrder(mains);
+  const end = (k: number): End => (k % 2 === 1 ? 'to' : 'from');
+  const out: SharedHole[] = [];
+  for (const s of [left, right]) if (s.length > 1) out.push({ at: { axis: 'mains', index: s[s.length - 2], end: end(s.length) }, second: 'mains tie-off' });
+  // The last cross ends on the right when the crosses count is odd (the first goes left to right).
+  const side = crosses % 2 === 1 ? right : left;
+  if (side.length) out.push({ at: { axis: 'mains', index: side[side.length - 1], end: 'from' }, second: 'crosses tie-off' });
+  return out;
 }
 
 /** One piece of string as the guide talks about it. Empty when the racquet keeps its stock strings. */
@@ -209,12 +256,19 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
   const hybrid = isHybrid(setup);
   const steps: Step[] = [];
   const strung: LineRef[] = [];
-  const add = (s: Omit<Step, 'strung'>) => {
-    steps.push({ ...s, strung: [...strung] });
+  const add = (s: Omit<Step, 'strung' | 'shared'> & { shared?: string[] }) => {
+    steps.push({ shared: [], ...s, strung: [...strung] });
     for (const b of s.beats) for (const p of b.pulls) strung.push(p.line);
   };
   const cl = left[0];
   const cr = right[0];
+  const holes = sharedHoles(pattern);
+  const endName = (e: End) => (e === 'from' ? 'throat' : 'head');
+  const mainsShared = holes.filter((h) => h.second === 'mains tie-off');
+  const crossesShared = holes.find((h) => h.second === 'crosses tie-off');
+  /** Mains out from the centre, counted from 1, as the guide numbers them. */
+  const nth = (index: number) => Math.max(left.indexOf(index), right.indexOf(index)) + 1;
+  const holeName = (h: SharedHole) => `main ${nth(h.at.index)}’s ${endName(h.at.end)} hole on the ${left.includes(h.at.index) ? 'left' : 'right'}`;
   const { mains: mp, crosses: cp } = setup;
 
   // ---------- prepare ----------
@@ -234,9 +288,14 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
       'Mount the frame face up, held at the head and throat (and at 3 and 9 o’clock on a six-point mount). Tighten the supports evenly, just enough to hold it.'],
     view: { kind: 'bed' },
     beats: [{ label: 'Supports at the head, throat and sides', pulls: [], tensioned: [],
-      marks: [{ kind: 'mount', where: 'head' }, { kind: 'mount', where: 'throat' }, { kind: 'mount', where: 'left' }, { kind: 'mount', where: 'right' }] }],
+      marks: [{ kind: 'mount', where: 'head' }, { kind: 'mount', where: 'throat' }, { kind: 'mount', where: 'left' }, { kind: 'mount', where: 'right' }] },
+      ...(holes.length ? [{ label: `${holes.length} holes that will take two strings`, pulls: [], tensioned: [], marks: holes.map((h) => ({ kind: 'shared' as const, at: h.at })), view: { kind: 'ends' as const, at: holes.map((h) => h.at) } }] : [])],
     knot: null,
-    detail: [],
+    detail: holes.map((h) => `${holeName(h)[0].toUpperCase()}${holeName(h).slice(1)}: the main, then the ${h.second}.`),
+    shared: holes.length ? [
+      `${holes.length} holes will take two strings: ${mainsShared.length ? `the mains tie off into ${mainsShared.length === 2 && nth(mainsShared[0].at.index) === nth(mainsShared[1].at.index) ? `main ${nth(mainsShared[0].at.index)}’s ${endName(mainsShared[0].at.end)} holes, left and right` : mainsShared.map(holeName).join(' and ')}` : ''}${mainsShared.length && crossesShared ? ', and ' : ''}${crossesShared ? `the crosses tie off into ${holeName(crossesShared)}` : ''}. They are marked on the frame.`,
+      `Get ready now: cut ${holes.length} pull loops of thin, slick string, and have sharp cutters and smooth-jawed pliers to hand. The guide says when each loop goes in. Your maker’s diagram may name other tie-off holes; the ways below work for any of them.`,
+    ] : [],
   });
 
   // ---------- mains ----------
@@ -263,8 +322,10 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     const pulls: Pull[] = sides.map((s) => ({ line: main(s[k - 1]), start: startOf(k), after: { ...main(s[k - 2]), end: endOf(k - 1) } }));
     const way = upward(k) ? 'up from the throat' : 'down from the head';
     const label = sides.length === 2 ? `Mains ${k}, left and right: ${way}` : `Main ${k}, ${sides[0] === left ? 'left' : 'right'}: ${way}`;
-    outward.push({ label, pulls, tensioned: pulls.map((p) => p.line), marks: pulls.map((p) => ({ kind: 'clamp' as const, at: { ...p.line, end: p.start === 'from' ? 'to' as End : 'from' as End } })) });
-    outwardDetail.push(label + '.');
+    const loops = holes.filter((h) => pulls.some((p) => p.line.index === h.at.index));
+    outward.push({ label: loops.length ? `${label} · slip in a pull loop` : label, pulls, tensioned: pulls.map((p) => p.line),
+      marks: [...pulls.map((p) => ({ kind: 'clamp' as const, at: { ...p.line, end: p.start === 'from' ? 'to' as End : 'from' as End } })), ...loops.map((h) => ({ kind: 'shared' as const, at: h.at }))] });
+    outwardDetail.push(label + (loops.length ? `: before tensioning, slip a pull loop into ${loops.map(holeName).join(' and ')} (for the ${loops[0].second}).` : '.'));
   }
   add({
     phase: 'mains',
@@ -275,18 +336,22 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     beats: outward,
     knot: null,
     detail: outwardDetail,
+    shared: holes.length ? [`Near the end of the mains, ${holes.length} holes get a pull loop: ${holes.map((h) => `${holeName(h)} (for the ${h.second})`).join(', ')}. Slip each in once its main is through and before you tension it.`] : [],
   });
-  const lastMains = [left, right].filter((s) => s.length).map((s) => ({ ...main(s[s.length - 1]), end: endOf(s.length) }));
+  const sides = [left, right].filter((s) => s.length);
+  const lastMains = sides.map((s) => ({ ...main(s[s.length - 1]), end: endOf(s.length) }));
+  const mainsTies = sides.filter((s) => s.length > 1).map((s) => ({ at: { ...main(s[s.length - 1]), end: endOf(s.length) }, into: { ...main(s[s.length - 2]), end: endOf(s.length) } }));
   const mainsEnd = lastMains.every((e) => e.end === 'from') ? 'throat' : lastMains.every((e) => e.end === 'to') ? 'head' : 'throat and head';
   add({
     phase: 'mains',
     title: 'Tie off the mains',
-    says: [`The last mains finish at the ${mainsEnd}. Take each end into the tie-off hole next to it, usually the next hole along the frame.`,
+    says: [`The last mains finish at the ${mainsEnd}. Take each end into the tie-off hole: here the ${mainsEnd} hole of the main next in, which that main already goes through.`,
       `${tieTension(mp)}, then tie a double half hitch round the anchor string. Release the clamps only once both knots are tight.`],
     view: { kind: 'ends', at: lastMains },
-    beats: [{ label: 'Into the tie-off holes, then the knot', pulls: [], tensioned: [], marks: lastMains.map((at) => ({ kind: 'tie' as const, at })) }],
+    beats: [{ label: 'Into the tie-off holes, then the knot', pulls: [], tensioned: [], marks: mainsTies.flatMap((t) => [{ kind: 'tie' as const, ...t }, { kind: 'shared' as const, at: t.into }]) }],
     knot: 'double-half-hitch',
     detail: [],
+    shared: mainsShared.length ? ['Each tie-off hole already holds a main. Put the end through the eye of the pull loop and draw the loop out; without one, cut a point on the end and see the ways below.'] : [],
   });
 
   // ---------- crosses ----------
@@ -347,15 +412,17 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     });
   }
   const lastCross: EndRef = { ...cross(0), end: crossEnd(crosses) };
+  const crossesInto = crossesShared?.at ?? null;
   add({
     phase: 'crosses',
     title: 'Tie off the crosses',
-    says: [`The last cross ends on the ${lastCross.end === 'to' ? 'right' : 'left'}, by the throat. Take the end into the tie-off hole just below it.`,
+    says: [`The last cross ends on the ${lastCross.end === 'to' ? 'right' : 'left'}, by the throat. Take the end into the tie-off hole just below it: the throat hole of the outermost main.`,
       `${tieTension(cp)}, then tie a Parnell knot round the anchor string and pull it down tight against the frame.`],
     view: { kind: 'ends', at: [lastCross] },
-    beats: [{ label: 'Into the tie-off hole, then the knot', pulls: [], tensioned: [], marks: [{ kind: 'tie', at: lastCross }] }],
+    beats: [{ label: 'Into the tie-off hole, then the knot', pulls: [], tensioned: [], marks: crossesInto ? [{ kind: 'tie', at: lastCross, into: crossesInto }, { kind: 'shared', at: crossesInto }] : [] }],
     knot: 'parnell',
     detail: [],
+    shared: crossesInto ? ['This hole holds the outermost main at full tension, so it is the tightest of them. Use the pull loop; without one, cut a point on the end, pull it through with pliers, and see the ways below.'] : [],
   });
 
   // ---------- finish ----------
