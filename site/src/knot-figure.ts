@@ -66,7 +66,7 @@ function stagesOf(id: KnotId): Piece[][] {
 const STAGE_MS = 2600;
 
 /** A knot, drawn stage by stage, with its words. Plays on its own unless motion is reduced; the stage buttons step it. */
-export function knotFigure(id: KnotId, { compact = false } = {}): { node: HTMLElement; stop(): void } {
+export function knotFigure(id: KnotId, { compact = false, tied = null as ((stage: number) => void) | null } = {}): { node: HTMLElement; stop(): void; mark(stage: number): void } {
   const knot = KNOTS[id];
   const stages = stagesOf(id);
   const picture = svg('svg', { viewBox: '0 0 240 130', class: 'knot-art', 'aria-hidden': 'true' });
@@ -85,6 +85,7 @@ export function knotFigure(id: KnotId, { compact = false } = {}): { node: HTMLEl
 
   const words = el('ol', { class: 'knot-steps' }, ...knot.steps.map((s) => el('li', {}, s)));
   const items = [...words.children] as HTMLElement[];
+  // `tied`: the knot is also tied in three dimensions on the racquet itself, and this drawing keeps step with it; a stage picked here is shown there.
   const node = el('figure', { class: compact ? 'knot is-compact' : 'knot' },
     el('div', { class: 'knot-picture' }, picture),
     el('figcaption', {}, el('p', { class: 'knot-name' }, knot.name), el('p', { class: 'knot-use' }, knot.use), words));
@@ -116,19 +117,22 @@ export function knotFigure(id: KnotId, { compact = false } = {}): { node: HTMLEl
     li.addEventListener('click', () => {
       stop();
       show(i);
+      tied?.(i);
     });
     li.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       stop();
       show(i);
+      tied?.(i);
     });
   }
   function stop() {
     clearInterval(timer);
     timer = 0;
   }
-  if (reduced()) show(stages.length - 1);
+  if (tied) show(0);
+  else if (reduced()) show(stages.length - 1);
   else {
     show(0);
     timer = window.setInterval(() => {
@@ -136,5 +140,5 @@ export function knotFigure(id: KnotId, { compact = false } = {}): { node: HTMLEl
       show((at + 1) % stages.length);
     }, STAGE_MS);
   }
-  return { node, stop };
+  return { node, stop, mark: (stage) => stage !== at && stage >= 0 && show(Math.min(stage, stages.length - 1)) };
 }

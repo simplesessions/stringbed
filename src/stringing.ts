@@ -43,7 +43,9 @@ export type Mark =
   | { kind: 'shared'; at: EndRef }
   | { kind: 'mount'; where: 'head' | 'throat' | 'left' | 'right' }
   /** A clamp holding the string just inside the frame at this end. */
-  | { kind: 'clamp'; at: EndRef };
+  | { kind: 'clamp'; at: EndRef }
+  /** These crosses' weave, shown at every main: over or under, to check one against the next. */
+  | { kind: 'weave'; lines: LineRef[] };
 
 /** What the camera looks at. */
 export type View =
@@ -52,7 +54,9 @@ export type View =
   /** Close on where these ends meet the frame. */
   | { kind: 'ends'; at: EndRef[] }
   /** Along the whole of these strings. */
-  | { kind: 'lines'; lines: LineRef[] };
+  | { kind: 'lines'; lines: LineRef[] }
+  /** As close as the camera goes, on the knot tied at this hole. */
+  | { kind: 'knot'; at: EndRef };
 
 /** One moment of a step, played in turn on the model: these strings go in, these are pulled to tension. */
 export interface Beat {
@@ -63,6 +67,10 @@ export interface Beat {
   marks: Mark[];
   /** Where the camera goes for this beat; the step's view when absent. */
   view?: View;
+  /** What your hands do on this beat, with the holes by name: for following along, one string at a time. */
+  does?: string[];
+  /** The knot tied on this beat. */
+  knot?: KnotId;
 }
 
 /** One step of the guide: a stage of the job a stringer would name, played as one or more beats. */
@@ -79,6 +87,8 @@ export interface Step {
   detail: string[];
   /** What to do in this step about the holes that take two strings; empty where there is nothing to do. */
   shared: string[];
+  /** Things to look over before going on: the mistakes this step is where you catch. */
+  checks: string[];
   /** Where the instructions this step follows are published (the first step only), and how the guide names them. */
   source: { brand: string; url: string; by: 'maker' | 'retailer' | 'chart'; name: string } | null;
 }
@@ -147,6 +157,44 @@ export interface Plan {
   shared: SharedHole[];
 }
 
+/** Two pieces of string, one piece, or one piece taken round the outside so the crosses still run head to throat. */
+export type Method = 'two-piece' | 'one-piece' | 'atw';
+export const METHOD_LABEL: Record<Method, string> = { 'two-piece': 'Two-piece', 'one-piece': 'One-piece', atw: 'Around the world' };
+
+/** How a machine pulls tension. */
+export type Tensioner = 'drop-weight' | 'crank' | 'electronic';
+/** Fixed clamps ride on the turntable; flying clamps hold one string against the next. */
+export type Clamps = 'fixed' | 'flying';
+/** The stringing machine the guide is worded for and drawn with. */
+export interface Machine {
+  tensioner: Tensioner;
+  clamps: Clamps;
+}
+export const TENSIONERS: readonly Tensioner[] = ['drop-weight', 'crank', 'electronic'];
+export const TENSIONER_LABEL: Record<Tensioner, string> = { 'drop-weight': 'Drop weight', crank: 'Crank (lockout)', electronic: 'Electronic' };
+export const CLAMPS_LABEL: Record<Clamps, string> = { fixed: 'Fixed clamps', flying: 'Flying clamps' };
+export const STOCK_MACHINE: Machine = { tensioner: 'crank', clamps: 'fixed' };
+
+/** How each kind of tension head is worked: in a few words for every pull, and in full once. */
+export const PULL_HOW: Record<Tensioner, { verb: string; says: string }> = {
+  'drop-weight': {
+    verb: 'lower the bar until it rests level',
+    says: 'Drop weight: lay the string in the gripper and let the bar down; never push it down or hold it up. The string is at tension when the bar floats level. If it stops well above or below level, raise it, load the gripper again with a little more or less slack, and let it down again. Clamp while the bar is still pulling, then raise it.',
+  },
+  crank: {
+    verb: 'turn the crank until it locks',
+    says: 'Crank: lay the string in the gripper and turn the crank steadily until it locks out. A lockout stops pulling the moment it locks and the string goes on stretching, so clamp straight away.',
+  },
+  electronic: {
+    verb: 'press pull and let it settle',
+    says: 'Electronic: lay the string in the gripper and press pull. It keeps pulling to hold the tension as the string stretches, so give it a moment to settle, clamp, and only then release it.',
+  },
+};
+export const CLAMP_HOW: Record<Clamps, string> = {
+  fixed: 'Fixed clamps: bring the clamp up under the string just inside the frame, close it on the string, then lock its base. Release the tension head only once the clamp is locked.',
+  flying: 'Flying clamps always ride over two strings: each holds the string you have just pulled against the tensioned string beside it, just inside the frame at the end you pulled. Release the tension head only once the clamp is closed.',
+};
+
 const other = (e: End): End => (e === 'from' ? 'to' : 'from');
 const endName = (e: End) => (e === 'from' ? 'throat' : 'head');
 const labelOf = (label: HoleLabel): { n: number; end: End } | null => {
@@ -178,6 +226,61 @@ export function holeOf(label: HoleLabel, side: Side, pattern: readonly [number, 
   return { axis: 'crosses', index: l.end === 'to' ? pattern[1] - crosses : crosses - 1, end: side === 'left' ? 'from' : 'to' };
 }
 
+/** A hole of the frame, as stringers and makers' sheets name it. */
+export interface Hole {
+  /** "7H", "8T": counted out from the centre of the head or the throat, the same on each side. */
+  label: HoleLabel;
+  side: Side;
+  /** The string end that goes through it. */
+  at: EndRef;
+  /** A hole the mains pass by: it takes a cross. */
+  skipped: boolean;
+}
+
+const endKey = (e: EndRef) => `${e.axis}${e.index}${e.end}`;
+
+/**
+ * Every hole of the frame by name, each once: head holes (H) down each side to the middle cross,
+ * throat holes (T) up to it. The count follows `holeOf`, so a maker's label lands on the same hole.
+ */
+export function holesOf(pattern: readonly [number, number], skips: Record<End, number[]> = { from: [], to: [] }): Hole[] {
+  const half = Math.floor(pattern[1] / 2);
+  const out: Hole[] = [];
+  for (const side of ['left', 'right'] as const) for (const end of ['to', 'from'] as const) {
+    for (let n = 1; n <= 60; n++) {
+      const label = `${n}${end === 'to' ? 'H' : 'T'}`;
+      const at = holeOf(label, side, pattern, skips);
+      if (!at || (at.axis === 'crosses' && (end === 'to' ? at.index < half : at.index >= half))) break;
+      out.push({ label, side, at, skipped: skips[end].includes(n) });
+    }
+  }
+  return out;
+}
+
+/** The name of the hole a string end goes through ("7H"), for a frame with these skips. */
+export function holeNamer(pattern: readonly [number, number], skips: Record<End, number[]> = { from: [], to: [] }): (e: EndRef) => Hole | null {
+  const byEnd = new Map(holesOf(pattern, skips).map((h) => [endKey(h.at), h]));
+  return (e) => byEnd.get(endKey(e)) ?? null;
+}
+
+/**
+ * Whether a cross goes over a main, seen from the face that is up on the machine. The top cross
+ * goes over the leftmost main, and the weave alternates along every string from there.
+ */
+export function isOver(pattern: readonly [number, number], main: number, cross: number): boolean {
+  return (main + (pattern[1] - 1 - cross)) % 2 === 0;
+}
+
+/** The end of the string that goes to the tension head on a beat: the far end of the string it tensions. Null: nothing is pulled. */
+export function tensionEnd(b: Beat): EndRef | null {
+  const l = b.tensioned[0];
+  if (!l) return null;
+  const pull = b.pulls.find((p) => p.line.axis === l.axis && p.line.index === l.index);
+  if (pull) return { ...l, end: other(pull.start) };
+  const clamp = b.marks.find((m) => m.kind === 'clamp' && m.at.axis === l.axis && m.at.index === l.index);
+  return { ...l, end: clamp?.kind === 'clamp' ? clamp.at.end : 'to' };
+}
+
 /** How the guide names a string: mains out from the centre, crosses down from the head, from 1. */
 function stringName(l: LineRef, pattern: readonly [number, number]): string {
   if (l.axis === 'crosses') return `cross ${pattern[1] - l.index}`;
@@ -186,7 +289,7 @@ function stringName(l: LineRef, pattern: readonly [number, number]): string {
 }
 
 /** The plan for a frame: the guide's two-piece method, with the maker's holes where `maker` gives them. */
-export function planOf(pattern: readonly [number, number], maker: Maker | null = null): Plan {
+export function planOf(pattern: readonly [number, number], maker: Maker | null = null, method: Method = 'two-piece'): Plan {
   const [mains, crosses] = pattern;
   const { left, right } = mainOrder(mains);
   const perSide = Math.max(left.length, right.length);
@@ -203,6 +306,7 @@ export function planOf(pattern: readonly [number, number], maker: Maker | null =
 
   // The last main ends where the maker ties the mains off, so they start at the end that brings them there.
   const ties = p?.twoPiece?.mainsTieOff;
+  const one = method !== 'two-piece';
   const tieEnds = new Set((ties ?? []).map((t) => labelOf(t)?.end));
   const tieEnd = tieEnds.size === 1 ? [...tieEnds][0] ?? null : null;
   const mainsFrom: End = p?.mainsStart ? (p.mainsStart === 'head' ? 'to' : 'from') : tieEnd ? (perSide % 2 === 0 ? tieEnd : other(tieEnd)) : 'from';
@@ -213,23 +317,32 @@ export function planOf(pattern: readonly [number, number], maker: Maker | null =
     if (!s.length) return;
     const end: EndRef = { axis: 'mains', index: s[s.length - 1], end: endOf(s.length) };
     const side: Side = i === 0 ? 'left' : 'right';
-    const label = ties ? ties[Math.min(i, ties.length - 1)] : undefined;
+    // One piece: only the short side (the right) is tied off after the mains; around the world, neither.
+    if (method === 'atw' || (one && side !== SHORT)) return;
+    const label = one ? p?.onePiece?.mainsTieOff?.[0] : ties ? ties[Math.min(i, ties.length - 1)] : undefined;
     const into = label ? at(label, side) : s.length > 1 ? { axis: 'mains' as const, index: s[s.length - 2], end: end.end } : null;
     if (label || into) mainsTies.push({ at: end, into, name: label ? `${label} on the ${side}` : generic(into!) });
   });
 
   const top = crosses - 1;
   const first: EndRef = { axis: 'crosses', index: top, end: 'from' };
-  const startLabel = p?.twoPiece?.crossesStart;
+  const startLabel = one ? undefined : p?.twoPiece?.crossesStart;
   const crossesIn = { at: (startLabel && at(startLabel, 'left')) || first, name: named(startLabel, first) };
   if (startLabel) crossesIn.name = `${startLabel} on the left`;
 
-  const crossTies = p?.twoPiece?.crossesTieOff ?? [];
+  const crossTies = (method === 'atw' ? undefined : one ? p?.onePiece?.crossesTieOff : p?.twoPiece?.crossesTieOff) ?? [];
   const headTie = crossTies.find((t) => labelOf(t)?.end === 'to');
   const throatTie = crossTies.find((t) => labelOf(t)?.end === 'from');
-  const startTie: Tie | null = headTie ? { at: first, into: at(headTie, 'left'), name: `${headTie} on the left` } : null;
-  const finishSide: Side = crosses % 2 === 1 ? 'right' : 'left';
-  const last: EndRef = { axis: 'crosses', index: 0, end: finishSide === 'right' ? 'to' : 'from' };
+  // Around the world: the short side strings the top cross right to left and is tied off beside the long side's last main at the head.
+  const beside: EndRef | null = left.length > 1 ? { axis: 'mains', index: left[left.length - 2], end: 'to' } : null;
+  const startTie: Tie | null = method === 'atw'
+    ? beside && { at: first, into: beside, name: generic(beside) }
+    : headTie && !one ? { at: first, into: at(headTie, 'left'), name: `${headTie} on the left` } : null;
+  // The last cross: the bottom one, or (around the world, where the bottom one went in early) the one above it,
+  // which runs right to left when it is an even number from the head.
+  const lastIndex = method === 'atw' ? 1 : 0;
+  const finishSide: Side = method === 'atw' ? ((crosses - 1) % 2 === 0 ? 'left' : 'right') : crosses % 2 === 1 ? 'right' : 'left';
+  const last: EndRef = { axis: 'crosses', index: lastIndex, end: finishSide === 'right' ? 'to' : 'from' };
   const outer = (finishSide === 'right' ? right : left).at(-1);
   const genericInto: EndRef | null = outer === undefined ? null : { axis: 'mains', index: outer, end: 'from' };
   const crossesTie: Tie | null = throatTie
@@ -246,6 +359,23 @@ export function planOf(pattern: readonly [number, number], maker: Maker | null =
   add(startTie, 'crosses tie-off');
   add(crossesTie, 'crosses tie-off');
   return { maker, mainsFrom, skips, mainsTies, crossesIn, startTie, crossesTie, shared };
+}
+
+/** One piece: the short side strings the mains on this side and is tied off; the long side does the rest. */
+const SHORT: Side = 'right';
+
+/**
+ * The ways this frame can be strung. Two pieces always. One piece where the mains finish at the
+ * head, so the long side goes straight into the top cross; where they finish at the throat, one
+ * piece would string the crosses from the throat up, which some makers do not allow, so the
+ * around-the-world pattern stands in for it: one piece, crosses still from the head down.
+ */
+export function methodsOf(pattern: readonly [number, number], maker: Maker | null = null): Method[] {
+  const { left, right } = mainOrder(pattern[0]);
+  if (left.length !== right.length || left.length < 3 || pattern[1] < 6) return ['two-piece'];
+  const from = planOf(pattern, maker).mainsFrom;
+  const end = left.length % 2 === 1 ? other(from) : from;
+  return end === 'to' ? ['two-piece', 'one-piece'] : ['two-piece', 'atw'];
 }
 
 /** The holes a frame's plan sends two strings through. */
@@ -273,6 +403,10 @@ export interface Lengths {
   /** Metres to cut for each piece. */
   mainsM: number;
   crossesM: number;
+  /** One piece: the whole length, and how much of it the short side takes (the plain way; round the world). */
+  wholeM: number;
+  shortM: number;
+  shortAtwM: number;
 }
 
 export interface Knot {
@@ -331,7 +465,18 @@ export const SET_M = 40 * 0.3048;
 export function lengthsOf(beds: Beds): Lengths {
   const run = (axis: Axis) => beds[axis].lines.reduce((s, l) => s + (l.to - l.from) + WRAP_M, 0);
   const halfFoot = (m: number) => (Math.ceil(m * FT_PER_M * 2) / 2) / FT_PER_M;
-  return { mainsM: halfFoot(run('mains') + 2 * PULL_END_M), crossesM: halfFoot(run('crosses') + KNOT_END_M + PULL_END_M) };
+  // The short side: the mains to the right of the centre, a tie-off, and enough to reach the tension head.
+  const mains = beds.mains.lines.map((l) => l.to - l.from + WRAP_M);
+  const half = mains.slice(Math.ceil(mains.length / 2)).reduce((a, b) => a + b, 0);
+  const crosses = beds.crosses.lines.map((l) => l.to - l.from + WRAP_M);
+  const outer = mains[mains.length - 1] ?? 0;
+  return {
+    mainsM: halfFoot(run('mains') + 2 * PULL_END_M),
+    crossesM: halfFoot(run('crosses') + KNOT_END_M + PULL_END_M),
+    wholeM: halfFoot(run('mains') + run('crosses') + 2 * PULL_END_M),
+    shortM: halfFoot(half + PULL_END_M),
+    shortAtwM: halfFoot(half - outer + (crosses[crosses.length - 1] ?? 0) + PULL_END_M),
+  };
 }
 
 export const feet = (m: number): string => `${(Math.round(m * FT_PER_M * 2) / 2).toLocaleString('en')} ft`;
@@ -365,6 +510,12 @@ export interface StepOptions {
   setup?: Setup;
   /** The maker's stringing instructions for this frame, where researched. */
   maker?: Maker | null;
+  /** One string to a beat, for following along with the racquet on the machine. */
+  single?: boolean;
+  /** The machine the pulls are worded for; null: any. */
+  machine?: Machine | null;
+  /** Two pieces unless the frame allows the way asked for (`methodsOf`). */
+  method?: Method;
 }
 
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
@@ -397,13 +548,17 @@ function makerSaid(m: Maker): string {
  * Every step of stringing a racquet with this pattern, grouped as a stringer would: cut and mount,
  * start the mains, work them out, tie off, start the crosses, weave, work down, tie off, finish.
  * `lengths` adds the cutting lengths when the model's strings are known; `setup` the strings and
- * tensions chosen on the Build page; `maker` the maker's own holes, where they are known.
+ * tensions chosen on the Build page; `maker` the maker's own holes, where they are known;
+ * `machine` words every pull for a kind of machine; `single` gives every string its own beat.
  */
-export function stringingSteps(pattern: readonly [number, number], { lengths = null, setup = STOCK_SETUP, maker = null }: StepOptions = {}): Step[] {
+export function stringingSteps(pattern: readonly [number, number], { lengths = null, setup = STOCK_SETUP, maker = null, single = false, machine = null, method: asked = 'two-piece' }: StepOptions = {}): Step[] {
   const [mains, crosses] = pattern;
   const { left, right } = mainOrder(mains);
   const perSide = Math.max(left.length, right.length);
-  const plan = planOf(pattern, maker);
+  const method: Method = methodsOf(pattern, maker).includes(asked) ? asked : 'two-piece';
+  const one = method !== 'two-piece';
+  const atw = method === 'atw';
+  const plan = planOf(pattern, maker, method);
   const from = plan.mainsFrom;
   const main = (index: number): LineRef => ({ axis: 'mains', index });
   const cross = (index: number): LineRef => ({ axis: 'crosses', index });
@@ -411,22 +566,42 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
   const startOf = (k: number): End => (k % 2 === 1 ? from : other(from));
   const endOf = (k: number): End => other(startOf(k));
   const way = (start: End) => (start === 'from' ? 'up from the throat' : 'down from the head');
-  const hybrid = isHybrid(setup);
+  /** One piece is one string: the mains' throughout. */
+  const hybrid = !one && isHybrid(setup);
   const steps: Step[] = [];
   const strung: LineRef[] = [];
-  const add = (s: Omit<Step, 'strung' | 'shared' | 'source'> & { shared?: string[]; source?: Step['source'] }) => {
-    steps.push({ shared: [], source: null, ...s, strung: [...strung] });
+  const add = (s: Omit<Step, 'strung' | 'shared' | 'source' | 'checks'> & { shared?: string[]; source?: Step['source']; checks?: string[] }) => {
+    steps.push({ shared: [], source: null, checks: [], ...s, strung: [...strung] });
     for (const b of s.beats) for (const p of b.pulls) strung.push(p.line);
   };
   const cl = left[0];
   const cr = right[0];
-  const { mains: mp, crosses: cp } = setup;
+  const mp = setup.mains;
+  const cp = one ? setup.mains : setup.crosses;
   const brand = maker ? `${maker.brand}’s` : 'The usual';
+  const holeAt = holeNamer(pattern, plan.skips);
+  /** A hole by its label; a string's own name where the count does not reach it. */
+  const at = (e: EndRef) => holeAt(e)?.label ?? `${stringName(e, pattern)}’s hole`;
+  const sideOfMain = (index: number): Side => (left.includes(index) ? 'left' : 'right');
+  const flying = machine?.clamps === 'flying';
+  /** Taking a string to the tension head, as this machine does it. */
+  const pulled = (p: Piece, e: EndRef) => machine
+    ? `Take it from ${at(e)} to the tension head and ${PULL_HOW[machine.tensioner].verb}${p.tensionLb === null ? '' : `, at ${lb(p.tensionLb)}`}.`
+    : `Pull it ${tensionTo(p)}.`;
+  const clamped = (e: EndRef, beside: string | null) => flying && beside
+    ? `Clamp it to ${beside} with a flying clamp, close to the frame at the ${e.axis === 'mains' ? endName(e.end) : e.end === 'from' ? 'left' : 'right'}, then let the tension head go.`
+    : `Clamp it just inside the frame ${e.axis === 'mains' ? `at the ${endName(e.end)}` : `on the ${e.end === 'from' ? 'left' : 'right'}`}, then let the tension head go.`;
 
   // ---------- prepare ----------
 
-  const pieces = [pieceSaid('Mains', mp), pieceSaid('Crosses', hybrid || cp.tensionLb !== mp.tensionLb ? cp : { ...cp, name: cp.name && 'the same string', about: null })].filter(Boolean);
-  const cut = lengths
+  const pieces = one ? [pieceSaid('String', mp)].filter(Boolean) : [pieceSaid('Mains', mp), pieceSaid('Crosses', hybrid || cp.tensionLb !== mp.tensionLb ? cp : { ...cp, name: cp.name && 'the same string', about: null })].filter(Boolean);
+  const cut = one
+    ? [lengths
+      ? `Cut one length of about ${feet(lengths.wholeM)} (${metres(lengths.wholeM)}): our estimate from this model. Measure ${feet(atw ? lengths.shortAtwM : lengths.shortM)} (${metres(atw ? lengths.shortAtwM : lengths.shortM)}) from one end and mark it: that is the short side.`
+      : 'Use one whole length. Measure the short side from one end and mark it: the maker’s pattern gives its length, and without one, allow the mains of one side and two feet over.',
+      atw ? `The short side strings the mains to the right of the centre but the last, then the top cross; the long side strings the rest.` : `The short side strings the ${right.length} mains to the right of the centre and is tied off; the long side strings the mains to the left and every cross.`,
+      ...(isHybrid(setup) ? ['A hybrid cannot be strung in one piece: this guide shows the mains’ string throughout. Choose two-piece to use both.'] : [])]
+    : lengths
     ? [`Cut about ${feet(lengths.mainsM)} (${metres(lengths.mainsM)}) for the mains and ${feet(lengths.crossesM)} (${metres(lengths.crossesM)}) for the crosses: our estimate from this model, with room for the tension head and the knots.`,
        hybrid ? 'This is a hybrid, so the two pieces come from two strings: a half set (usually 20 ft) or a reel of each.'
        : lengths.mainsM + lengths.crossesM <= SET_M ? 'One 40 ft set covers both pieces.' : 'That is more than one 40 ft set: use a reel, or a longer set.']
@@ -443,41 +618,76 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     if (g) g.whats.push(h.what);
     else byHole.push({ at: h.at, name: h.name, whats: [h.what] });
   }
+  const machineSaid = machine ? [PULL_HOW[machine.tensioner].says, CLAMP_HOW[machine.clamps]] : [];
+  const tensionSet = mp.tensionLb === null ? 'The tension is set on the machine.'
+    : cp.tensionLb !== null && cp.tensionLb !== mp.tensionLb ? `The machine is set to ${lb(mp.tensionLb)} for the mains (${lb(cp.tensionLb)} comes later, for the crosses).`
+    : `The machine is set to ${lb(mp.tensionLb)}.`;
   add({
     phase: 'prepare',
     title: 'Cut the string and mount the frame',
-    says: [`This frame is ${mains} × ${crosses}, strung with two pieces: one for the ${mains} mains, one for the ${crosses} crosses.`,
+    says: [atw
+      ? `This frame is ${mains} × ${crosses}, strung here with one piece, around the world: its mains finish at the throat, and this pattern takes the string round the outside so the crosses still go in from the head down.`
+      : one ? `This frame is ${mains} × ${crosses}, strung here with one piece: its mains finish at the head, so the long side goes straight on into the top cross.`
+      : `This frame is ${mains} × ${crosses}, strung with two pieces: one for the ${mains} mains, one for the ${crosses} crosses.`,
+      ...(atw ? ['There are several around-the-world patterns. This is a common one, and we have not checked it against a published source: if your maker gives its own one-piece instructions, follow those.'] : []),
       pattern_, ...pieces, ...cut, ...gut,
-      'Mount the frame face up, held at the head and throat (and at 3 and 9 o’clock on a six-point mount). Tighten the supports evenly, just enough to hold it.'],
+      'Mount the frame face up, held at the head and throat (and at 3 and 9 o’clock on a six-point mount). Tighten the supports evenly, just enough to hold it.',
+      ...machineSaid],
     view: { kind: 'bed' },
     beats: [{ label: 'Supports at the head, throat and sides', pulls: [], tensioned: [],
-      marks: [{ kind: 'mount', where: 'head' }, { kind: 'mount', where: 'throat' }, { kind: 'mount', where: 'left' }, { kind: 'mount', where: 'right' }] },
-      ...(byHole.length ? [{ label: `${byHole.length} ${byHole.length === 1 ? 'hole' : 'holes'} for more than one string`, pulls: [], tensioned: [], marks: byHole.map((g) => ({ kind: 'shared' as const, at: g.at })), view: { kind: 'ends' as const, at: byHole.map((g) => g.at) } }] : [])],
+      marks: [{ kind: 'mount', where: 'head' }, { kind: 'mount', where: 'throat' }, { kind: 'mount', where: 'left' }, { kind: 'mount', where: 'right' }],
+      does: ['Mount the frame face up and snug the supports evenly: firm enough that it cannot rock, never forced.'] },
+      ...(byHole.length ? [{ label: `${byHole.length} ${byHole.length === 1 ? 'hole' : 'holes'} for more than one string`, pulls: [], tensioned: [], marks: byHole.map((g) => ({ kind: 'shared' as const, at: g.at })), view: { kind: 'ends' as const, at: byHole.map((g) => g.at) },
+        does: [`Find the holes that will take two strings, ringed on the frame: ${list(byHole.map((g) => g.name))}. Cut a pull loop for each.`] }] : [])],
     knot: null,
     detail: byHole.map((g) => `${cap(g.name)}: ${list([stringName(g.at, pattern), ...g.whats.map((w) => `the ${w}`)])}.`),
     shared: holes.length ? [
       `${byHole.length} ${byHole.length === 1 ? 'hole takes' : 'holes take'} more than one string, marked on the frame: ${list(byHole.map((g) => `${g.name} (${list([stringName(g.at, pattern), ...g.whats.map((w) => `the ${w}`)])})`))}.`,
       `Get ready now: cut ${holes.length} pull loops of thin, slick string, and have sharp cutters and smooth-jawed pliers to hand. The guide says when each loop goes in.${maker ? '' : ' Your maker’s pattern may name other tie-off holes; the ways below work for any of them.'}`,
     ] : [],
+    checks: ['No cracks in the frame, and no split or flattened grommets.', tensionSet, 'The frame cannot rock in the supports.'],
     source: maker ? { brand: maker.brand, url: maker.pattern.source.url, by: maker.pattern.source.by, name: sourceName(maker) } : null,
   });
 
   // ---------- mains ----------
 
   const centre = [main(cl), ...(cr === undefined ? [] : [main(cr)])];
+  const far = other(from);
+  const feed: Beat = { label: `In at the ${endName(from)}, out at the ${endName(far)}`, pulls: centre.map((l) => ({ line: l, start: from, after: null })), tensioned: [],
+    marks: centre.map((l) => ({ kind: 'hole' as const, at: { ...l, end: from } })), view: { kind: 'ends', at: centre.map((l) => ({ ...l, end: from })) },
+    does: [`Feed the two ends in at ${list(centre.map((l) => `${at({ ...l, end: from })} on the ${sideOfMain(l.index)}`))}, along the bed and out at the ${endName(far)}.`,
+      one ? 'The short side goes on the right. Pull through until your mark sits at the middle of the loop.' : 'Pull through until the two ends are the same length.'] };
+  // One at a time, the first held by a clamp on the other so the loop at the start cannot slip.
+  const [first, second] = centre.length === 2 ? [centre[1], centre[0]] : [centre[0], undefined];
+  const centreBeats: Beat[] = !single || !second
+    ? [{ label: `Pull each ${tensionTo(mp)} and clamp`, pulls: [], tensioned: centre, marks: centre.map((l) => ({ kind: 'clamp' as const, at: { ...l, end: far } })),
+        does: [`Clamp one centre main to hold it, pull the other ${tensionTo(mp)} at the ${endName(far)} and clamp it; then pull and clamp the first.`] }]
+    : [
+      { label: `Centre main, ${sideOfMain(first.index)}: pull and clamp`, pulls: [], tensioned: [first],
+        marks: [{ kind: 'clamp', at: { ...second, end: far } }, { kind: 'clamp', at: { ...first, end: far } }],
+        view: { kind: 'lines', lines: centre },
+        does: [flying
+          ? `Pull the loop at the ${endName(from)} snug by hand and put a flying clamp over both centre mains: there is no tensioned string to clamp to yet, so this clamp is the anchor. Your machine’s manual says how it holds the very first pull (often a start pin in the next hole); follow it.`
+          : `Clamp the ${sideOfMain(second.index)} centre main just inside the frame at the ${endName(far)}: it holds the loop while you pull the other.`,
+          pulled(mp, { ...first, end: far }), clamped({ ...first, end: far }, null)] },
+      { label: `Centre main, ${sideOfMain(second.index)}: pull and clamp`, pulls: [], tensioned: [second], marks: [{ kind: 'clamp', at: { ...second, end: far } }],
+        view: { kind: 'lines', lines: centre },
+        does: [`Now the ${sideOfMain(second.index)} centre main. ${pulled(mp, { ...second, end: far })}`,
+          flying ? `While it is pulling, move the clamp to hold the two tensioned centre mains together, just inside the frame at the ${endName(far)}, then let the tension head go.`
+            : 'Once it is pulling, open its clamp; clamp it again just inside the frame, then let the tension head go.'] },
+    ];
   add({
     phase: 'mains',
     title: 'Start at the two centre mains',
-    says: [`Feed both ends of the mains piece in at the two centre holes of the ${endName(from)}, along the bed and out through the ${endName(other(from))}. Pull through until the ends are even.`,
-      `Pull one centre main ${tensionTo(mp)} at the ${endName(other(from))} and clamp it just inside the frame, then the other. Every string from here on is the same: pull, clamp, move on.`],
+    says: [one
+      ? `Feed the two ends in at the two centre holes of the ${endName(from)}, along the bed and out through the ${endName(far)}: the short side on the right. Pull through until your mark is at the middle of the loop.`
+      : `Feed both ends of the mains piece in at the two centre holes of the ${endName(from)}, along the bed and out through the ${endName(far)}. Pull through until the ends are even.`,
+      `Pull one centre main ${tensionTo(mp)} at the ${endName(far)} and clamp it just inside the frame, then the other. Every string from here on is the same: pull, clamp, move on.`],
     view: { kind: 'lines', lines: centre },
-    beats: [
-      { label: `In at the ${endName(from)}, out at the ${endName(other(from))}`, pulls: centre.map((l) => ({ line: l, start: from, after: null })), tensioned: [],
-        marks: centre.map((l) => ({ kind: 'hole' as const, at: { ...l, end: from } })), view: { kind: 'ends', at: centre.map((l) => ({ ...l, end: from })) } },
-      { label: `Pull each ${tensionTo(mp)} and clamp`, pulls: [], tensioned: centre, marks: centre.map((l) => ({ kind: 'clamp' as const, at: { ...l, end: other(from) } })) },
-    ],
+    beats: [feed, ...centreBeats],
     knot: null,
-    detail: [`Centre mains: in at the ${endName(from)}, out at the ${endName(other(from))}, then tensioned one at a time.`],
+    detail: [`Centre mains: in at the ${endName(from)}, out at the ${endName(far)}, then tensioned one at a time.`],
+    checks: ['The two centre mains run straight up the bed, side by side, not crossed.', 'Both are clamped before you go on.'],
   });
   /** The hole number, out from the centre at this end, of the k-th main. */
   const holeNo = (k: number, end: End) => {
@@ -487,117 +697,270 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
   };
   const outward: Beat[] = [];
   const outwardDetail: string[] = [];
-  for (let k = 2; k <= perSide; k++) {
+  /** Around the world leaves the outermost main of each side for later. */
+  const outTo = atw ? perSide - 1 : perSide;
+  for (let k = 2; k <= outTo; k++) {
     const sides = [left, right].filter((s) => s[k - 1] !== undefined);
     const pulls: Pull[] = sides.map((s) => ({ line: main(s[k - 1]), start: startOf(k), after: { ...main(s[k - 2]), end: endOf(k - 1) } }));
     // Round the outside from the main before: past any holes the mains skip at that end.
     const turn = startOf(k);
     const passed = plan.skips[turn].filter((n) => n > holeNo(k - 1, turn) && n < holeNo(k, turn)).map((n) => `${n}${turn === 'to' ? 'H' : 'T'}`);
-    const label = (sides.length === 2 ? `Mains ${k}, left and right: ${way(startOf(k))}` : `Main ${k}, ${sides[0] === left ? 'left' : 'right'}: ${way(startOf(k))}`)
-      + (passed.length ? `, past ${list(passed)}` : '');
-    outward.push({ label, pulls, tensioned: pulls.map((p) => p.line), marks: pulls.map((p) => ({ kind: 'clamp' as const, at: { ...p.line, end: endOf(k) } })) });
+    const pass = passed.length ? `, past ${list(passed)}` : '';
+    const label = (sides.length === 2 ? `Mains ${k}, left and right: ${way(startOf(k))}` : `Main ${k}, ${sides[0] === left ? 'left' : 'right'}: ${way(startOf(k))}`) + pass;
+    const does = (p: Pull) => [
+      `Round the outside of the ${endName(turn)} from ${at(p.after!)} to ${at({ ...p.line, end: turn })}${passed.length ? `, past ${list(passed)} (${passed.length === 1 ? 'it is' : 'they are'} for crosses)` : ''}. Feed it ${way(turn)} and out at ${at({ ...p.line, end: endOf(k) })}.`,
+      pulled(mp, { ...p.line, end: endOf(k) }),
+      clamped({ ...p.line, end: endOf(k) }, `main ${k - 1} beside it`),
+    ];
+    if (single) {
+      for (const p of pulls) {
+        const side = sideOfMain(p.line.index);
+        outward.push({ label: `Main ${k}, ${side}: ${way(startOf(k))}${pass}`, pulls: [p], tensioned: [p.line], marks: [{ kind: 'clamp', at: { ...p.line, end: endOf(k) } }],
+          view: { kind: 'lines', lines: [{ axis: 'mains', index: p.after!.index }, p.line] }, does: does(p) });
+      }
+    } else {
+      outward.push({ label, pulls, tensioned: pulls.map((p) => p.line), marks: pulls.map((p) => ({ kind: 'clamp' as const, at: { ...p.line, end: endOf(k) } })), does: does(pulls[0]) });
+    }
     outwardDetail.push(label + (passed.length ? ` (skipped: go round the outside past ${passed.length === 1 ? 'it' : 'them'})` : '') + '.');
   }
   const skipped = [...plan.skips.to.map((n) => `${n}H`), ...plan.skips.from.map((n) => `${n}T`)];
   add({
     phase: 'mains',
     title: 'Work the mains outwards',
-    says: [`Take each end round the outside of the frame into the next main hole out, and pull it through. The mains go alternately ${way(other(from))} and ${way(from)}, ${perSide - 1} more on each side.`,
+    says: [`Take each end round the outside of the frame into the next main hole out, and pull it through. The mains go alternately ${way(other(from))} and ${way(from)}, ${outTo - 1} more on each side.`,
+      ...(atw ? ['Stop one main short on each side: the two outermost mains go in later, as the sides of the box.'] : []),
       ...(skipped.length ? [`${brand} pattern has the mains skip ${list(skipped)}: those holes are for crosses, so going round the outside to the next main, pass them by.`] : []),
-      `One side at a time: pull ${tensionTo(mp)}, clamp, then the other side. Keep the clamps close to the frame and move them out with you.`],
+      `One side at a time: pull ${tensionTo(mp)}, clamp, then the other side. Keep the clamps close to the frame and move them out with you.`,
+      'Never get more than a main or two ahead on one side: the frame is pulled evenly only when the two sides keep step.'],
     view: { kind: 'bed' },
     beats: outward,
     knot: null,
     detail: outwardDetail,
+    checks: [`${outTo} mains on each side${left.length === right.length ? '' : ` (${left.length} left, ${right.length} right)`}, every one in its own hole.`,
+      ...(skipped.length ? [`${list(skipped)} on each side ${skipped.length === 1 ? 'is' : 'are'} still empty.`] : []),
+      'No string crosses over another on the outside of the frame.'],
   });
   const mainsEnds = new Set(plan.mainsTies.map((t) => t.at.end));
   const mainsEnd = mainsEnds.size === 1 ? endName([...mainsEnds][0]) : 'throat and head';
-  const mainsTiesStep = steps.length;
-  add({
-    phase: 'mains',
-    title: 'Tie off the mains',
-    says: [`The last mains finish at the ${mainsEnd}. Take each end round into its tie-off hole: ${list(plan.mainsTies.map((t) => t.name))}${maker ? `, as ${maker.brand} has it` : ', the hole of the main next in, which that main already goes through'}.`,
-      `${tieTension(mp)}, then tie a double half hitch round the anchor string. Release the clamps only once both knots are tight.`],
-    view: { kind: 'ends', at: plan.mainsTies.flatMap((t) => [t.at, ...(t.into ? [t.into] : [])]) },
-    beats: [{ label: 'Into the tie-off holes, then the knot', pulls: [], tensioned: [], marks: plan.mainsTies.flatMap((t) => (t.into ? [{ kind: 'tie' as const, at: t.at, into: t.into }] : [])) }],
-    knot: 'double-half-hitch',
-    detail: [],
-  });
+  let mainsTiesStep = steps.length;
+  const tieDoes = (t: Tie, p: Piece, knot: KnotId) => [
+    `Take the end round the outside from ${at(t.at)} into the tie-off hole, ${t.name}.`,
+    `${tieTension(p)}.`,
+    `Tie a ${KNOTS[knot].name.toLowerCase()} round the anchor string, pull it down tight against the frame, then release the clamp.`,
+  ];
+  const tieMark = (t: Tie): Mark[] => (t.into ? [{ kind: 'tie', at: t.at, into: t.into }] : []);
+  const tieBeats = (ties: Tie[], p: Piece): Beat[] => (single
+    ? ties.map((t) => ({ label: `Tie off at ${t.name}`, pulls: [], tensioned: [], marks: tieMark(t), knot: 'double-half-hitch' as const,
+        view: t.into ? { kind: 'knot' as const, at: t.into } : { kind: 'ends' as const, at: [t.at] }, does: tieDoes(t, p, 'double-half-hitch') }))
+    : [{ label: ties.length > 1 ? 'Into the tie-off holes, then the knot' : 'Into the tie-off hole, then the knot', pulls: [], tensioned: [], marks: ties.flatMap(tieMark), knot: 'double-half-hitch',
+        does: ties[0] ? tieDoes(ties[0], p, 'double-half-hitch') : [] }]);
+  if (!one) {
+    add({
+      phase: 'mains',
+      title: 'Tie off the mains',
+      says: [`The last mains finish at the ${mainsEnd}. Take each end round into its tie-off hole: ${list(plan.mainsTies.map((t) => t.name))}${maker ? `, as ${maker.brand} has it` : ', the hole of the main next in, which that main already goes through'}.`,
+        `${tieTension(mp)}, then tie a double half hitch round the anchor string. Release the clamps only once both knots are tight.`],
+      view: { kind: 'ends', at: plan.mainsTies.flatMap((t) => [t.at, ...(t.into ? [t.into] : [])]) },
+      beats: tieBeats(plan.mainsTies, mp),
+      knot: 'double-half-hitch',
+      detail: [],
+      checks: ['Each knot sits tight against the frame, with nothing slack behind it.', 'The clamps are off the mains and out of the way of the crosses.'],
+    });
+  } else if (!atw) {
+    add({
+      phase: 'mains',
+      title: 'Tie off the short side',
+      says: [`Both sides finish at the ${mainsEnd}. Only the short side, on the right, is tied off now: take its end round into ${list(plan.mainsTies.map((t) => t.name))}${maker?.pattern.onePiece?.mainsTieOff ? `, as ${whoSays(maker)} has it` : ', the hole of the main next in'}.`,
+        `${tieTension(mp)}, then tie a double half hitch round the anchor string. Leave the long side clamped: it goes on into the crosses.`],
+      view: { kind: 'ends', at: plan.mainsTies.flatMap((t) => [t.at, ...(t.into ? [t.into] : [])]) },
+      beats: tieBeats(plan.mainsTies, mp),
+      knot: 'double-half-hitch',
+      detail: [],
+      checks: ['The short side’s knot sits tight against the frame.', 'The long side is still clamped.'],
+    });
+  }
 
   // ---------- crosses ----------
 
-  /** The j-th cross from the head (from 1) runs left to right when j is odd. */
-  const rightward = (j: number) => j % 2 === 1;
-  const crossStart = (j: number): End => (rightward(j) ? 'from' : 'to');
-  const crossEnd = (j: number): End => (rightward(j) ? 'to' : 'from');
+  /**
+   * Where the j-th cross from the head (from 1) goes in. Two pieces and plain one piece: the first from
+   * the left, then turn about. Around the world: the top cross from the right (the short side), the
+   * bottom one from the left, and those between turn about from the right.
+   */
+  const crossStart = (j: number): End => (!atw ? (j % 2 === 1 ? 'from' : 'to') : j === 1 ? 'to' : j === crosses ? 'from' : j % 2 === 0 ? 'to' : 'from');
+  const rightward = (j: number) => crossStart(j) === 'from';
+  const crossEnd = (j: number): End => other(crossStart(j));
   const dirOf = (j: number) => (rightward(j) ? 'left to right' : 'right to left');
-  const crossBeat = (j: number): Beat => {
+  const sideAt = (e: End) => (e === 'from' ? 'left' : 'right');
+  /** Over or under the first main a cross meets, the way it runs. */
+  const firstWeave = (j: number) => (isOver(pattern, rightward(j) ? 0 : mains - 1, crosses - j) ? 'over' : 'under');
+  const weaveSaid = (j: number, above: boolean) => `Weave ${dirOf(j)}: ${firstWeave(j)} the first main, ${firstWeave(j) === 'over' ? 'under' : 'over'} the next, and so on${above ? ', the opposite of the cross above at every main' : ''}.`;
+  /** A cross going in: after the string end it comes round from (null: it starts free), which the one above it by default. */
+  const crossBeat = (j: number, after: EndRef | null = j === 1 ? null : { ...cross(crosses - j + 1), end: crossEnd(j - 1) }): Beat => {
     const index = crosses - j;
+    const out: EndRef = { ...cross(index), end: crossEnd(j) };
+    const above = j > 1 && j < crosses ? true : j === crosses && !atw;
     return {
       label: `Cross ${j} of ${crosses}: ${dirOf(j)}`,
-      pulls: [{ line: cross(index), start: crossStart(j), after: j === 1 ? null : { ...cross(index + 1), end: crossEnd(j - 1) }, over: j % 2 === 1 }],
+      pulls: [{ line: cross(index), start: crossStart(j), after, over: isOver(pattern, 0, index) }],
       tensioned: [cross(index)],
-      marks: [{ kind: 'clamp', at: { ...cross(index), end: crossEnd(j) } }],
+      marks: [{ kind: 'clamp', at: out }, { kind: 'weave', lines: [cross(index)] }],
+      ...(single ? { view: { kind: 'lines' as const, lines: above ? [cross(index + 1), cross(index)] : [cross(index)] } } : {}),
+      does: [
+        ...(after ? [`Round the outside on the ${sideAt(crossStart(j))} from ${at(after)} to ${at({ ...cross(index), end: crossStart(j) })}.`] : []),
+        weaveSaid(j, above),
+        `Draw it through steadily, out at ${at(out)} on the ${sideAt(out.end)}, and straighten it. ${pulled(cp, out)}`,
+        clamped(out, above ? `cross ${j - 1} above it` : null),
+      ],
     };
   };
   const top = crosses - 1;
   const crossesDiffer = cp.tensionLb !== null && mp.tensionLb !== null && cp.tensionLb !== mp.tensionLb;
   const st = plan.startTie;
-  const crossesStartStep = steps.length;
-  add({
-    phase: 'crosses',
-    title: 'Start the crosses at the head',
-    says: [`Crosses start at the top, under the head, and work down to the throat: starting at the head keeps the frame from being pulled long.${hybrid && cp.name ? ` Change to the crosses piece, ${cp.name}.` : ''}`,
-      st
-        ? `Feed it in at ${plan.crossesIn.name}, leaving a tail long enough to pull to tension, and clamp the tail.`
-        : `Feed it in at ${plan.crossesIn.name} and tie a starting knot round the anchor string outside the frame.`,
-      `Weave the first cross over one main and under the next, all the way across, then pull it ${tensionTo(cp)}${crossesDiffer ? ', the crosses’ own tension' : ''} and clamp.`,
-      ...(st ? [`${whoSays(maker!)} ties the tail off at ${st.name} rather than with a starting knot: take it round into ${st.name}, pull it to tension and tie a double half hitch. (A starting knot at the first hole is the common alternative.)`] : [])],
-    view: { kind: 'lines', lines: [cross(top)] },
-    beats: [
-      { label: `In at ${plan.crossesIn.name}${st ? '' : ', starting knot'}`, pulls: [], tensioned: [], marks: [{ kind: 'hole', at: plan.crossesIn.at }], view: { kind: 'ends', at: [plan.crossesIn.at] } },
-      { ...crossBeat(1), label: 'Weave across, pull and clamp' },
-      ...(st?.into ? [{ label: `The tail into ${st.name}, then the knot`, pulls: [], tensioned: [], marks: [{ kind: 'tie' as const, at: st.at, into: st.into }], view: { kind: 'ends' as const, at: [st.at, st.into] } }] : []),
-    ],
-    knot: st ? 'double-half-hitch' : 'starting',
-    detail: [`Cross 1 of ${crosses}: ${dirOf(1)}, ${st ? `its tail tied off at ${st.name}` : 'tied with a starting knot'}.`],
-  });
-  const shown = Math.min(WEAVE_SHOWN, crosses - 1);
-  const weave = Array.from({ length: shown }, (_, i) => crossBeat(i + 2));
+  let crossesStartStep = steps.length;
+  /** The crosses still to weave once the first is in: from this one (from the head) to that. */
+  let nextCross = 2;
+  const lastCross = atw ? crosses - 1 : crosses;
+  /** The end the second cross comes round from, where it is not the first cross's. */
+  let secondAfter: EndRef | undefined;
+  if (!one) {
+    const firstCross = crossBeat(1);
+    add({
+      phase: 'crosses',
+      title: 'Start the crosses at the head',
+      says: [`Crosses start at the top, under the head, and work down to the throat: starting at the head keeps the frame from being pulled long.${hybrid && cp.name ? ` Change to the crosses piece, ${cp.name}.` : ''}`,
+        st
+          ? `Feed it in at ${plan.crossesIn.name}, leaving a tail long enough to pull to tension, and clamp the tail.`
+          : `Feed it in at ${plan.crossesIn.name} and tie a starting knot round the anchor string outside the frame.`,
+        `Weave the first cross over one main and under the next, all the way across, then pull it ${tensionTo(cp)}${crossesDiffer ? ', the crosses’ own tension' : ''} and clamp.`,
+        ...(st ? [`${whoSays(maker!)} ties the tail off at ${st.name} rather than with a starting knot: take it round into ${st.name}, pull it to tension and tie a double half hitch. (A starting knot at the first hole is the common alternative.)`] : [])],
+      view: { kind: 'lines', lines: [cross(top)] },
+      beats: [
+        { label: `In at ${plan.crossesIn.name}${st ? '' : ', starting knot'}`, pulls: [], tensioned: [], marks: [{ kind: 'hole', at: plan.crossesIn.at }], view: single && !st ? { kind: 'knot', at: plan.crossesIn.at } : { kind: 'ends', at: [plan.crossesIn.at] },
+          ...(st ? {} : { knot: 'starting' as const }),
+          does: [st ? `Feed the crosses piece in at ${plan.crossesIn.name}, leaving a tail long enough to reach the tension head, and clamp the tail.`
+            : `Feed the crosses piece in at ${plan.crossesIn.name} and tie a starting knot round the anchor string on the outside of the frame. Pull it snug.`,
+            ...(crossesDiffer ? [`Set the machine to ${lb(cp.tensionLb!)} for the crosses.`] : [])] },
+        { ...firstCross, label: 'Weave across, pull and clamp' },
+        ...(st?.into ? [{ label: `The tail into ${st.name}, then the knot`, pulls: [], tensioned: [], marks: [{ kind: 'tie' as const, at: st.at, into: st.into }], view: single ? { kind: 'knot' as const, at: st.into } : { kind: 'ends' as const, at: [st.at, st.into] },
+          knot: 'double-half-hitch' as const, does: tieDoes(st, cp, 'double-half-hitch') }] : []),
+      ],
+      knot: st ? 'double-half-hitch' : 'starting',
+      detail: [`Cross 1 of ${crosses}: ${dirOf(1)}, ${st ? `its tail tied off at ${st.name}` : 'tied with a starting knot'}.`],
+      checks: [st ? 'The tail’s knot is tight against the frame.' : 'The starting knot is too fat to pull into the grommet, and snug against the frame.',
+        `The first cross goes ${firstWeave(1)} the first main and alternates all the way across.`],
+    });
+  } else if (!atw) {
+    // The long side, on the left, comes round from its last main straight into the top cross: no knot.
+    const longEnd: EndRef = { ...main(left[perSide - 1]), end: endOf(perSide) };
+    add({
+      phase: 'crosses',
+      title: 'Start the crosses with the long side',
+      says: ['The long side goes straight on: round the outside of the head from its last main into the top cross’s hole. There is no knot to tie, which is the point of one piece.',
+        `Weave the first cross over one main and under the next, all the way across, then pull it ${tensionTo(cp)} and clamp. Crosses work down from the head to the throat.`],
+      view: { kind: 'lines', lines: [cross(top)] },
+      beats: [{ ...crossBeat(1, longEnd), label: 'Round into the top cross, weave, pull and clamp' }],
+      knot: null,
+      detail: [`Cross 1 of ${crosses}: ${dirOf(1)}, straight on from the long side’s last main.`],
+      checks: [`The first cross goes ${firstWeave(1)} the first main and alternates all the way across.`, 'The long side has not crossed over another string on the outside of the head.'],
+    });
+  } else {
+    // Around the world. The short side: the top cross, right to left, then tied off.
+    const shortEnd: EndRef = { ...main(right[perSide - 2]), end: endOf(perSide - 1) };
+    add({
+      phase: 'crosses',
+      title: 'The short side strings the top cross',
+      says: ['The short side, on the right, has one job left: round the outside of the head into the top cross’s hole, and across from right to left.',
+        `Weave it over one main and under the next, pull it ${tensionTo(cp)} and clamp. Then take the end round into ${st?.name ?? 'the next hole'}, pull it to tension and tie a double half hitch.`],
+      view: { kind: 'lines', lines: [cross(top)] },
+      beats: [{ ...crossBeat(1, shortEnd), label: 'The top cross, right to left' },
+        ...(st ? tieBeats([st], cp) : [])],
+      knot: 'double-half-hitch',
+      detail: [`Cross 1 of ${crosses}: ${dirOf(1)}, by the short side, then tied off.`],
+      checks: [`The top cross goes ${firstWeave(1)} the first main and alternates all the way across.`, 'The short side’s knot is tight against the frame.'],
+    });
+    // The long side: down its own outermost main, across the bottom, up the other outermost main.
+    const n = perSide;
+    const ownOuter = main(left[n - 1]);
+    const farOuter = main(right[n - 1]);
+    const down: Pull = { line: ownOuter, start: startOf(n), after: { ...main(left[n - 2]), end: endOf(n - 1) } };
+    const bottom = crossBeat(crosses, { ...ownOuter, end: endOf(n) });
+    const up: Pull = { line: farOuter, start: endOf(n), after: { ...cross(0), end: crossEnd(crosses) } };
+    const outerDoes = (p: Pull, wovenThrough: string) => [
+      `Round the outside from ${at(p.after!)} to ${at({ ...p.line, end: p.start })}. Feed it ${way(p.start)}, ${wovenThrough}, and out at ${at({ ...p.line, end: other(p.start) })}.`,
+      pulled(mp, { ...p.line, end: other(p.start) }),
+      clamped({ ...p.line, end: other(p.start) }, `main ${n - 1} beside it`),
+    ];
+    const outerBeat = (p: Pull, label: string, wovenThrough: string): Beat => ({ label, pulls: [p], tensioned: [p.line], marks: [{ kind: 'clamp', at: { ...p.line, end: other(p.start) } }],
+      ...(single ? { view: { kind: 'lines' as const, lines: [p.line] } } : {}), does: outerDoes(p, wovenThrough) });
+    add({
+      phase: 'crosses',
+      title: 'The long side goes round the outside',
+      says: ['The long side, on the left, now makes three sides of a box: down its own outermost main, across the bottom cross, and up the outermost main on the other side.',
+        'That brings it out at the head on the right, ready to string the rest of the crosses from the top down.',
+        'The outermost mains go in after the top cross, and the second after the bottom one too: weave each through the crosses it meets, the opposite way to the main beside it.'],
+      view: { kind: 'bed' },
+      beats: [
+        outerBeat(down, `Main ${n}, left: ${way(down.start)}`, 'weaving through the top cross'),
+        { ...bottom, label: `Cross ${crosses} of ${crosses}, the bottom one: ${dirOf(crosses)}` },
+        outerBeat(up, `Main ${n}, right: ${way(up.start)}`, 'weaving through the bottom cross and the top one'),
+      ],
+      knot: null,
+      detail: [`Main ${n}, left: ${way(down.start)}.`, `Cross ${crosses} of ${crosses}: ${dirOf(crosses)}.`, `Main ${n}, right: ${way(up.start)}.`],
+      checks: [`${perSide} mains on each side now.`, 'Each outermost main goes the opposite way to the main beside it at the top cross and the bottom one.'],
+    });
+    secondAfter = { ...farOuter, end: other(up.start) };
+  }
+  const shown = Math.max(0, Math.min(WEAVE_SHOWN, lastCross - 1));
+  const weave = Array.from({ length: shown }, (_, i) => (i === 0 && secondAfter ? crossBeat(nextCross, secondAfter) : crossBeat(i + nextCross)));
+  nextCross += shown;
+  const woven = Array.from({ length: shown + 1 }, (_, i) => cross(crosses - 1 - i));
   add({
     phase: 'crosses',
     title: 'Weave the next crosses',
-    says: ['Go round the outside of the frame to the next hole down and weave back the other way.',
-      'Each cross takes the opposite path to the one above it: under where that one went over. Pull it through steadily so the strings do not burn each other, then tension and clamp.'],
+    says: [atw ? 'From the head on the right, go round the outside into the second cross’s hole and weave across; then the next hole down, back the other way.' : 'Go round the outside of the frame to the next hole down and weave back the other way.',
+      'Each cross takes the opposite path to the one above it: under where that one went over. Pull it through steadily so the strings do not burn each other, then tension and clamp.',
+      'On the model, a bright dot is a cross going over a main and a dark one going under: down any main, they must alternate.'],
     view: { kind: 'lines', lines: weave.map((b) => b.pulls[0].line) },
-    beats: weave,
+    beats: [...weave, { label: 'Check: each cross the opposite of the one above', pulls: [], tensioned: [], marks: [{ kind: 'weave', lines: woven }], view: { kind: 'lines', lines: woven },
+      does: ['Look down any main: the crosses must go over, under, over, under. Two the same in a row is a misweave: pull that cross out and weave it again before you go on.'] }],
     knot: null,
     detail: weave.map((b) => b.label + '.'),
+    checks: ['Down every main the crosses alternate over and under.', 'Each cross is in the next hole down from the last: none skipped.'],
   });
-  if (crosses - 1 > shown) {
-    const rest = Array.from({ length: crosses - 1 - shown }, (_, i) => crossBeat(i + 2 + shown));
+  if (lastCross >= nextCross) {
+    const rest = Array.from({ length: lastCross - nextCross + 1 }, (_, i) => crossBeat(i + nextCross));
     add({
       phase: 'crosses',
       title: 'Work down to the throat',
-      says: [`The same again for the other ${rest.length} crosses, alternating sides and weave, down to the throat.`,
+      says: [`The same again for the other ${rest.length} crosses, alternating sides and weave, down to the throat${atw ? ', where the bottom cross is already in' : ''}.`,
         'Check every few crosses that the mains are still straight; push any that have bowed back into line.'],
       view: { kind: 'bed' },
       beats: rest,
       knot: null,
       detail: rest.map((b) => b.label + '.'),
+      checks: [`${crosses} crosses in all, none skipped.`, 'The mains are still straight.'],
     });
   }
   const ct = plan.crossesTie;
   const crossesTieStep = steps.length;
+  const allCrosses = Array.from({ length: crosses }, (_, i) => cross(i));
   add({
     phase: 'crosses',
-    title: 'Tie off the crosses',
-    says: [`The last cross ends on the ${ct?.at.end === 'from' ? 'left' : 'right'}, by the throat. Take the end round into its tie-off hole: ${ct ? ct.name : 'the next hole down'}${maker && ct ? `, as ${maker.brand} has it` : ''}.`,
-      `${tieTension(cp)}, then tie a Parnell knot round the anchor string and pull it down tight against the frame.`],
+    title: one ? 'Tie off the long side' : 'Tie off the crosses',
+    says: [`The last cross ends on the ${ct?.at.end === 'from' ? 'left' : 'right'}, ${atw ? 'one up from the bottom' : 'by the throat'}. Take the end round into its tie-off hole: ${ct ? ct.name : 'the next hole down'}${maker && ct && !atw && (!one || maker.pattern.onePiece?.crossesTieOff) ? `, as ${one ? whoSays(maker) : maker.brand} has it` : ''}.`,
+      `${tieTension(cp)}, then tie a Parnell knot round the anchor string and pull it down tight against the frame.`,
+      'Look the whole bed over first: a misweave is easy to put right now and impossible once the knot is tied.'],
     view: { kind: 'ends', at: ct ? [ct.at, ...(ct.into ? [ct.into] : [])] : [{ ...cross(0), end: crossEnd(crosses) }] },
-    beats: [{ label: 'Into the tie-off hole, then the knot', pulls: [], tensioned: [], marks: ct?.into ? [{ kind: 'tie', at: ct.at, into: ct.into }] : [] }],
+    beats: [
+      { label: 'Before the knot: check every cross', pulls: [], tensioned: [], marks: [{ kind: 'weave', lines: allCrosses }], view: { kind: 'bed' },
+        does: [`Count ${crosses} crosses, and look down each main: over, under, over, under, with no two the same in a row.`] },
+      { label: 'Into the tie-off hole, then the knot', pulls: [], tensioned: [], marks: ct?.into ? [{ kind: 'tie', at: ct.at, into: ct.into }] : [], knot: 'parnell',
+        ...(single && ct?.into ? { view: { kind: 'knot' as const, at: ct.into } } : {}),
+        does: ct ? tieDoes(ct, cp, 'parnell') : ['Take the end into the next hole down, pull it to tension and tie a Parnell knot round the anchor string.'] }],
     knot: 'parnell',
     detail: [],
+    checks: [`${crosses} crosses, the weave alternating down every main.`, 'The knot is tight against the frame.'],
   });
 
   // ---------- finish ----------
@@ -609,9 +972,10 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
       'Trim the knot tails to a few millimetres. Note the strings and tensions, so the next restring can match or change them.',
       maker ? maker.pattern.source.by === 'maker' ? `This guide follows ${maker.brand}’s instructions for the holes; check the sheet itself if anything on your frame looks different.` : `This guide follows ${whoSays(maker)}’s listing for the holes, not ${maker.brand}’s own sheet; if ${maker.brand}’s instructions for your frame differ, theirs win.` : 'The maker’s stringing instructions win wherever they differ from this guide: they name the tie-off holes and any skipped holes.'],
     view: { kind: 'whole' },
-    beats: [{ label: 'Done', pulls: [], tensioned: [], marks: [] }],
+    beats: [{ label: 'Done', pulls: [], tensioned: [], marks: [], does: ['Release the supports evenly, straighten the strings, and trim the knot tails to a few millimetres.'] }],
     knot: null,
     detail: [],
+    checks: ['Mains and crosses straight and evenly spaced.', 'Every knot tight, every tail trimmed.', 'The frame is the same shape it went in: no longer, no wider.'],
   });
 
   // ---------- the holes that take two strings, where each pair meets ----------
@@ -635,8 +999,14 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     pull.marks.push({ kind: 'shared', at: h.at });
     if (si < ev) {
       if (!pull.label.endsWith(' · pull loop in')) pull.label += ' · pull loop in';
-      steps[si].shared.push(`${cap(h.name)} takes ${own} and later the ${h.what}: once ${own} is through, before you tension it, slip a pull loop in beside it.`);
-      steps[ev].shared.push(`${cap(h.name)} already holds ${own}${h.at.axis === 'mains' && h.what === 'crosses tie-off' ? ' at full tension, so it is tight' : ''}. Put the end through the pull loop’s eye and draw the loop out; without one, cut a point on the end and see the ways below.`);
+      const loop = `${cap(h.name)} takes ${own} and later the ${h.what}: once ${own} is through, before you tension it, slip a pull loop in beside it.`;
+      steps[si].shared.push(loop);
+      const through = `${cap(h.name)} already holds ${own}${h.at.axis === 'mains' && h.what === 'crosses tie-off' ? ' at full tension, so it is tight' : ''}. Put the end through the pull loop’s eye and draw the loop out; without one, cut a point on the end and see the ways below.`;
+      steps[ev].shared.push(through);
+      if (single) {
+        pull.does = [...(pull.does ?? []), loop];
+        tieBeat.does = [...(tieBeat.does ?? []), through];
+      }
     } else {
       if (!pull.label.endsWith(' · through the pull loop')) pull.label += ' · through the pull loop';
       steps[ev].shared.push(`${cap(h.name)} will take ${own} later as well: before you pull the knot tight, slip a pull loop into the hole beside it.`);
@@ -654,4 +1024,52 @@ export function phaseStarts(steps: Step[]): Record<Phase, number> {
   const out = {} as Record<Phase, number>;
   for (const p of PHASES) out[p] = steps.findIndex((s) => s.phase === p);
   return out;
+}
+
+/** What is on the machine at a moment: the clamps that are holding, and the end last turned to the tension head. */
+export interface Bench {
+  clamps: EndRef[];
+  facing: EndRef | null;
+}
+export const EMPTY_BENCH: Bench = { clamps: [], facing: null };
+
+/** A machine has two clamps: one works each side of the mains, and each side of the frame for the crosses. */
+const slotOf = (e: EndRef, mains: number): string => (e.axis === 'mains' ? `m${mainOrder(mains).left.includes(e.index) ? 'L' : 'R'}` : `c${e.end}`);
+
+/** The bench once a beat has played: its clamps on, the ones they replace and the ones its knots free taken off. */
+export function benchAfter(bench: Bench, beat: Beat, mains: number): Bench {
+  let clamps = bench.clamps;
+  for (const m of beat.marks) {
+    if (m.kind === 'clamp') clamps = [...clamps.filter((c) => slotOf(c, mains) !== slotOf(m.at, mains)), m.at];
+    // A knot holds its string: the clamp behind it comes off.
+    if (m.kind === 'tie') clamps = clamps.filter((c) => !(c.axis === m.at.axis && c.index === m.at.index));
+  }
+  // The mains' clamps are long gone by the time a cross is clamped.
+  if (clamps.some((c) => c.axis === 'crosses')) clamps = clamps.filter((c) => c.axis === 'crosses');
+  return { clamps, facing: tensionEnd(beat) ?? bench.facing };
+}
+
+/** The bench as a step's beat begins: everything before it has played. */
+export function benchBefore(steps: Step[], step: number, beat: number, mains: number): Bench {
+  let bench = EMPTY_BENCH;
+  for (let i = 0; i <= step && i < steps.length; i++) {
+    const beats = i < step ? steps[i].beats : steps[i].beats.slice(0, beat);
+    for (const b of beats) bench = benchAfter(bench, b, mains);
+  }
+  return bench;
+}
+
+/** A place in a job when every beat is its own move: how many moves there are, and which this is (from 1). */
+export function moveOf(steps: Step[], step: number, beat: number): { move: number; of: number } {
+  const before = steps.slice(0, step).reduce((n, s) => n + s.beats.length, 0);
+  return { move: before + Math.min(beat, steps[step].beats.length - 1) + 1, of: steps.reduce((n, s) => n + s.beats.length, 0) };
+}
+
+/** The move after (or, `by` -1, before) a place; null at either end of the job. */
+export function moveBy(steps: Step[], step: number, beat: number, by: 1 | -1): { step: number; beat: number } | null {
+  const to = beat + by;
+  if (to >= 0 && to < steps[step].beats.length) return { step, beat: to };
+  const next = step + by;
+  if (next < 0 || next >= steps.length) return null;
+  return { step: next, beat: by === 1 ? 0 : steps[next].beats.length - 1 };
 }

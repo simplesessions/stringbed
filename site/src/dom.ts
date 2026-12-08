@@ -45,6 +45,11 @@ const ICONS = {
   rise: 'M12 19V5M6 11l6-6 6 6',
   help: 'M9 9.2a3 3 0 1 1 4.6 2.5c-1 .65-1.6 1.2-1.6 2.3M12 17.5v.01',
   reset: 'M12 4.5a7.5 7.5 0 1 1-7.1 5.1M4.5 4.5v5h5',
+  play: 'M8 5.5v13l10.5-6.5z',
+  pause: 'M8.5 5.5v13M15.5 5.5v13',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  print: 'M7 9V4h10v5M7 17H4.5v-8h15v8H17M7 14h10v6H7z',
+  gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1',
 } as const;
 
 export function icon(name: keyof typeof ICONS): SVGSVGElement {

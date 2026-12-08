@@ -1925,6 +1925,142 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-buttons .button { min-height: 52px; font-size: 1rem; }
 .guide-buttons .guide-play { min-width: 76px; }
 
+/* ---- how the guide is used: watch or follow along; the machine it is worded for ---- */
+.guide-modes { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
+.guide-segs { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--wall-2); }
+.guide-seg {
+  min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-2);
+  font: 680 0.875rem/1 var(--sans); cursor: pointer; white-space: nowrap;
+}
+.guide-seg:hover { color: var(--ink); }
+.guide-seg[aria-pressed='true'] { background: var(--ink); color: var(--wall); }
+.guide-seg:focus-visible, .guide-motion:focus-visible, .guide-speed:focus-visible, .guide-setup summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide-setup { margin-inline-start: auto; position: relative; }
+.guide-setup summary {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 12px; border-radius: 999px;
+  color: var(--ink); font: 640 0.875rem/1 var(--sans); cursor: pointer; list-style: none;
+}
+.guide-setup summary::-webkit-details-marker { display: none; }
+.guide-setup summary:hover, .guide-setup[open] summary { background: var(--wall-2); }
+.guide-setup summary .icon { width: 18px; height: 18px; }
+.guide-setup-body {
+  position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 6px); width: min(320px, calc(100vw - 32px));
+  display: grid; gap: 10px; padding: 14px; border-radius: 12px; background: var(--wall); border: 1.5px solid var(--line);
+  box-shadow: 0 10px 30px oklch(0.23 0.01 75 / 0.18);
+}
+.guide-field { display: grid; gap: 4px; font-size: 0.8125rem; color: var(--ink-2); font-weight: 620; }
+.guide-select {
+  min-height: 42px; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--wall);
+  color: var(--ink); font: 600 0.9375rem/1 var(--sans);
+}
+.guide-check { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; cursor: pointer; }
+.guide-check input, .guide-checks-list input { width: 18px; height: 18px; flex: none; }
+.guide-setup-note { margin: 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.45; }
+
+/* ---- over the picture: the hole names, and what the picture shows ---- */
+.guide-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.guide-hole {
+  position: absolute; left: 0; top: 0; padding: 1px 4px; border-radius: 4px; background: oklch(0.96 0.005 80 / 0.86);
+  color: var(--ink-2); font: 680 0.625rem/1.2 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; will-change: transform;
+}
+.guide-hole[hidden] { display: none; }
+.guide-hole.is-skipped { color: var(--ink-2); outline: 1px dashed var(--ink-2); outline-offset: -1px; }
+.guide-hole.is-now { z-index: 1; padding: 2px 6px; background: var(--signal); color: #1c1206; font-size: 0.75rem; font-weight: 800; }
+.guide-sights { position: absolute; z-index: 2; top: 28px; left: 28px; display: flex; gap: 8px; flex-wrap: wrap; }
+.guide-sights .guide-segs, .guide-eye { background: oklch(0.96 0.005 80 / 0.88); backdrop-filter: blur(6px); }
+.guide-eye { border-radius: 999px; color: var(--ink); }
+.guide-eye[hidden] { display: none; }
+
+/* ---- the step's film: stop it, drag it, slow it ---- */
+.guide-film { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 0 0 10px; }
+.guide-film[hidden] { display: none; }
+.guide-motion, .guide-speed {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--wall-2); color: var(--ink); cursor: pointer; font: 720 0.8125rem/1 var(--sans); font-variant-numeric: tabular-nums;
+}
+.guide-motion:hover, .guide-speed:hover { background: var(--ink); color: var(--wall); }
+.guide-motion .icon { width: 18px; height: 18px; }
+.guide-scrub { width: 100%; height: 40px; margin: 0; accent-color: var(--signal); cursor: pointer; }
+
+/* ---- before you go on ---- */
+.guide-checks { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.guide-checks[hidden] { display: none; }
+.guide-checks-head { margin: 0 0 6px; color: var(--ink-2); font: 720 0.75rem/1.2 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; }
+.guide-checks-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.guide-checks-list label { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 0.9375rem; line-height: 1.4; cursor: pointer; }
+.guide-checks-list input { margin: 1px 0 0; }
+.guide-checks-list input:checked + span { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--rail); }
+
+/* ---- a job left part done ---- */
+.guide-resume { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--wall); border: 1.5px solid var(--ink); }
+.guide-resume[hidden] { display: none; }
+.guide-resume p { margin: 0 0 10px; font-size: 0.9375rem; line-height: 1.45; }
+.guide-resume-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---- following along: read from across the bench, tapped with a knuckle ---- */
+.guide-focus.is-following .guide-step-title { font-size: 2rem; }
+.guide-focus.is-following .guide-beat { color: var(--ink-2); font-weight: 640; }
+.guide-focus.is-following .guide-says p { font-size: 1.125rem; line-height: 1.45; }
+.guide-focus.is-following .guide-buttons { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
+.guide-focus.is-following .guide-buttons .button { min-height: 72px; font-size: 1.125rem; }
+.guide-focus.is-following .guide-dots { display: none; }
+.guide-play[hidden] { display: none; }
+
+/* The card and the job log, under the step. */
+.guide-extras { display: grid; gap: 8px; margin: 16px 0 0; }
+.guide-sheet, .guide-log { border: 1px solid var(--rail); border-radius: 10px; background: var(--wall); }
+.guide-sheet > summary, .guide-log > summary { padding: 10px 12px; font: 640 0.875rem/1.3 var(--sans); cursor: pointer; }
+.guide-sheet[open] > summary, .guide-log[open] > summary { border-bottom: 1px solid var(--rail); }
+.guide-sheet .card { padding: 12px; }
+.guide-print { display: inline-flex; align-items: center; gap: 8px; margin: 0 12px 12px; }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.card-name { margin: 0; font: 700 1rem/1.25 var(--sans); }
+.card-kind { margin: 0; color: var(--ink-2); font: 720 0.6875rem/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.card-cols { display: grid; gap: 12px; }
+.card-rows { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 0.8125rem; line-height: 1.4; }
+.card-rows dt { color: var(--ink-2); }
+.card-rows dd { margin: 0; text-wrap: pretty; }
+.card-figure { margin: 0; }
+.card-figure figcaption, .card-foot { margin: 6px 0 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.4; }
+.card-bed { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.card-main, .card-cross { stroke: currentColor; stroke-width: 2.5; opacity: 0.45; }
+.card-hole { fill: currentColor; font: 600 15px/1 var(--sans); opacity: 0.75; }
+.card-hole.is-marked { font-weight: 800; opacity: 1; }
+.card-tie { fill: currentColor; }
+.card-skip { fill: none; stroke: currentColor; stroke-width: 3; }
+.guide-log-new { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 12px 0; }
+.guide-note { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--rail); border-radius: 8px; background: var(--wall); color: var(--ink); font: inherit; font-size: 0.875rem; }
+.guide-log-new .button { display: inline-flex; align-items: center; gap: 8px; }
+.guide-log-said { margin: 0; padding: 0 12px; color: var(--ink-2); font-size: 0.75rem; }
+.guide-log-none { margin: 0; padding: 10px 12px 12px; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.45; text-wrap: pretty; }
+.guide-jobs { display: grid; gap: 0; margin: 8px 0 0; padding: 0; list-style: none; }
+.guide-job { position: relative; display: grid; gap: 2px; padding: 10px 48px 10px 12px; border-top: 1px solid var(--rail); font-size: 0.8125rem; line-height: 1.4; }
+.guide-job p { margin: 0; }
+.guide-job-when { color: var(--ink-2); }
+.guide-job-when b { color: var(--ink); }
+.guide-job-note { font-style: italic; }
+.guide-job-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.guide-job-links a { color: var(--ink); font-weight: 620; text-decoration-color: var(--rail); text-underline-offset: 0.25em; }
+.guide-job-drop { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; }
+.guide-job-drop:hover { background: var(--wall-2); color: var(--ink); }
+.guide-job-drop svg { width: 16px; height: 16px; }
+
+/* The card on a sheet of its own, for the printer. */
+.print-sheet { display: none; }
+@media print {
+  html.is-printing-card body > *:not(.print-sheet) { display: none !important; }
+  html.is-printing-card, html.is-printing-card body { background: #fff !important; color: #000 !important; }
+  html.is-printing-card .print-sheet { display: block; padding: 0; color: #000; font-family: var(--sans); }
+  .print-sheet .card-name { font-size: 20pt; }
+  .print-sheet .card-kind { font-size: 9pt; color: #444; }
+  .print-sheet .card-cols { grid-template-columns: 1.15fr 1fr; gap: 18pt; align-items: start; }
+  .print-sheet .card-rows { font-size: 11pt; gap: 5pt 14pt; }
+  .print-sheet .card-rows dt, .print-sheet .card-figure figcaption, .print-sheet .card-foot { color: #444; }
+  .print-sheet .card-bed { max-width: none; }
+  .print-sheet .card-figure figcaption, .print-sheet .card-foot { font-size: 8.5pt; }
+  @page { margin: 14mm; }
+}
+
 @media (max-width: 899px) {
   /* A phone: the racquet on top, the step under it, Back and Next under the thumb. */
   .guide-focus { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; }
@@ -1944,6 +2080,15 @@ html.is-guided, html.is-guided body { overflow: hidden; }
   .guide-card { padding: 12px 14px 14px; }
   .guide-dots { margin-bottom: 6px; }
   .guide-dot { height: 16px; }
+  .guide-modes { margin-top: 8px; }
+  .guide-seg { min-height: 40px; }
+  .guide-sights { top: 16px; left: 16px; }
+  .guide-film { margin-bottom: 6px; }
+  .guide-focus.is-following .guide-panel { max-height: 60dvh; }
+  .guide-focus.is-following .guide-step-title { font-size: 1.5rem; }
+  .guide-focus.is-following .guide-says p { font-size: 1rem; }
+  .guide-focus.is-following .guide-buttons .button { min-height: 64px; }
+  .guide-focus.is-following .guide-phases { display: none; }
 }
 
 /* ---- a knot, drawn ---- */

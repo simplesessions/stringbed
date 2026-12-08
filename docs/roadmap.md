@@ -9,11 +9,15 @@ detail; each item gets its own design when it is picked up.
 overgrip and a dampener on any racquet in the browser, with a weight, balance and swingweight
 estimate and how it plays. 73 strings from 14 brands are in `strings.json`. Racquet downloads stay stock.
 
-**Built:** a stringing guide for every racquet (`#/stringing/<racquet>`), from its pattern.
+**Built:** a stringing guide for every racquet (`#/stringing/<racquet>`), from its pattern: to watch
+or to follow one string at a time, on the wall or on a stringing machine, two-piece, one-piece or
+around the world, with every hole named, the knots tied in 3D, a printable card and a job log.
 
 **Still planned:**
 
-- One-piece stringing and maker-specific skipped and tie-off holes in the guide.
+- The guide's around-the-world pattern, its crank (lockout) wording and where the machine's side
+  supports sit, checked against published sources (the hosts were out of reach when it was built).
+- Makers' own one-piece instructions followed hole for hole, and other machine mounts (two-point).
 - A download of the restrung, taped racquet.
 - Leather grips, butt-cap lead (trap door colours) and string weave.
 - Build presets.

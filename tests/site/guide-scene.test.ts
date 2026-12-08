@@ -75,7 +75,7 @@ test('a step plays its beats in turn: one live, those before it strung, those af
   scene.tick(t0 + beat * 2.5, null);
   expect(heard.at(-1)).toBe(2);
   // The strings already in, then each beat as a live group and a done group.
-  const groups = scene.node.children.filter((o) => o.type === 'Group').slice(step.strung.length ? 1 : 0);
+  const groups = scene.node.children.filter((o) => o.name === 'guide_live' || o.name === 'guide_done');
   expect(groups).toHaveLength(n * 2);
   expect(groups.map((g) => g.visible)).toEqual(Array.from({ length: n }, (_, i) => [i === 2, i < 2]).flat());
   // The chosen strings: a beat's strings are strung in them once it has played.

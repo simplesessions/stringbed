@@ -264,6 +264,8 @@ export class Viewer {
   private lit = 0; // when the alcove's light began to come up; 0 before the first racquet
   /** Something drawn over the racquet on show, such as the stringing guide. */
   private overlaid: Overlay | null = null;
+  /** The racquet is off the wall, in a room of its own with things standing in it: what to put back when it returns. */
+  private benched: { rig: Object3D; box: Box3; home: Pose; distance: number } | null = null;
 
   static create(): Viewer | null {
     const renderer = createRenderer();
@@ -406,6 +408,8 @@ export class Viewer {
   private drop() {
     if (!this.model) return;
     this.overlay(null);
+    this.benched?.rig.removeFromParent();
+    this.benched = null;
     this.studio.scene.remove(this.model);
     this.outfit?.wear(null);
     this.outfit = null;
@@ -441,11 +445,39 @@ export class Viewer {
     return true;
   }
 
-  /** Glide to look at a box of the racquet (racquet space) from the side `from` points to. */
-  frameOn(box: Box3, from: Vector3): void {
+  /**
+   * Take the racquet off the wall: `rig` stands in the room with it, `room` is the box the camera
+   * keeps to, and `from` the side the whole of it is seen from. Whoever asks moves the racquet
+   * itself, and puts it back before handing the wall back (null).
+   */
+  bench(to: { rig: Object3D; room: Box3; from: Vector3 } | null): void {
+    if (!this.model) return;
+    const c = this.controls;
+    if (this.benched) {
+      this.benched.rig.removeFromParent();
+      this.box.copy(this.benched.box);
+      this.home = this.benched.home;
+      this.distance = this.benched.distance;
+      this.benched = null;
+    }
+    if (to) {
+      this.benched = { rig: to.rig, box: this.box.clone(), home: this.home, distance: this.distance };
+      this.studio.scene.add(to.rig);
+      this.box.copy(to.room);
+      this.distance = fitDistance(this.box, FOV, this.camera.aspect, 1.05);
+      this.home = { target: this.box.getCenter(new Vector3()), offset: to.from.clone().normalize().multiplyScalar(this.distance) };
+    }
+    c.minDistance = nearSide(this.box) * 0.2 + this.distance * 0.1;
+    c.maxDistance = this.distance * 1.7;
+    this.glideTo(this.home);
+    this.dirty = true;
+  }
+
+  /** Glide to look at a box from the side `from` points to. The box is in racquet space, or (`room`) the room's. */
+  frameOn(box: Box3, from: Vector3, room = false): void {
     if (!this.model) return;
     this.model.updateWorldMatrix(true, false);
-    const b = box.clone().applyMatrix4(this.model.matrixWorld);
+    const b = room ? box.clone() : box.clone().applyMatrix4(this.model.matrixWorld);
     const c = this.controls;
     const distance = MathUtils.clamp(fitDistance(b, FOV, this.camera.aspect, 1.22), c.minDistance, c.maxDistance);
     this.glideTo({ target: b.getCenter(new Vector3()), offset: from.clone().normalize().multiplyScalar(distance) });
