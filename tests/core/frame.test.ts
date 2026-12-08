@@ -103,7 +103,7 @@ test('every real spec builds a finite, budgeted, deterministic frame', () => {
     const pa = a.getAttribute('position').array, pb = b.getAttribute('position').array;
     expect(Array.from(pa)).toEqual(Array.from(pb));
     for (let i = 0; i < pa.length; i++) expect(Number.isFinite(pa[i])).toBe(true);
-    expect(tris(a)).toBeLessThan(5000);
+    expect(tris(a)).toBeLessThan(s.geometry.detail === 'fine' ? 10000 : 5000);
     a.computeBoundingBox();
     expect(a.boundingBox!.max.y).toBeCloseTo(l.tipY, 6);
     expect(a.boundingBox!.max.z * 2).toBeCloseTo(Math.max(...s.specs.beamMm) / 1000, 3);

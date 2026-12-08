@@ -7,7 +7,9 @@ import { loadAllSpecs } from '../../src/core/spec';
 import { modelToGlb } from '../../src/export/glb';
 import { realistic } from '../../src/styles/realistic';
 
-const spec = loadAllSpecs()[0];
+const specs = loadAllSpecs();
+const spec = specs.find((s) => s.geometry.detail !== 'fine')!;
+const fine = specs.find((s) => s.geometry.detail === 'fine')!;
 const reader = () => new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
 
 test('GLB round-trips with named nodes and materials', async () => {
@@ -30,6 +32,14 @@ test('GLB is deterministic and under 60 KB', async () => {
   const b = await realistic.render(buildRacquet(spec));
   expect(Buffer.from(a).equals(Buffer.from(b))).toBe(true);
   expect(a.byteLength).toBeLessThanOrEqual(60 * 1024);
+});
+
+test('a fine model is deterministic too, and under the 150 KB cap', async () => {
+  const a = await realistic.render(buildRacquet(fine));
+  const b = await realistic.render(buildRacquet(fine));
+  expect(Buffer.from(a).equals(Buffer.from(b))).toBe(true);
+  expect(a.byteLength).toBeGreaterThan(60 * 1024);
+  expect(a.byteLength).toBeLessThanOrEqual(150 * 1024);
 });
 
 test('materialFor is asked once per part, even when parts share one surface', async () => {

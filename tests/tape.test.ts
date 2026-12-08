@@ -105,8 +105,9 @@ test.each([PURE_AERO, 'yonex-ezone-100', O_PORT, JUNIOR])('%s: mirrored 3 o’cl
     const [l, r, ...rest] = placeTape(root, beds, piece('l', at, { mirrored: true }));
     expect(rest).toEqual([]);
     expect(l.centroid.x).toBeLessThan(0);
-    expect(r.centroid.x).toBeCloseTo(-l.centroid.x, 4);
-    expect(r.centroid.y).toBeCloseTo(l.centroid.y, 4);
+    // A wound grip is a spiral, not a mirror image: the two sides can sit part of a lap (0.6 mm) apart.
+    expect(Math.abs(r.centroid.x + l.centroid.x)).toBeLessThan(3e-4);
+    expect(Math.abs(r.centroid.y - l.centroid.y)).toBeLessThan(3e-4);
     expect(Math.abs(l.centroid.y * 1000 - at)).toBeLessThan(3);
   }
 });
@@ -285,7 +286,8 @@ test('the ribbon is 6.35 mm wide, 0.2 mm proud a layer, and faces out', async ()
     const v = Array.from({ length: pos.count }, (_, i) => new Vector3().fromBufferAttribute(pos, i));
     expect(v.every((p) => Number.isFinite(p.x + p.y + p.z))).toBe(true);
     const n0 = t.normals[0], p0 = t.path[0];
-    const ahead = t.path[1].clone().sub(p0).normalize();
+    // Along the surface: a wound grip steps out under the tape, so the first stretch can climb.
+    const ahead = t.path[1].clone().sub(p0).projectOnPlane(n0).normalize();
     const start = v.filter((p) => Math.abs(p.clone().sub(p0).dot(ahead)) < 1e-4);
     const width = Math.max(...start.flatMap((a) => start.map((b) => a.clone().sub(b).projectOnPlane(n0).length())));
     expect(width).toBeCloseTo(0.00635, 5);

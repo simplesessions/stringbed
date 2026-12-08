@@ -38,6 +38,8 @@ export interface Catalog {
       assets: Record<string, { path: string; bytes: number; triangles: number }>;
     }>;
     /** The maker's stringing instructions (skipped holes, tie-offs), where researched. */
+    /** "fine": the model shows every grommet, the bumper's channel and the grip's wrap. Absent: standard. */
+    detail?: 'fine';
     stringing?: StringingPattern;
   }>;
   /**

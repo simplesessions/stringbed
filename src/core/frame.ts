@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { STANDARD, tessellationOf } from './detail';
 import type { Layout } from './layout';
 import { headOutline, type Vec2 } from './outline';
 import { beamSectionLoop, HOOP_RADIAL, stretchSection, type BeamSectionLoop, type SectionDetail } from './section';
@@ -9,18 +10,13 @@ import type { RacquetSpec } from './spec';
 // the 150 KB GLB budget. With the defaults the frame is about 3,200 triangles for every profile
 // (box sections carry ~2,500 vertices because creases duplicate them; round ones ~1,700-1,900).
 // ---------------------------------------------------------------------------------------------
-/** Rings from the head tip down to each throat junction (one side of the hoop). */
-export const HOOP_HALF_RINGS = 30;
-/** Ring gaps along each throat arm, junction to shaft. */
-export const ARM_RINGS = 10;
-/** Ring gaps across the bridge, junction to junction (even). */
-export const BRIDGE_RINGS = 14;
-/** Ring gaps along the shaft, grip top to the arms' apex. */
-export const SHAFT_RINGS = 4;
-/** Points around ellipse and aero sections (multiple of 4). */
-export const ROUND_SECTION_POINTS = 16;
-/** Segments per rounded corner of box sections. */
-export const BOX_CORNER_SEGMENTS = 3;
+// The standard densities, kept under their old names; a fine model uses `tessellationOf(spec)`.
+export const HOOP_HALF_RINGS = STANDARD.hoopHalfRings;
+export const ARM_RINGS = STANDARD.armRings;
+export const BRIDGE_RINGS = STANDARD.bridgeRings;
+export const SHAFT_RINGS = STANDARD.shaftRings;
+export const ROUND_SECTION_POINTS = STANDARD.roundPoints;
+export const BOX_CORNER_SEGMENTS = STANDARD.boxCornerSegments;
 /** Dense samples of each arm's Bezier before rings are placed on it (not a mesh density). */
 const ARM_CURVE_SAMPLES = 200;
 /** Ring placement: metres of arc length that count the same as one radian of turning. */
@@ -440,7 +436,7 @@ export function hoopRings(ctx: FrameContext, fJ: number): Ring[] {
   hoopDense[hoopDense.length - 1] = at(inner, fJ, mixV);
   // Map a fractional index into hoopDense (last point replaced by the junction) back to `inner`.
   const hoopF = (g: number) => (g <= cJ - 1 ? g : cJ - 1 + (g - (cJ - 1)) * (fJ - (cJ - 1)));
-  const rings: Ring[] = placeRings(hoopDense, HOOP_HALF_RINGS).map((g) => {
+  const rings: Ring[] = placeRings(hoopDense, tessellationOf(spec).hoopHalfRings).map((g) => {
     const f = hoopF(g);
     const u = 1 - ((1 - U_JUNCTION) * arcAt(f)) / sJ;
     const r = beamRadialAt(spec, u);
@@ -471,7 +467,7 @@ export function armRings(ctx: FrameContext, junction: Ring): Ring[] {
   const armArc = [0];
   for (let i = 1; i < armDense.length; i++) armArc.push(armArc[i - 1] + Math.hypot(armDense[i].x - armDense[i - 1].x, armDense[i].y - armDense[i - 1].y));
   const armLen = armArc[armArc.length - 1];
-  const rings: Ring[] = placeRings(armDense, ARM_RINGS).slice(1).map((f) => {
+  const rings: Ring[] = placeRings(armDense, tessellationOf(spec).armRings).slice(1).map((f) => {
     const u = U_JUNCTION - ((U_JUNCTION - U_SHAFT) * at(armArc, f, mixN)) / armLen;
     const r = armRadialAt(ctx, u);
     return { c: at(armDense, f, mixV), t: norm(at(armTangent, f, mixV)), u, thickness: beamThicknessAt(spec, u), radial: r };
@@ -496,7 +492,7 @@ export function bridgeRings(ctx: FrameContext, fJ: number): Ring[] {
   const tB = beamThicknessAt(spec, U_JUNCTION) * BRIDGE_INSET;
   // bridgeDense[0] is the junction, bridgeDense[k >= 1] is inner[cJ + k - 1].
   const bridgeDense = [at(inner, fJ, mixV), ...inner.slice(cJ)];
-  const bridgeF = placeRings(bridgeDense, BRIDGE_RINGS / 2).map((g) => (g <= 1 ? fJ + (cJ - fJ) * g : cJ + g - 1));
+  const bridgeF = placeRings(bridgeDense, tessellationOf(spec).bridgeRings / 2).map((g) => (g <= 1 ? fJ + (cJ - fJ) * g : cJ + g - 1));
   const flatY = layout.bridgeY - rB / 2 + FLAT_BRIDGE_RAISE * rB;
   const right: Ring[] = bridgeF.map((f) => {
     let { c, t } = centreAt(ctx, f, rB);
@@ -517,12 +513,13 @@ export function bridgeRings(ctx: FrameContext, fJ: number): Ring[] {
 export function shaftRings(ctx: FrameContext): Ring[] {
   const { layout, apex, armR, spec } = ctx;
   const rings: Ring[] = [];
-  for (let k = 0; k <= SHAFT_RINGS; k++) {
-    const y = lerp(layout.gripTopY, apex.y, k / SHAFT_RINGS);
+  const gaps = tessellationOf(spec).shaftRings;
+  for (let k = 0; k <= gaps; k++) {
+    const y = lerp(layout.gripTopY, apex.y, k / gaps);
     // The top ring stops just short of U_SHAFT. The arms' apex ring sits at U_SHAFT exactly, so a
     // zone starting (or ending) at the apex changes colour between the two sweeps: a hard edge at
     // the fork rather than a gradient down the shaft.
-    const u = k === SHAFT_RINGS ? U_SHAFT - SEAM_EPS : (U_SHAFT * k) / SHAFT_RINGS;
+    const u = k === gaps ? U_SHAFT - SEAM_EPS : (U_SHAFT * k) / gaps;
     rings.push({ c: { x: 0, y }, t: { x: 0, y: 1 }, u, thickness: beamThicknessAt(spec, u), radial: armR });
   }
   return rings;
@@ -541,7 +538,8 @@ export function shaftRings(ctx: FrameContext): Ring[] {
 // Only the right half is computed; the left half is its exact mirror.
 export function buildFrame(spec: RacquetSpec, layout: Layout): THREE.BufferGeometry {
   const profile = spec.geometry.beam.profile;
-  const detail: SectionDetail = { roundPoints: ROUND_SECTION_POINTS, boxCornerSegments: BOX_CORNER_SEGMENTS };
+  const { roundPoints, boxCornerSegments } = tessellationOf(spec);
+  const detail: SectionDetail = { roundPoints, boxCornerSegments };
   const sectionOf = (r: Ring) => beamSectionLoop(profile, r.thickness, r.radial, detail);
   const ctx = frameContext(spec, layout);
   const fJ = findJunction(ctx);

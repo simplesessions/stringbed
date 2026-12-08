@@ -65,6 +65,18 @@ pixel art, voxel. Others will come.
 
 A style switcher in the gallery arrives with the second style.
 
+## 2b. Fine detail
+
+**Built:** `geometry.detail: "fine"` (design doc, "Fine detail"), on the Pure Aero 2026 family.
+
+**Still planned:**
+
+- The rest of the library, a line at a time (each needs a look: head shapes, box beams, fins).
+- O-ports in fine detail.
+- The string on the outside of the frame between holes, following the stringing pattern.
+- String weave (the Build page and the stringing guide read straight strings today).
+- Makers' own grommet and bumper shapes, grip perforations.
+
 ## 3. Library growth
 
 - More brands: Völkl, ProKennex (Head, Tecnifibre and Dunlop are in).

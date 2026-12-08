@@ -91,6 +91,11 @@ export interface RacquetSpec {
      * has the same girth: grip size is the buyer's choice, not part of the frame.
      */
     handle?: { elongationMm: number }; // 0..8
+    /**
+     * "fine": modelled to be looked at closely (see `core/detail.ts`): every grommet, a bumper guard
+     * with its string channel, a wrapped grip with rounded bevels. Default: the standard model.
+     */
+    detail?: 'fine';
   };
   paint: {
     base: HexColor;
@@ -217,8 +222,10 @@ const baseSpecSchema = z
           .strict(),
         features: z.array(z.enum(['o-ports', 'aero-fins'])),
         handle: z.object({ elongationMm: z.number().min(0).max(8) }).strict().optional(),
+        detail: z.literal('fine').optional(),
       })
-      .strict(),
+      .strict()
+      .refine((g) => !(g.detail === 'fine' && g.features.includes('o-ports')), { message: 'fine detail does not model o-ports yet', path: ['detail'] }),
     paint: paintSchema,
     parts: z
       .object({

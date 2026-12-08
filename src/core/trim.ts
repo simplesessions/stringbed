@@ -2,16 +2,15 @@ import * as THREE from 'three';
 import {
   beamRadialAt,
   beamThicknessAt,
-  BOX_CORNER_SEGMENTS,
   findJunction,
   frameContext,
   paintSeams,
-  ROUND_SECTION_POINTS,
   SEAM_EPS,
   U_JUNCTION,
   type FrameContext,
 } from './frame';
 import { hexToLinear } from './color';
+import { tessellationOf } from './detail';
 import { paintColorAt } from './paint';
 import type { Layout } from './layout';
 import type { Vec2 } from './outline';
@@ -34,12 +33,12 @@ const FIN_OUT = 0.0004;
 const FIN_FACE = 0.0008;
 
 /** Bumper spans +-60 degrees about the head centre (10 to 2 o'clock). */
-const BUMPER_HALF_ANGLE = Math.PI / 3;
+export const BUMPER_HALF_ANGLE = Math.PI / 3;
 const BUMPER_GAPS_PER_SIDE = 14;
 const GROMMET_GAPS_PER_SIDE = 12;
 /** Aero fins: angles from the tip on each side, and the half-width of a fin. */
-const FIN_ANGLES = [(15 * Math.PI) / 180, (35 * Math.PI) / 180, (55 * Math.PI) / 180];
-const FIN_HALF_WIDTH = 0.004; // metres along the rim
+export const FIN_ANGLES = [(15 * Math.PI) / 180, (35 * Math.PI) / 180, (55 * Math.PI) / 180];
+export const FIN_HALF_WIDTH = 0.004; // metres along the rim
 /**
  * O-ports: a row of flush dark oval insets down each side of the hoop, centred on 3 and 9 o'clock
  * (Prince's O3 frames carry five to eight per side). PORTS_PER_SIDE ovals, PORT_PITCH metres of
@@ -62,11 +61,11 @@ const PORT_LIFT = 0.00002;
  */
 const PORT_RAISE = 0.00012;
 /** Linear-RGB scale of a port against the grommet colour. */
-const PORT_DARKEN = 0.15;
+export const PORT_DARKEN = 0.15;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-interface RimPoint {
+export interface RimPoint {
   x: number; // inner outline point, world XY
   y: number;
   nx: number; // outward in-plane normal
@@ -75,7 +74,7 @@ interface RimPoint {
 }
 
 /** Inner-outline point at fractional index f of the right half; side -1 mirrors it to the left. */
-function rimAt(ctx: FrameContext, f: number, side: 1 | -1, sJ: number): RimPoint {
+export function rimAt(ctx: FrameContext, f: number, side: 1 | -1, sJ: number): RimPoint {
   const i = Math.min(ctx.inner.length - 2, Math.floor(f));
   const k = f - i;
   const a = ctx.inner[i];
@@ -90,7 +89,7 @@ function rimAt(ctx: FrameContext, f: number, side: 1 | -1, sJ: number): RimPoint
 }
 
 /** Fractional index of the right-half outline point at `angle` radians clockwise from straight up. */
-function indexAtAngle(ctx: FrameContext, angle: number): number {
+export function indexAtAngle(ctx: FrameContext, angle: number): number {
   const cy = ctx.layout.headCenterY;
   const ang = (i: number) => Math.atan2(ctx.inner[i].x, ctx.inner[i].y - cy);
   for (let i = 0; i + 1 < ctx.inner.length; i++) {
@@ -103,10 +102,11 @@ function indexAtAngle(ctx: FrameContext, angle: number): number {
  * The outer half of a hoop section (radial x >= 0), inflated by (ex, ez) at its extremes. With
  * `channel` < 1 only the band |z| <= channel x t/2 is kept, cut cleanly at its edges.
  */
-function outerSection(spec: RacquetSpec, u: number, ex: number, ez: number, channel = 1): { points: Vec2[]; centre: number } {
+export function outerSection(spec: RacquetSpec, u: number, ex: number, ez: number, channel = 1): { points: Vec2[]; centre: number } {
   const t = beamThicknessAt(spec, u);
   const r = beamRadialAt(spec, u);
-  const loop = beamSectionLoop(spec.geometry.beam.profile, t, r, { roundPoints: ROUND_SECTION_POINTS, boxCornerSegments: BOX_CORNER_SEGMENTS });
+  const { roundPoints, boxCornerSegments } = tessellationOf(spec);
+  const loop = beamSectionLoop(spec.geometry.beam.profile, t, r, { roundPoints, boxCornerSegments });
   const n = loop.points.length;
   const inside = loop.points.map((p) => p.x >= -1e-12);
   let start = 0;
@@ -158,10 +158,10 @@ function strip(m: RawMesh, spec: RacquetSpec, pts: RimPoint[], infl: [number, nu
 }
 
 /** Frame-paint lookup for a trim strip whose spec says `paint: "frame"`. */
-type PaintFn = (u: number) => readonly number[];
+export type PaintFn = (u: number) => readonly number[];
 
 /** Fractional index of the inner outline at frame coordinate u (the inverse of rimAt's u). */
-function indexAtU(tc: TrimContext, u: number): number {
+export function indexAtU(tc: TrimContext, u: number): number {
   const target = ((1 - u) * tc.sJ) / (1 - U_JUNCTION);
   const arc = tc.ctx.arc;
   let lo = 0;
@@ -180,7 +180,7 @@ function indexAtU(tc: TrimContext, u: number): number {
  * sits at one point with u either side of the edge, so `paint` cannot blend across it: the trim's
  * stripes break on the same hard line as the frame's.
  */
-function ringsBetween(tc: TrimContext, f0: number, f1: number, gaps: number, side: 1 | -1, seams: number[] = []): RimPoint[] {
+export function ringsBetween(tc: TrimContext, f0: number, f1: number, gaps: number, side: 1 | -1, seams: number[] = []): RimPoint[] {
   const fs = Array.from({ length: gaps + 1 }, (_, k) => lerp(f0, f1, k / gaps));
   if (seams.length === 0) return fs.map((f) => rimAt(tc.ctx, f, side, tc.sJ));
   const uAt = (f: number) => rimAt(tc.ctx, f, side, tc.sJ).u;
@@ -194,14 +194,14 @@ function ringsBetween(tc: TrimContext, f0: number, f1: number, gaps: number, sid
   return [...kept, ...extra].sort((a, b) => a - b).map((f) => rimAt(tc.ctx, f, side, tc.sJ));
 }
 
-interface TrimContext {
+export interface TrimContext {
   ctx: FrameContext;
   sJ: number;
   fB: number; // bumper end, fractional index
   fJ: number;
 }
 
-function trimContext(spec: RacquetSpec, layout: Layout): TrimContext {
+export function trimContext(spec: RacquetSpec, layout: Layout): TrimContext {
   const ctx = frameContext(spec, layout);
   const fJ = findJunction(ctx);
   const i = Math.floor(fJ);
@@ -221,7 +221,7 @@ function fin(m: RawMesh, spec: RacquetSpec, tc: TrimContext, f: number, side: 1 
 }
 
 /** The frame's paint as a strip colour, when a trim part declares `paint: "frame"`. */
-function trimPaint(spec: RacquetSpec, part: 'bumper' | 'grommets'): PaintFn | undefined {
+export function trimPaint(spec: RacquetSpec, part: 'bumper' | 'grommets'): PaintFn | undefined {
   return spec.parts[part].paint === 'frame' ? (u: number) => paintColorAt(spec.paint, u) : undefined;
 }
 
@@ -246,7 +246,7 @@ export function buildBumper(spec: RacquetSpec, layout: Layout): THREE.BufferGeom
 }
 
 /** The shell's outer x at height z, from an outerSection polyline (z monotone). */
-function xAtZ(points: Vec2[], z: number): number {
+export function xAtZ(points: Vec2[], z: number): number {
   for (let i = 0; i + 1 < points.length; i++) {
     const a = points[i];
     const b = points[i + 1];

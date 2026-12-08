@@ -21,6 +21,12 @@ Rules that are easy to break by accident:
   no racquet ships without one. It is worked out from the racquet's string pattern and the string
   lines in its GLB, so a new racquet gets it for free; `tests/site/guide-scene.test.ts` draws every
   step on one file of each pattern. Keep it working when adding patterns or changing the strings.
+- A spec opts in to fine detail with `geometry.detail: "fine"` (owner's change to the v1 "no
+  intricate detail" rule; the Pure Aero 2026 family is the first): every grommet, the bumper's
+  channel, round strings, a wound grip (`src/core/detail.ts`, `trim-fine.ts`, `handle.ts`; design
+  doc, "Fine detail"). Same part names, same length (measured over the bumper, so the frame's tip is
+  1.2 mm lower), own budget (30,000 triangles, 150 KB). Standard models must stay byte-identical:
+  `tests/core/fine.test.ts`.
 - Design the gallery with the Impeccable skill (`.claude/skills/impeccable`). Its launcher
   downloads a binary; it has not been run here yet (see the design doc's open items).
 
