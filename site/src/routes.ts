@@ -10,7 +10,7 @@ export type Route =
   | { kind: 'string-brand'; slug: string }
   | { kind: 'string'; id: string; colour: string | null }
   | { kind: 'build'; id: string; colourway: string | null; query: string } // query '' when none
-  | { kind: 'stringing'; id: string; colourway: string | null; step: number | null }; // step counts from 1
+  | { kind: 'stringing'; id: string; colourway: string | null; step: number | null; query: string }; // step counts from 1; query: a build's, '' when none
 
 export type StringsRoute = Extract<Route, { kind: 'strings' | 'string-brand' | 'string' | 'string-find' }>;
 export const isStringsRoute = (r: Route): r is StringsRoute => r.kind === 'strings' || r.kind === 'string-brand' || r.kind === 'string' || r.kind === 'string-find';
@@ -28,10 +28,12 @@ const STRINGING = new RegExp(`^#/stringing/(${SLUG})(?:/(${SLUG}))?/?(?:\\?(.*))
 /** Whole first segments that are never racquet ids. */
 const RESERVED = /^#\/(strings|build|find|stringing)(\/|\?|$)/;
 
-/** `step=<n>` in a stringing address: a whole number from 1, or none. */
-function stepOf(query: string | undefined): number | null {
-  const m = /(?:^|&)step=([1-9][0-9]{0,2})(?:&|$)/.exec(query ?? '');
-  return m ? Number(m[1]) : null;
+/** A stringing address's query: `step=<n>` (a whole number from 1) and the build it was opened with, the rest. */
+function stepOf(query: string | undefined): { step: number | null; query: string } {
+  const parts = (query ?? '').split('&').filter(Boolean);
+  const said = parts.find((p) => p.startsWith('step='));
+  const m = said && /^step=([1-9][0-9]{0,2})$/.exec(said);
+  return { step: m ? Number(m[1]) : null, query: parts.filter((p) => !p.startsWith('step=')).join('&') };
 }
 
 /** Reserved first segments (b, find, strings, build, stringing) are tried before the racquet pattern; anything unreadable is home. */
@@ -43,7 +45,7 @@ export function parseHash(hash: string): Route {
   if ((m = STRING_BRAND.exec(hash))) return { kind: 'string-brand', slug: m[1] };
   if (/^#\/strings\/b\/?$/.test(hash) || /^#\/strings\/?$/.test(hash)) return { kind: 'strings' };
   if ((m = BUILD.exec(hash))) return { kind: 'build', id: m[1], colourway: m[2] ?? null, query: m[3] ?? '' };
-  if ((m = STRINGING.exec(hash))) return { kind: 'stringing', id: m[1], colourway: m[2] ?? null, step: stepOf(m[3]) };
+  if ((m = STRINGING.exec(hash))) return { kind: 'stringing', id: m[1], colourway: m[2] ?? null, ...stepOf(m[3]) };
   if ((m = STRING.exec(hash)) && m[1] !== 'b') return { kind: 'string', id: m[1], colour: m[2] ?? null };
   if (!RESERVED.test(hash) && (m = RACQUET.exec(hash))) return { kind: 'racquet', id: m[1], colourway: m[2] ?? null };
   return { kind: 'home' };
@@ -84,7 +86,8 @@ export function buildRoute(id: string, colourway?: string | null, query = ''): s
   return `#/build/${id}${colourway ? `/${colourway}` : ''}${query ? `?${query}` : ''}`;
 }
 
-/** A racquet's stringing guide, at a step when one is given (from 1). */
-export function stringingRoute(id: string, colourway?: string | null, step?: number | null): string {
-  return `#/stringing/${id}${colourway ? `/${colourway}` : ''}${step ? `?step=${step}` : ''}`;
+/** A racquet's stringing guide, with the build it is for (a build page's query) and at a step when one is given (from 1). */
+export function stringingRoute(id: string, colourway?: string | null, step?: number | null, query = ''): string {
+  const q = [query, step ? `step=${step}` : ''].filter(Boolean).join('&');
+  return `#/stringing/${id}${colourway ? `/${colourway}` : ''}${q ? `?${q}` : ''}`;
 }

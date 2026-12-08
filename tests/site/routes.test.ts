@@ -29,10 +29,11 @@ test.each([
   ['#/building-x', { kind: 'racquet', id: 'building-x', colourway: null }],
   ['#/builder-x/red', { kind: 'racquet', id: 'builder-x', colourway: 'red' }],
   ['#/stringsy-x', { kind: 'racquet', id: 'stringsy-x', colourway: null }],
-  ['#/stringing/wilson-blade-98-v10', { kind: 'stringing', id: 'wilson-blade-98-v10', colourway: null, step: null }],
-  ['#/stringing/yonex-ezone-100/espresso-brown?step=12', { kind: 'stringing', id: 'yonex-ezone-100', colourway: 'espresso-brown', step: 12 }],
-  ['#/stringing/a-b?step=0', { kind: 'stringing', id: 'a-b', colourway: null, step: null }],
-  ['#/stringing/a-b?step=x', { kind: 'stringing', id: 'a-b', colourway: null, step: null }],
+  ['#/stringing/wilson-blade-98-v10', { kind: 'stringing', id: 'wilson-blade-98-v10', colourway: null, step: null, query: '' }],
+  ['#/stringing/yonex-ezone-100/espresso-brown?step=12', { kind: 'stringing', id: 'yonex-ezone-100', colourway: 'espresso-brown', step: 12, query: '' }],
+  ['#/stringing/a-b?step=0', { kind: 'stringing', id: 'a-b', colourway: null, step: null, query: '' }],
+  ['#/stringing/a-b?step=x', { kind: 'stringing', id: 'a-b', colourway: null, step: null, query: '' }],
+  ['#/stringing/a-b?v=1&t=52~50&step=3', { kind: 'stringing', id: 'a-b', colourway: null, step: 3, query: 'v=1&t=52~50' }],
   ['#/stringing', { kind: 'home' }],
   ['#/stringing-x', { kind: 'racquet', id: 'stringing-x', colourway: null }],
 ])('%s', (hash, route) => expect(parseHash(hash)).toEqual(route as Route));
@@ -52,13 +53,15 @@ test('builders produce the documented hashes', () => {
   expect(buildRoute('a-b', null, 'v=1')).toBe('#/build/a-b?v=1');
   expect(stringingRoute('a-b')).toBe('#/stringing/a-b');
   expect(stringingRoute('a-b', 'red', 3)).toBe('#/stringing/a-b/red?step=3');
+  expect(stringingRoute('a-b', null, 3, 'v=1&t=50')).toBe('#/stringing/a-b?v=1&t=50&step=3');
+  expect(stringingRoute('a-b', null, null, 'v=1&t=50')).toBe('#/stringing/a-b?v=1&t=50');
 });
 
 test('builders and parser agree for every racquet, colourway, brand and string', () => {
   for (const r of catalog.racquets) {
     expect(parseHash(routeFor(r.id))).toEqual({ kind: 'racquet', id: r.id, colourway: null });
     expect(parseHash(buildRoute(r.id))).toEqual({ kind: 'build', id: r.id, colourway: null, query: '' });
-    expect(parseHash(stringingRoute(r.id))).toEqual({ kind: 'stringing', id: r.id, colourway: null, step: null });
+    expect(parseHash(stringingRoute(r.id))).toEqual({ kind: 'stringing', id: r.id, colourway: null, step: null, query: '' });
     for (const c of r.colourways ?? []) {
       expect(parseHash(routeFor(r.id, c.id))).toEqual({ kind: 'racquet', id: r.id, colourway: c.id });
       expect(parseHash(buildRoute(r.id, c.id, 'v=1'))).toEqual({ kind: 'build', id: r.id, colourway: c.id, query: 'v=1' });

@@ -24,8 +24,8 @@ import {
   type Material,
   type Object3D,
 } from 'three';
-import { strandGeometry, type Bed, type Beds } from '../../src/restring';
-import type { EndRef, LineRef, Mark, Pull, Step, View } from '../../src/stringing';
+import { strandGeometry, type Bed, type Beds, type Strand } from '../../src/restring';
+import { beatMs, type Beat, type EndRef, type LineRef, type Mark, type Pull, type Step, type View } from '../../src/stringing';
 import { ROUGHNESS } from '../../src/styles/finish';
 import { MARKER_LAYER } from './look-passes';
 
@@ -63,6 +63,27 @@ interface Flow {
   segments: number;
 }
 
+/** What a beat puts up: `live` while it plays, `done` (its strings as strung) once it has. */
+interface Shown {
+  live: Group;
+  done: Group;
+  flows: Flow[];
+  rings: Mesh[];
+  pulls: Array<{ node: Object3D; base: Vector3; dir: Vector3 }>;
+}
+
+/** The two kinds of string on the bed; the racquet's stock string when the visitor chose none. */
+export interface Strands {
+  mains: Strand;
+  crosses: Strand;
+}
+export interface ShowOptions {
+  reduced: boolean;
+  strands?: Strands | null;
+}
+/** The pause at the end of a step before its beats play again, ms. */
+const LOOP_HOLD = 1600;
+
 export class GuideScene implements Overlay {
   readonly node = new Group();
   readonly hides = ['strings_mains', 'strings_crosses'];
@@ -70,16 +91,24 @@ export class GuideScene implements Overlay {
   private readonly centre: Vector3;
   private readonly spacing: { mains: number; crosses: number };
   private readonly stock: { color: string; finish: 'satin' };
+  /** The stock strings, for a step shown with none chosen. */
+  get stockStrands(): Strands {
+    const s: Strand = { color: this.stock.color as Strand['color'], finish: 'satin', gaugeMm: 1.3, sides: 0 };
+    return { mains: s, crosses: s };
+  }
   private readonly accent: MeshBasicMaterial;
   private readonly arrowMaterial: MeshBasicMaterial;
   private readonly ringMaterial: MeshBasicMaterial;
   /** What the current step put up, to take down. */
   private built: Array<{ geometry: BufferGeometry; material?: Material }> = [];
-  private flows: Flow[] = [];
-  private rings: Mesh[] = [];
-  private pullArrows: Array<{ node: Object3D; base: Vector3; dir: Vector3 }> = [];
+  private shown: Shown[] = [];
+  private beat = -1;
+  private beatLength = 1000;
   private started = 0;
   private reduced = false;
+  private strands: Strands;
+  /** Told each time another beat starts playing. */
+  onBeat: ((index: number) => void) | null = null;
 
   constructor(readonly root: Object3D, readonly beds: Beds) {
     root.updateWorldMatrix(true, true);
@@ -98,6 +127,8 @@ export class GuideScene implements Overlay {
     this.spacing = { mains: gap(beds.mains), crosses: gap(beds.crosses) };
     const strings = root.getObjectByName('strings_mains') as Mesh<BufferGeometry, MeshStandardMaterial> | undefined;
     this.stock = { color: `#${(strings?.material?.color ?? new Color(0xeeeeee)).getHexString()}`, finish: 'satin' };
+    const stock: Strand = { color: this.stock.color as Strand['color'], finish: 'satin', gaugeMm: 1.3, sides: 0 };
+    this.strands = { mains: stock, crosses: stock };
     this.accent = new MeshBasicMaterial({ color: GUIDE_HEX, toneMapped: false });
     this.arrowMaterial = new MeshBasicMaterial({ color: GUIDE_HEX, toneMapped: false, depthTest: false, transparent: true, opacity: 0.96 });
     this.ringMaterial = new MeshBasicMaterial({ color: GUIDE_HEX, toneMapped: false, depthTest: false, transparent: true, side: DoubleSide });
@@ -220,36 +251,61 @@ export class GuideScene implements Overlay {
 
   // ---------- drawing a step ----------
 
-  show(step: Step, reduced: boolean): void {
+  show(step: Step, { reduced, strands = null }: ShowOptions): void {
     this.clear();
     this.reduced = reduced;
+    this.strands = strands ?? this.stockStrands;
     this.started = performance.now();
-    const live = new Set(step.pulls.map((p) => key(p.line)));
-    const highlight = step.tensioned.filter((l) => !live.has(key(l)));
-    const lit = new Set(highlight.map(key));
-    // Strings already in, in their own colour; ones being tensioned again, in the signal colour.
-    for (const axis of ['mains', 'crosses'] as const) {
-      const lines = step.strung.filter((l) => l.axis === axis && !lit.has(key(l))).map((l) => this.bedOf(axis).lines[l.index]);
-      if (lines.length) {
-        const g = strandGeometry({ lines, z: this.bedOf(axis).z }, axis, { color: this.stock.color as `#${string}`, finish: 'satin', gaugeMm: 1.3, sides: 0 });
-        const m = new MeshStandardMaterial({ color: this.stock.color, roughness: ROUGHNESS.satin, metalness: 0 });
-        this.put(new Mesh(g, m), g, m, false);
-      }
-    }
-    for (const l of highlight) {
-      const curve = new CatmullRomCurve3([this.endPoint({ ...l, end: 'from' }), this.endPoint({ ...l, end: 'to' })]);
-      const g = new TubeGeometry(curve, 8, 0.0009, 6, false);
-      this.put(new Mesh(g, this.accent), g, undefined, true);
-    }
-    for (const p of step.pulls) this.flow(p);
-    for (const l of step.tensioned) {
-      const pull = step.pulls.find((p) => key(p.line) === key(l));
-      const clamp = step.marks.find((m) => m.kind === 'clamp' && key(m.at) === key(l));
-      const end = pull ? (pull.start === 'from' ? 'to' : 'from') : clamp?.kind === 'clamp' ? clamp.at.end : 'to';
-      this.pullArrow({ ...l, end });
-    }
-    for (const m of step.marks) this.mark(m);
+    this.beat = -1;
+    this.beatLength = beatMs(step.beats.length);
+    // Strings already in, as strung.
+    const already = this.strung(step.strung);
+    if (already) this.node.add(already);
+    for (const b of step.beats) this.shown.push(this.beatOf(b));
+    for (const s of this.shown) this.node.add(s.live, s.done);
     this.tick(this.started, null);
+  }
+
+  /** These strings as they are strung, in their own colour and gauge. */
+  private strung(lines: LineRef[]): Group | null {
+    if (!lines.length) return null;
+    const g = new Group();
+    for (const axis of ['mains', 'crosses'] as const) {
+      const mine = lines.filter((l) => l.axis === axis).map((l) => this.bedOf(axis).lines[l.index]);
+      if (!mine.length) continue;
+      const strand = this.strands[axis];
+      const geometry = strandGeometry({ lines: mine, z: this.bedOf(axis).z }, axis, strand);
+      const material = new MeshStandardMaterial({ color: strand.color, roughness: ROUGHNESS[strand.finish], metalness: 0 });
+      g.add(this.put(new Mesh(geometry, material), geometry, material, false));
+    }
+    return g;
+  }
+
+  private beatOf(b: Beat): Shown {
+    const shown: Shown = { live: new Group(), done: new Group(), flows: [], rings: [], pulls: [] };
+    const live = new Set(b.pulls.map((p) => key(p.line)));
+    // Strings pulled to tension again without going in now: lit up straight.
+    for (const l of b.tensioned.filter((x) => !live.has(key(x)))) {
+      const curve = new CatmullRomCurve3([this.endPoint({ ...l, end: 'from' }), this.endPoint({ ...l, end: 'to' })]);
+      const g = new TubeGeometry(curve, 8, this.radius(l.axis), 6, false);
+      shown.live.add(this.put(new Mesh(g, this.accent), g, undefined, true));
+    }
+    for (const p of b.pulls) this.flow(p, shown);
+    for (const l of b.tensioned) {
+      const pull = b.pulls.find((p) => key(p.line) === key(l));
+      const clamp = b.marks.find((m) => m.kind === 'clamp' && key(m.at) === key(l));
+      const end = pull ? (pull.start === 'from' ? 'to' : 'from') : clamp?.kind === 'clamp' ? clamp.at.end : 'to';
+      this.pullArrow({ ...l, end }, shown);
+    }
+    for (const m of b.marks) this.mark(m, shown);
+    const done = this.strung(b.pulls.map((p) => p.line));
+    if (done) shown.done.add(done);
+    return shown;
+  }
+
+  /** The signal line is a little fatter than the string it stands for, so it reads. */
+  private radius(axis: LineRef['axis']): number {
+    return Math.max(0.0008, (this.strands[axis].gaugeMm / 2000) * 1.25);
   }
 
   private put(mesh: Mesh, geometry: BufferGeometry, material: Material | undefined, signal: boolean): Mesh {
@@ -260,13 +316,12 @@ export class GuideScene implements Overlay {
     } else {
       mesh.castShadow = true;
     }
-    this.node.add(mesh);
     this.built.push({ geometry, material });
     return mesh;
   }
 
   /** One string going in: its path round the outside of the frame and through the bed, drawn and flowing. */
-  private flow(p: Pull): void {
+  private flow(p: Pull, shown: Shown): void {
     const start: EndRef = { ...p.line, end: p.start };
     const exit: EndRef = { ...p.line, end: p.start === 'from' ? 'to' : 'from' };
     const points: Vector3[] = [];
@@ -283,34 +338,41 @@ export class GuideScene implements Overlay {
     points.push(this.endPoint(exit));
     const outAt = this.holeOutside(exit);
     points.push(outAt, outAt.clone().addScaledVector(this.outward(exit), 0.028));
+    this.trace(points, this.radius(p.line.axis), MathUtils.clamp(Math.round(points.length > 2 ? 9 : 4), 4, 22), shown);
+  }
+
+  /** A line along `points` that draws itself, with arrows running along it. */
+  private trace(points: Vector3[], radius: number, arrowsWanted: number, shown: Shown): void {
     const curve = new CatmullRomCurve3(points, false, 'centripetal');
     const length = curve.getLength();
-    const segments = Math.max(48, Math.round(length * 500));
+    const segments = Math.max(24, Math.round(length * 500));
     const radial = 6;
-    const g = new TubeGeometry(curve, segments, 0.0009, radial, false);
+    const g = new TubeGeometry(curve, segments, radius, radial, false);
     const tube = this.put(new Mesh(g, this.accent), g, undefined, true) as Mesh<TubeGeometry>;
+    shown.live.add(tube);
     const arrows: Mesh[] = [];
-    const count = MathUtils.clamp(Math.round(length / 0.04), 4, 22);
+    const count = MathUtils.clamp(Math.round(length / 0.04), 2, Math.max(2, arrowsWanted * 3));
     for (let i = 0; i < count; i++) {
       const cone = new ConeGeometry(0.0026, 0.007, 12);
       const a = this.put(new Mesh(cone, this.arrowMaterial), cone, undefined, true);
       a.renderOrder = 12;
+      shown.live.add(a);
       arrows.push(a);
     }
-    this.flows.push({ curve, length, arrows, tube, perSegment: radial * 6, segments });
+    shown.flows.push({ curve, length, arrows, tube, perSegment: radial * 6, segments });
   }
 
   /** A cross, over and under the mains it meets, the way `p.over` says for the leftmost. */
   private weave(p: Pull): Vector3[] {
     const l = this.beds.crosses.lines[p.line.index];
     const zc = (this.beds.mains.z + this.beds.crosses.z) / 2;
-    const amp = Math.max(Math.abs(this.beds.mains.z - this.beds.crosses.z), 0.0013);
+    const amp = Math.max(Math.abs(this.beds.mains.z - this.beds.crosses.z), (this.strands.mains.gaugeMm + this.strands.crosses.gaugeMm) / 4000);
     const met = this.beds.mains.lines.filter((m) => m.from < l.at && m.to > l.at && m.at > l.from && m.at < l.to);
     const pts = met.map((m, i) => new Vector3(m.at, l.at, zc + ((i % 2 === 0) === (p.over ?? true) ? amp : -amp)));
     return p.start === 'from' ? pts : pts.reverse();
   }
 
-  private pullArrow(e: EndRef): void {
+  private pullArrow(e: EndRef, shown: Shown): void {
     const dir = this.outward(e);
     const base = this.holeOutside(e).addScaledVector(dir, 0.034);
     const group = new Group();
@@ -325,11 +387,11 @@ export class GuideScene implements Overlay {
     }
     group.quaternion.setFromUnitVectors(UP, dir);
     group.position.copy(base);
-    this.node.add(group);
-    this.pullArrows.push({ node: group, base, dir });
+    shown.live.add(group);
+    shown.pulls.push({ node: group, base, dir });
   }
 
-  private mark(m: Mark): void {
+  private mark(m: Mark, shown: Shown): void {
     if (m.kind === 'clamp') {
       const at = this.inside(m.at);
       const g = new BoxGeometry(0.006, 0.006, 0.012);
@@ -338,6 +400,7 @@ export class GuideScene implements Overlay {
       mesh.name = 'guide_clamp';
       mesh.position.copy(at).setZ(this.bedOf(m.at.axis).z);
       if (m.at.axis === 'crosses') mesh.rotation.z = Math.PI / 2;
+      shown.live.add(mesh);
       return;
     }
     if (m.kind === 'mount') {
@@ -348,34 +411,27 @@ export class GuideScene implements Overlay {
       mesh.name = 'guide_mount';
       mesh.quaternion.setFromUnitVectors(UP, dir);
       mesh.position.copy(at).addScaledVector(dir, 0.006);
-      this.ring(at, 0.008);
+      shown.live.add(mesh);
+      this.ring(at, 0.008, shown);
       return;
     }
     const at = m.kind === 'tie' ? this.tieHole(m.at) : this.holeOutside(m.at);
-    this.ring(at, m.kind === 'tie' ? 0.006 : 0.005);
+    this.ring(at, m.kind === 'tie' ? 0.006 : 0.005, shown);
     if (m.kind === 'tie') {
       // The knot itself: a small fat lump of string round the anchor.
       const g = new CylinderGeometry(0.0022, 0.0022, 0.006, 10);
       const k = this.put(new Mesh(g, this.accent), g, undefined, true);
       k.position.copy(at);
       k.quaternion.setFromUnitVectors(UP, m.at.axis === 'mains' ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0));
+      shown.live.add(k);
       // From the last string's end, round to the tie-off hole.
       const from = this.holeOutside(m.at);
-      const curve = new CatmullRomCurve3([from, from.clone().add(at).multiplyScalar(0.5).addScaledVector(this.outward(m.at), 0.004), at], false, 'centripetal');
-      const segments = 24;
-      const t = new TubeGeometry(curve, segments, 0.0009, 6, false);
-      const tube = this.put(new Mesh(t, this.accent), t, undefined, true) as Mesh<TubeGeometry>;
-      const arrows: Mesh[] = [];
-      for (let i = 0; i < 2; i++) {
-        const cone = new ConeGeometry(0.0022, 0.006, 12);
-        arrows.push(this.put(new Mesh(cone, this.arrowMaterial), cone, undefined, true));
-      }
-      this.flows.push({ curve, length: curve.getLength(), arrows, tube, perSegment: 36, segments });
+      this.trace([from, from.clone().add(at).multiplyScalar(0.5).addScaledVector(this.outward(m.at), 0.004), at], this.radius(m.at.axis), 1, shown);
     }
   }
 
   /** Two rings round a spot, one steady, one rippling out from it. They always face the camera. */
-  private ring(at: Vector3, r: number): void {
+  private ring(at: Vector3, r: number, shown: Shown): void {
     for (const ripple of [false, true]) {
       const g = new RingGeometry(r * 0.78, r, 32);
       const mat = ripple ? this.ringMaterial.clone() : this.ringMaterial;
@@ -383,18 +439,40 @@ export class GuideScene implements Overlay {
       mesh.position.copy(at);
       mesh.renderOrder = 13;
       mesh.userData.ripple = ripple;
-      this.rings.push(mesh);
+      shown.live.add(mesh);
+      shown.rings.push(mesh);
     }
   }
 
   // ---------- moving ----------
 
+  /** Which beat is playing, and how far into it, at `t` ms into the step. Reduced motion: the last, finished. */
+  private playing(t: number): { index: number; local: number } {
+    const n = this.shown.length;
+    if (this.reduced || n === 0) return { index: n - 1, local: Infinity };
+    const loop = n * this.beatLength + LOOP_HOLD;
+    const at = t % loop;
+    const index = Math.min(n - 1, Math.floor(at / this.beatLength));
+    return { index, local: at - index * this.beatLength };
+  }
+
   tick(now: number, camera: Camera | null): boolean {
     const t = now - this.started;
-    const drawn = this.reduced ? 1 : MathUtils.smootherstep(t / DRAW_MS, 0, 1);
+    const { index, local } = this.playing(t);
+    this.shown.forEach((s, i) => {
+      s.live.visible = i === index;
+      s.done.visible = i < index;
+    });
+    if (index !== this.beat) {
+      this.beat = index;
+      this.onBeat?.(index);
+    }
+    const s = this.shown[index];
+    if (!s) return false;
+    const drawn = this.reduced ? 1 : MathUtils.smootherstep(local / (this.beatLength * 0.72), 0, 1);
     const tangent = new Vector3();
     const q = new Quaternion();
-    for (const f of this.flows) {
+    for (const f of s.flows) {
       f.tube.geometry.setDrawRange(0, Math.max(1, Math.round(drawn * f.segments)) * f.perSegment);
       const n = f.arrows.length;
       // The arrows run on along the string, in the string's own direction, behind the drawn end.
@@ -408,12 +486,12 @@ export class GuideScene implements Overlay {
         f.curve.getTangentAt(u, tangent);
         a.quaternion.copy(q.setFromUnitVectors(UP, tangent));
         // Each arrow swells as it passes, so the flow reads at a glance.
-        const s = this.reduced ? 1 : 0.8 + 0.35 * Math.sin((u * n - run * n) * Math.PI);
-        a.scale.setScalar(Math.max(0.6, s));
+        const swell = this.reduced ? 1 : 0.8 + 0.35 * Math.sin((u * n - run * n) * Math.PI);
+        a.scale.setScalar(Math.max(0.6, swell));
       }
     }
     const pulse = this.reduced ? 0.5 : (t % PULSE_MS) / PULSE_MS;
-    for (const r of this.rings) {
+    for (const r of s.rings) {
       if (camera) {
         camera.getWorldQuaternion(r.quaternion);
         r.quaternion.premultiply(this.root.getWorldQuaternion(q).invert());
@@ -424,7 +502,7 @@ export class GuideScene implements Overlay {
       }
     }
     const tug = this.reduced ? 0 : Math.sin((t / 700) * Math.PI) * 0.5 + 0.5;
-    for (const p of this.pullArrows) p.node.position.copy(p.base).addScaledVector(p.dir, tug * 0.009);
+    for (const p of s.pulls) p.node.position.copy(p.base).addScaledVector(p.dir, tug * 0.009);
     return !this.reduced || t < 50;
   }
 
@@ -435,20 +513,17 @@ export class GuideScene implements Overlay {
       b.material?.dispose();
     }
     this.built = [];
-    this.flows = [];
-    this.rings = [];
-    this.pullArrows = [];
+    this.shown = [];
   }
 
   dispose(): void {
     this.clear();
+    this.onBeat = null;
     this.node.removeFromParent();
     this.accent.dispose();
     this.arrowMaterial.dispose();
-    this.ringMaterial.dispose();
     (this.frameParts[0]?.material as Material | undefined)?.dispose();
   }
 }
 
 const key = (l: LineRef) => `${l.axis}${l.index}`;
-

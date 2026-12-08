@@ -986,7 +986,7 @@ const loadGuideCode = () =>
     throw err;
   }));
 
-function showGuide(a: App, r: Racquet, to: { colourway: string | null; step: number | null }) {
+function showGuide(a: App, r: Racquet, to: { colourway: string | null; step: number | null; query: string }) {
   builds?.leave();
   if (guides) return guides.route(r, to);
   const at = location.hash;
@@ -1015,7 +1015,7 @@ function guideHost(a: App): GuideHost {
     showDetail(base, title, nodes) {
       inRacquets(a);
       openDetail(title, nodes);
-      document.body.dataset.view = 'build'; // the same slim header as a build
+      document.body.dataset.view = 'guide'; // the guide takes the whole window
       a.lastOpened = familyOf(a.catalog, base).id;
       markSigns(a.brand);
     },

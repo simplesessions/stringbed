@@ -21,6 +21,6 @@ export { placeTape, tapeAt, tapeGeometry } from './tape';
 export type { PlacedTape, TapePiece, TapeZone } from './tape';
 export { baseline, dampenerMass, DAMPENER_G, DENSITY, OVERGRIP_G, overgripMass, pitchHz, PUBLISHED_BED, readout, REFERENCE_BED, stringMasses, TAPE_G_PER_INCH, tapeMasses, WRAP_M } from './mass';
 export type { Baseline, PointMass, Readout, Strung } from './mass';
-export { KNOTS, PHASES, PHASE_LABEL, lengthsOf, mainOrder, phaseStarts, stringingSteps } from './stringing';
-export type { Axis, End, EndRef, Knot, KnotId, Lengths, LineRef, Mark, Phase, Pull, Step, View } from './stringing';
+export { KNOTS, PHASES, PHASE_LABEL, STOCK_SETUP, beatMs, isHybrid, lengthsOf, mainOrder, phaseStarts, pullsOf, stepMs, stringingSteps } from './stringing';
+export type { Axis, Beat, End, EndRef, Knot, KnotId, Lengths, LineRef, Mark, Phase, Piece, Pull, Setup, Step, StepOptions, View } from './stringing';
 export type { Catalog, StringCatalog } from './catalog';

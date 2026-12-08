@@ -288,7 +288,7 @@ function onePage(host: BuildHost, base: Racquet, first: To, word: string, sendOf
 
   const back = el('a', { class: 'back' }, icon('back'), el('span', {}, base.model));
   const about = el('a', {}, 'Specs, write-up and stock 3D file');
-  const howTo = el('a', {}, 'How to string it, step by step');
+  const howTo = el('a', {}, 'How to string it with these strings');
   const swap = el('button', { class: 'text-button', type: 'button', 'aria-haspopup': 'dialog' }, 'Change racquet');
   swap.addEventListener('click', () => {
     address.flush();
@@ -370,6 +370,8 @@ function onePage(host: BuildHost, base: Racquet, first: To, word: string, sendOf
       has: ratings !== null,
       stock: set === null && stringsState !== 'loading',
     }), profilesState !== 'loading');
+    howTo.href = stringingRoute(base.id, colourway, null, formatBuild(build)); // the guide strings it with these
+    howTo.textContent = build.mains ? 'How to string it with these strings' : 'How to string it, step by step';
     over.textContent = life.canPutBack ? 'Put it back' : 'Start over';
     over.hidden = !life.canPutBack && formatBuild(build) === '';
     tool?.wake();
@@ -456,7 +458,6 @@ function onePage(host: BuildHost, base: Racquet, first: To, word: string, sendOf
     arrived = word;
     note();
     back.href = about.href = routeFor(base.id, colourway);
-    howTo.href = stringingRoute(base.id, colourway);
     root.style.setProperty('--swatch', shown.swatch);
     if (repaint) {
       stage.update(host.exhibit(shown));
