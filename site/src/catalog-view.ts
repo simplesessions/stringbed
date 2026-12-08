@@ -44,7 +44,7 @@ export function filterByBrand(groups: BrandGroup[], brand: string | null): Brand
   return brand === null ? groups : groups.filter((g) => g.brand === brand);
 }
 
-/** Join Vite's BASE_URL with a catalog path, e.g. ('/stringbed/', 'realistic/x.glb'). */
+/** Join Vite's BASE_URL with a catalog path, e.g. ('/', 'realistic/x.glb'). */
 export function assetUrl(base: string, path: string): string {
   return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
 }

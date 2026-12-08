@@ -6,7 +6,7 @@ Each racquet is a small data file. A generator turns it into a lightweight 3D mo
 keeps what makes the frame recognisable: head shape, beam, throat, string pattern and
 colourway.
 
-**Gallery:** https://simplesessions.github.io/stringbed/
+**Gallery:** https://stringbed.vercel.app/
 
 ## What's in the library
 
@@ -25,8 +25,8 @@ colourway.
 Every file is served from the gallery site:
 
 ```
-https://simplesessions.github.io/stringbed/realistic/<racquet id>.glb
-https://simplesessions.github.io/stringbed/catalog.json
+https://stringbed.vercel.app/realistic/<racquet id>.glb
+https://stringbed.vercel.app/catalog.json
 ```
 
 `catalog.json` lists every racquet with its specs, a base colour swatch, its part names and
@@ -45,7 +45,7 @@ size within its frame, e.g. "98", "MP", "Junior 26"), `colourway`, `path` and `b
 Filter it, then load the path:
 
 ```js
-const base = 'https://simplesessions.github.io/stringbed/';
+const base = 'https://stringbed.vercel.app/';
 const { files } = await (await fetch(base + 'catalog.json')).json();
 
 // The newest Pure Aero 98 in its standard colourway:
@@ -78,7 +78,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const gltf = await loader.loadAsync(
-  'https://simplesessions.github.io/stringbed/realistic/wilson-blade-98-v10.glb');
+  'https://stringbed.vercel.app/realistic/wilson-blade-98-v10.glb');
 gltf.scene.getObjectByName('grip').material.color.set('#f4f1ea');
 scene.add(gltf.scene);
 ```
@@ -87,7 +87,7 @@ scene.add(gltf.scene);
 
 Not in v1.0.0; from the next release (see Unreleased in CHANGELOG).
 
-`https://simplesessions.github.io/stringbed/strings.json` (version 1) lists the 73 strings: brand,
+`https://stringbed.vercel.app/strings.json` (version 1) lists the 73 strings: brand,
 material, shape, gauges, colours with hex values, ratings, and where each fact came from. Its
 `spool` entry gives the path of `models/string-spool.glb`, a reel of string with two parts,
 `spool` and `spool_string`, which you can recolour by name like the racquet parts. Read paths from
@@ -177,7 +177,7 @@ bun install
 bun test               # unit tests
 bun run typecheck
 bun run generate       # specs -> assets/ (add --check to verify only)
-bun run dev            # gallery at http://localhost:5173/stringbed/
+bun run dev            # gallery at http://localhost:5173/
 bun run build          # static site in dist/
 ```
 

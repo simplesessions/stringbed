@@ -6,8 +6,8 @@ Audience and job: developers and designers picking racquet assets for tennis app
 compare frames, open one, check its specs, size, triangles and parts, and download it.
 
 Constraints: two WebGL contexts at most; works without WebGL (list, specs, downloads);
-375 px up; keyboard and reduced motion; no logos; styles read from the catalog; base path
-`/stringbed/`. Build path: code-led (no image generation available).
+375 px up; keyboard and reduced motion; no logos; styles read from the catalog; base path `/`.
+Build path: code-led (no image generation available).
 
 ## Direction contract
 

@@ -40,7 +40,7 @@ can be swapped or restyled later.
   once, so file size and triangle count matter to the visitor.
 - Files are glTF binary, Y up, butt cap at the origin, racquet along +Y, 0.6858 m tall
   (27 in), strings facing +Z. Part names and this convention are a public contract.
-- The gallery is a static site on GitHub Pages under `/stringbed/`, reading
+- The gallery is a static site on Vercel at the root path, reading
   `catalog.json` and the generated files. It is also a smoke test that the published
   assets work.
 

@@ -49,7 +49,7 @@ string pattern, and colourway.
 ## Constraints
 
 - Public GitHub repo `simplesessions/stringbed`, default branch `main`.
-- Gallery must work as a static site on GitHub Pages under the `/stringbed/` base path.
+- Gallery must work as a static site (hosted on Vercel at the root path; it was GitHub Pages under `/stringbed/` until 2026-12).
 - The gallery is designed with the Impeccable skill (installed at
   `.claude/skills/impeccable`).
 - Per-racquet budget: at most 15,000 triangles and 150 KB per `.glb`. No textures in v1. (v1.0.0 files are meshopt-compressed, about 35 KB each; the 150 KB cap now guards the compressed size.)
