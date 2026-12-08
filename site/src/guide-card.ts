@@ -39,7 +39,7 @@ export function cardRows({ pattern, method, plan, lengths, setup }: CardOf): Arr
   const skips = [...plan.skips.from.map((n) => `${n}T`), ...plan.skips.to.map((n) => `${n}H`)];
   rows.push(['Mains skip', skips.length ? list(skips) : 'no holes']);
   if (plan.mainsTies.length) rows.push([one ? 'Short side ties off' : 'Mains tie off', `${list(plan.mainsTies.map((t) => t.name))}, ${KNOTS['double-half-hitch'].name.toLowerCase()}`]);
-  rows.push(['Crosses', `head to throat, the first in at ${plan.crossesIn.name}${method === 'atw' ? '; the bottom cross and the outermost mains go in before the rest' : ''}`]);
+  rows.push(['Crosses go in', `head to throat, the first in at ${plan.crossesIn.name}${method === 'atw' ? '; the bottom cross and the outermost mains go in before the rest' : ''}`]);
   if (!one) rows.push(['Crosses start', plan.startTie ? `tail tied off at ${plan.startTie.name}` : KNOTS.starting.name.toLowerCase()]);
   else if (plan.startTie) rows.push(['Short side ties off', `${plan.startTie.name}, ${KNOTS['double-half-hitch'].name.toLowerCase()}`]);
   if (plan.crossesTie) rows.push([one ? 'Long side ties off' : 'Crosses tie off', `${plan.crossesTie.name}, ${KNOTS.parnell.name.toLowerCase()}`]);
