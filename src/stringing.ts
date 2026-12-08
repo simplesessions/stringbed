@@ -79,8 +79,8 @@ export interface Step {
   detail: string[];
   /** What to do in this step about the holes that take two strings; empty where there is nothing to do. */
   shared: string[];
-  /** Where the maker's instructions this step follows are published (the first step only). */
-  source: { brand: string; url: string; by: 'maker' | 'retailer' } | null;
+  /** Where the instructions this step follows are published (the first step only), and how the guide names them. */
+  source: { brand: string; url: string; by: 'maker' | 'retailer' | 'chart'; name: string } | null;
 }
 
 /** A way to get a second string through a hole that already holds one. */
@@ -371,6 +371,15 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The maker's two-piece instructions in a sentence, in their own hole labels. */
+/** How the guide names a frame's instructions: the maker's own, or whoever else lists them. */
+export function sourceName(m: Maker): string {
+  const s = m.pattern.source;
+  if (s.by === 'maker') return `${m.brand}’s stringing instructions for this frame`;
+  return `${s.name ?? (s.by === 'retailer' ? 'A retailer' : 'A pattern chart')}${s.name ? '’s' : ''} stringing pattern for this frame`;
+}
+/** Who the guide says ties or skips a hole: the maker, or the chart it follows. */
+const whoSays = (m: Maker): string => (m.pattern.source.by === 'maker' ? m.brand : m.pattern.source.name ?? 'The chart');
+
 function makerSaid(m: Maker): string {
   const p = m.pattern;
   const parts = [
@@ -380,7 +389,8 @@ function makerSaid(m: Maker): string {
     p.twoPiece?.crossesStart ? `start the crosses at ${p.twoPiece.crossesStart}` : '',
     p.twoPiece?.crossesTieOff ? `tie off the crosses at ${list(p.twoPiece.crossesTieOff)}` : '',
   ].filter(Boolean);
-  return `${m.brand}’s stringing instructions for this frame, two-piece: ${parts.join('; ')}. Holes are counted out from the centre of the head (H) or the throat (T), the same on each side. The guide follows them.`;
+  const own = p.source.by === 'maker' ? '' : ` (${p.source.by === 'chart' ? 'a stringing pattern chart' : 'a retailer’s listing'}, not ${m.brand}’s own sheet)`;
+  return `${sourceName(m)}${own}, two-piece: ${parts.join('; ')}. Holes are counted out from the centre of the head (H) or the throat (T), the same on each side. The guide follows them.`;
 }
 
 /**
@@ -449,7 +459,7 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
       `${byHole.length} ${byHole.length === 1 ? 'hole takes' : 'holes take'} more than one string, marked on the frame: ${list(byHole.map((g) => `${g.name} (${list([stringName(g.at, pattern), ...g.whats.map((w) => `the ${w}`)])})`))}.`,
       `Get ready now: cut ${holes.length} pull loops of thin, slick string, and have sharp cutters and smooth-jawed pliers to hand. The guide says when each loop goes in.${maker ? '' : ' Your maker’s pattern may name other tie-off holes; the ways below work for any of them.'}`,
     ] : [],
-    source: maker ? { brand: maker.brand, url: maker.pattern.source.url, by: maker.pattern.source.by } : null,
+    source: maker ? { brand: maker.brand, url: maker.pattern.source.url, by: maker.pattern.source.by, name: sourceName(maker) } : null,
   });
 
   // ---------- mains ----------
@@ -542,7 +552,7 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
         ? `Feed it in at ${plan.crossesIn.name}, leaving a tail long enough to pull to tension, and clamp the tail.`
         : `Feed it in at ${plan.crossesIn.name} and tie a starting knot round the anchor string outside the frame.`,
       `Weave the first cross over one main and under the next, all the way across, then pull it ${tensionTo(cp)}${crossesDiffer ? ', the crosses’ own tension' : ''} and clamp.`,
-      ...(st ? [`${maker!.brand} ties the tail off at ${st.name} rather than with a starting knot: take it round into ${st.name}, pull it to tension and tie a double half hitch. (A starting knot at the first hole is the common alternative.)`] : [])],
+      ...(st ? [`${whoSays(maker!)} ties the tail off at ${st.name} rather than with a starting knot: take it round into ${st.name}, pull it to tension and tie a double half hitch. (A starting knot at the first hole is the common alternative.)`] : [])],
     view: { kind: 'lines', lines: [cross(top)] },
     beats: [
       { label: `In at ${plan.crossesIn.name}${st ? '' : ', starting knot'}`, pulls: [], tensioned: [], marks: [{ kind: 'hole', at: plan.crossesIn.at }], view: { kind: 'ends', at: [plan.crossesIn.at] } },
@@ -597,7 +607,7 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     title: 'Check the bed and trim',
     says: ['Release the frame from the mounts slowly and evenly, and straighten any main that has been pushed out of line.',
       'Trim the knot tails to a few millimetres. Note the strings and tensions, so the next restring can match or change them.',
-      maker ? `This guide follows ${maker.brand}’s instructions for the holes; check the sheet itself if anything on your frame looks different.` : 'The maker’s stringing instructions win wherever they differ from this guide: they name the tie-off holes and any skipped holes.'],
+      maker ? maker.pattern.source.by === 'maker' ? `This guide follows ${maker.brand}’s instructions for the holes; check the sheet itself if anything on your frame looks different.` : `This guide follows ${whoSays(maker)}’s listing for the holes, not ${maker.brand}’s own sheet; if ${maker.brand}’s instructions for your frame differ, theirs win.` : 'The maker’s stringing instructions win wherever they differ from this guide: they name the tie-off holes and any skipped holes.'],
     view: { kind: 'whole' },
     beats: [{ label: 'Done', pulls: [], tensioned: [], marks: [] }],
     knot: null,

@@ -196,3 +196,14 @@ test('variants do not inherit a base frame’s maker data', () => {
   expect(by('yonex-percept-97h-2023').stringing).toBeDefined();
   expect(by('yonex-percept-97').stringing).toBeUndefined();
 });
+
+test('a pattern chart is named as such, never as the maker’s own instructions', () => {
+  const chart = { brand: 'Babolat', pattern: { ...blade.pattern, source: { url: 'https://example.com/chart', by: 'chart' as const, name: 'Klipper USA' } } };
+  const steps = stringingSteps([16, 19], { maker: chart });
+  expect(steps[0].source?.name).toBe('Klipper USA’s stringing pattern for this frame');
+  const text = steps.flatMap((s) => s.says).join(' ');
+  expect(text).not.toContain('Babolat’s stringing instructions');
+  expect(text).toContain('not Babolat’s own sheet');
+  expect(text).toContain('Klipper USA ties the tail off');
+  expect(stringingSteps([16, 19], { maker: blade })[0].source?.name).toBe('Wilson’s stringing instructions for this frame');
+});

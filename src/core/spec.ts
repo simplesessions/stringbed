@@ -27,8 +27,11 @@ export interface StringingPattern {
   twoPiece?: { mainsTieOff?: HoleLabel[]; crossesStart?: HoleLabel; crossesTieOff?: HoleLabel[] };
   /** One-piece, where stated (the guide strings two pieces; kept for the record). */
   onePiece?: { mainsTieOff?: HoleLabel[]; crossesStart?: HoleLabel; crossesTieOff?: HoleLabel[] };
-  /** Where it is published: the maker's own instructions, or a retailer's listing of them. */
-  source: { url: string; by: 'maker' | 'retailer' };
+  /**
+   * Where it is published: the maker's own instructions, a retailer's listing of them, or a
+   * third party's pattern chart (such as a stringing-machine maker's), named in `name`.
+   */
+  source: { url: string; by: 'maker' | 'retailer' | 'chart'; name?: string };
 }
 
 export interface Variant extends Partial<Pick<RacquetSpec, 'model' | 'generation' | 'year' | 'specs' | 'geometry' | 'paint' | 'parts' | 'sources' | 'verified' | 'colourway' | 'colourways' | 'stringing'>> {
@@ -149,7 +152,7 @@ const stringingSchema = z
     mainsSkip: z.array(hole),
     twoPiece: z.object({ mainsTieOff: z.array(hole).min(1).optional(), crossesStart: hole.optional(), crossesTieOff: z.array(hole).min(1).optional() }).strict().optional(),
     onePiece: z.object({ mainsTieOff: z.array(hole).min(1).optional(), crossesStart: hole.optional(), crossesTieOff: z.array(hole).min(1).optional() }).strict().optional(),
-    source: z.object({ url: z.string().url(), by: z.enum(['maker', 'retailer']) }).strict(),
+    source: z.object({ url: z.string().url(), by: z.enum(['maker', 'retailer', 'chart']), name: z.string().min(1).optional() }).strict(),
   })
   .strict();
 

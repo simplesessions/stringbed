@@ -1674,7 +1674,30 @@
           "id": "babolat-pure-aero-lite-2018",
           "label": "Lite"
         }
-      ]
+      ],
+      "stringing": {
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "source": {
+          "url": "https://klipperusa.com/pages/babolat-tennis-racquet-patterns",
+          "by": "chart",
+          "name": "Klipper USA"
+        }
+      }
     },
     {
       "id": "babolat-pure-aero-100-2022",
@@ -1746,7 +1769,28 @@
           "id": "babolat-pure-aero-98-2023",
           "label": "98"
         }
-      ]
+      ],
+      "stringing": {
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "7H",
+            "6T"
+          ]
+        },
+        "source": {
+          "url": "https://klipperusa.com/pages/babolat-tennis-racquet-patterns",
+          "by": "chart",
+          "name": "Klipper USA"
+        }
+      }
     },
     {
       "id": "babolat-pure-aero-98-2023",
@@ -3041,7 +3085,30 @@
           "id": "babolat-pure-drive-98-2023",
           "label": "98"
         }
-      ]
+      ],
+      "stringing": {
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "source": {
+          "url": "https://klipperusa.com/pages/babolat-tennis-racquet-patterns",
+          "by": "chart",
+          "name": "Klipper USA"
+        }
+      }
     },
     {
       "id": "babolat-pure-drive-107-2021",
@@ -8544,7 +8611,28 @@
       },
       "lineage": "head-radical",
       "variantLabel": "Team",
-      "variantOf": "head-radical-mp-2025"
+      "variantOf": "head-radical-mp-2025",
+      "stringing": {
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://klipperusa.com/pages/head-tennis-racquet-patterns",
+          "by": "chart",
+          "name": "Klipper USA"
+        }
+      }
     },
     {
       "id": "head-radical-tour-2025",
@@ -8846,7 +8934,30 @@
           "label": "Pro"
         }
       ],
-      "colourway": "White/Black"
+      "colourway": "White/Black",
+      "stringing": {
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://klipperusa.com/pages/head-tennis-racquet-patterns",
+          "by": "chart",
+          "name": "Klipper USA"
+        }
+      }
     },
     {
       "id": "head-speed-mp-2026",

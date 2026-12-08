@@ -1,8 +1,9 @@
 # Stringing roster
 
-The racquets whose stringing guide follows the maker's own stringing instructions. Each spec's
-`stringing` field holds them, with the sheet's URL in `stringing.source`. Every value was read from
-the maker's sheet itself, never from a search summary or a retailer's copy. The guide's test checks
+The racquets whose stringing guide follows published stringing instructions: the maker's own
+where we have them, otherwise a third-party pattern chart that names the same generation. Each
+spec's `stringing` field holds them, with the source in `stringing.source` (`by`: `maker` or
+`chart`). Every value was read from the source itself, never from a search summary. The guide's test checks
 that every hole named here lands on the model.
 
 Racquets not listed get the generic two-piece method, and the guide's first step says to check the
@@ -27,6 +28,14 @@ tied off (so no starting knot), and the T hole is where the last cross is tied o
   `https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf`,
   linked from us.yonex.com/pages/stringing-instructions. Read December 2026.
 
+- **Klipper USA** (a stringing-machine maker): pattern charts by brand,
+  `https://klipperusa.com/pages/<brand>-tennis-racquet-patterns`. Read December 2026. Their "T" is
+  the top of the frame (our H) and "B" the bottom (our T). Where a row names the same generation as
+  a maker's sheet we have, it agrees hole for hole (Wilson Pro Staff 97L v14; Yonex EZONE 100). Most
+  rows are older frames or name no generation, and a frame's holes change between generations, so
+  only rows naming the generation we model are used. The guide says these come from a pattern
+  chart, not the maker's sheet. No Solinco chart.
+
 ## Notes
 
 - **Wilson Defyer 100, 100L, 100UL (7H) and Ultra 111 v5 (8H):** the crosses' start hole is the
@@ -39,7 +48,7 @@ tied off (so no starting knot), and the T hole is where the last cross is tied o
     does not agree with itself.
   - Yonex Percept 97 (plain): not on the sheet.
   - Yonex VCORE 2026: the sheet may predate this generation, so its VCORE holes are not used until a sheet that names it is found.
-  - Head, Babolat and the other brands: no maker's sheet we can read yet. Checked December 2026:
+  - Head, Babolat and the other brands: no maker's sheet we can read yet (five frames use Klipper's chart, below). Checked December 2026:
     - Head publishes a sheet per frame on head.com, but the site turns automated requests away with
       a bot check; the sheets need downloading in a browser.
     - Babolat (product pages) and Tecnifibre (product pages, FAQ) give the pattern only ("16x20"),
@@ -112,3 +121,14 @@ tied off (so no starting knot), and the T hole is where the last cross is tied o
 | `yonex-percept-97l-2023` | 16x19 | head | 8T, 8H | 7H | 8H | 6H, 11T |
 | `yonex-percept-game-2025` | 16x19 | head | 7H, 7T, 9H, 9T | 8H | 7H | 5H, 9T |
 
+## From Klipper USA's charts
+
+| Racquet | Klipper row | Pattern | Skip | Mains tie-off | Crosses start | Crosses tie-off |
+|---|---|---|---|---|---|---|
+| `babolat-pure-aero-100-2018` | PURE AERO 2019 | 16x19 | 7H, 9H, 7T, 9T | 8T | 7H | 5H, 6T |
+| `babolat-pure-aero-100-2022` | PURE AERO 2023 | 16x19 | 8H, 8T | 7T | 8H | 7H, 6T |
+| `babolat-pure-drive-100-2020` | PURE DRIVE (2018 & 2021) | 16x19 | 7H, 9H, 7T, 9T | 8T | 7H | 6H, 6T |
+| `head-radical-team-2025` | RADICAL TEAM 2023 & 2025 | 16x19 | 8H, 8T | 7H | 8H | 6H, 7T |
+| `head-speed-mp-2024` | SPEED MP & MP L 2024 | 16x19 | 7H, 9H, 7T, 9T | 8H | 7H | 6H, 9T |
+
+The mains start at the end that brings them to the tie-off holes (the chart names no start end).

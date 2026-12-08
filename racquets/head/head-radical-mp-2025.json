@@ -144,7 +144,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Head_Radical_Team_2025/descpageRCHEAD-HRRT.html"
-      ]
+      ],
+      "stringing": {
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://klipperusa.com/pages/head-tennis-racquet-patterns",
+          "by": "chart",
+          "name": "Klipper USA"
+        }
+      }
     },
     {
       "id": "head-radical-junior-26-2025",

@@ -7,7 +7,7 @@
   "year": 2021,
   "specs": {
     "headSizeSqIn": 100,
-    "lengthIn": 27.0,
+    "lengthIn": 27,
     "stringPattern": [
       16,
       19
@@ -142,7 +142,7 @@
       "model": "Pure Drive Team",
       "specs": {
         "headSizeSqIn": 100,
-        "lengthIn": 27.0,
+        "lengthIn": 27,
         "stringPattern": [
           16,
           19
@@ -163,7 +163,7 @@
       "model": "Pure Drive Lite",
       "specs": {
         "headSizeSqIn": 100,
-        "lengthIn": 27.0,
+        "lengthIn": 27,
         "stringPattern": [
           16,
           19
@@ -247,7 +247,7 @@
       "model": "Pure Drive Junior 25",
       "specs": {
         "headSizeSqIn": 98,
-        "lengthIn": 25.0,
+        "lengthIn": 25,
         "stringPattern": [
           16,
           17
@@ -268,7 +268,7 @@
       "model": "Pure Drive Junior 26",
       "specs": {
         "headSizeSqIn": 100,
-        "lengthIn": 26.0,
+        "lengthIn": 26,
         "stringPattern": [
           16,
           19
@@ -289,7 +289,7 @@
       "model": "Pure Drive 98",
       "specs": {
         "headSizeSqIn": 98,
-        "lengthIn": 27.0,
+        "lengthIn": 27,
         "stringPattern": [
           16,
           19
@@ -305,5 +305,28 @@
         "https://web.archive.org/web/20240823062343/https://www.tennis-warehouse.com/Babolat_Pure_Drive_98/descpageRCBAB-BRPD98.html"
       ]
     }
-  ]
+  ],
+  "stringing": {
+    "mainsSkip": [
+      "7H",
+      "9H",
+      "7T",
+      "9T"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "8T"
+      ],
+      "crossesStart": "7H",
+      "crossesTieOff": [
+        "6H",
+        "6T"
+      ]
+    },
+    "source": {
+      "url": "https://klipperusa.com/pages/babolat-tennis-racquet-patterns",
+      "by": "chart",
+      "name": "Klipper USA"
+    }
+  }
 }

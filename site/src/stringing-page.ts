@@ -294,7 +294,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     beatLine.textContent = step.beats[0]?.label ?? '';
     says.replaceChildren(...step.says.map((s) => el('p', {}, s)),
       ...(step.source ? [el('p', { class: 'guide-source' }, el('a', { href: step.source.url, target: '_blank', rel: 'noopener' },
-        step.source.by === 'maker' ? `${step.source.brand}’s stringing instructions for this frame` : `This frame’s stringing pattern, as a retailer lists it`), step.source.url.endsWith('.pdf') ? ' (PDF)' : '')] : []));
+        step.source.name), step.source.url.endsWith('.pdf') ? ' (PDF)' : '')] : []));
     knot?.stop();
     knot = step.knot ? knotFigure(step.knot) : null;
     knotSlot.replaceChildren(...(knot ? [knot.node] : []));

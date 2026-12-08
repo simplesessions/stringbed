@@ -7,7 +7,7 @@
   "year": 2022,
   "specs": {
     "headSizeSqIn": 100,
-    "lengthIn": 27.0,
+    "lengthIn": 27,
     "stringPattern": [
       16,
       19
@@ -146,7 +146,7 @@
       "model": "Pure Aero Lite",
       "specs": {
         "headSizeSqIn": 100,
-        "lengthIn": 27.0,
+        "lengthIn": 27,
         "stringPattern": [
           16,
           19
@@ -168,7 +168,7 @@
       "model": "Pure Aero Junior 25",
       "specs": {
         "headSizeSqIn": 100,
-        "lengthIn": 25.0,
+        "lengthIn": 25,
         "stringPattern": [
           16,
           19
@@ -244,7 +244,7 @@
       "model": "Pure Aero Junior 26",
       "specs": {
         "headSizeSqIn": 100,
-        "lengthIn": 26.0,
+        "lengthIn": 26,
         "stringPattern": [
           16,
           19
@@ -360,5 +360,26 @@
       ],
       "colourway": "Black/Yellow"
     }
-  ]
+  ],
+  "stringing": {
+    "mainsSkip": [
+      "8H",
+      "8T"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "7T"
+      ],
+      "crossesStart": "8H",
+      "crossesTieOff": [
+        "7H",
+        "6T"
+      ]
+    },
+    "source": {
+      "url": "https://klipperusa.com/pages/babolat-tennis-racquet-patterns",
+      "by": "chart",
+      "name": "Klipper USA"
+    }
+  }
 }
