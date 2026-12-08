@@ -42,7 +42,7 @@ import {
   type Style,
   brandNamed,
 } from './catalog-view';
-import { buildRoute, findRoute, isStringsRoute, parseHash, stringRoute, stringingRoute } from './routes';
+import { buildRoute, findRoute, isStringsRoute, parseHash, stringRoute, stringingRoute, type Route } from './routes';
 import { chooseString, emptyBuild, formatBuild } from './build-state';
 import type { BuildHost, BuildPage } from './build-page';
 import type { GuideHost, GuidePage } from './stringing-page';
@@ -986,7 +986,7 @@ const loadGuideCode = () =>
     throw err;
   }));
 
-function showGuide(a: App, r: Racquet, to: { colourway: string | null; step: number | null; query: string }) {
+function showGuide(a: App, r: Racquet, to: Extract<Route, { kind: 'stringing' }>) {
   builds?.leave();
   if (guides) return guides.route(r, to);
   const at = location.hash;
