@@ -54,7 +54,9 @@ export type View =
   /** Close on where these ends meet the frame. */
   | { kind: 'ends'; at: EndRef[] }
   /** Along the whole of these strings. */
-  | { kind: 'lines'; lines: LineRef[] };
+  | { kind: 'lines'; lines: LineRef[] }
+  /** As close as the camera goes, on the knot tied at this hole. */
+  | { kind: 'knot'; at: EndRef };
 
 /** One moment of a step, played in turn on the model: these strings go in, these are pulled to tension. */
 export interface Beat {
@@ -686,7 +688,7 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     view: { kind: 'ends', at: plan.mainsTies.flatMap((t) => [t.at, ...(t.into ? [t.into] : [])]) },
     beats: single
       ? plan.mainsTies.map((t) => ({ label: `Tie off at ${t.name}`, pulls: [], tensioned: [], marks: tieMark(t), knot: 'double-half-hitch' as const,
-          view: { kind: 'ends' as const, at: [t.at, ...(t.into ? [t.into] : [])] }, does: tieDoes(t, mp, 'double-half-hitch') }))
+          view: t.into ? { kind: 'knot' as const, at: t.into } : { kind: 'ends' as const, at: [t.at] }, does: tieDoes(t, mp, 'double-half-hitch') }))
       : [{ label: 'Into the tie-off holes, then the knot', pulls: [], tensioned: [], marks: plan.mainsTies.flatMap(tieMark), knot: 'double-half-hitch',
           does: plan.mainsTies[0] ? tieDoes(plan.mainsTies[0], mp, 'double-half-hitch') : [] }],
     knot: 'double-half-hitch',
@@ -738,13 +740,13 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
       ...(st ? [`${whoSays(maker!)} ties the tail off at ${st.name} rather than with a starting knot: take it round into ${st.name}, pull it to tension and tie a double half hitch. (A starting knot at the first hole is the common alternative.)`] : [])],
     view: { kind: 'lines', lines: [cross(top)] },
     beats: [
-      { label: `In at ${plan.crossesIn.name}${st ? '' : ', starting knot'}`, pulls: [], tensioned: [], marks: [{ kind: 'hole', at: plan.crossesIn.at }], view: { kind: 'ends', at: [plan.crossesIn.at] },
+      { label: `In at ${plan.crossesIn.name}${st ? '' : ', starting knot'}`, pulls: [], tensioned: [], marks: [{ kind: 'hole', at: plan.crossesIn.at }], view: single && !st ? { kind: 'knot', at: plan.crossesIn.at } : { kind: 'ends', at: [plan.crossesIn.at] },
         ...(st ? {} : { knot: 'starting' as const }),
         does: [st ? `Feed the crosses piece in at ${plan.crossesIn.name}, leaving a tail long enough to reach the tension head, and clamp the tail.`
           : `Feed the crosses piece in at ${plan.crossesIn.name} and tie a starting knot round the anchor string on the outside of the frame. Pull it snug.`,
           ...(crossesDiffer ? [`Set the machine to ${lb(cp.tensionLb!)} for the crosses.`] : [])] },
       { ...firstCross, label: 'Weave across, pull and clamp' },
-      ...(st?.into ? [{ label: `The tail into ${st.name}, then the knot`, pulls: [], tensioned: [], marks: [{ kind: 'tie' as const, at: st.at, into: st.into }], view: { kind: 'ends' as const, at: [st.at, st.into] },
+      ...(st?.into ? [{ label: `The tail into ${st.name}, then the knot`, pulls: [], tensioned: [], marks: [{ kind: 'tie' as const, at: st.at, into: st.into }], view: single ? { kind: 'knot' as const, at: st.into } : { kind: 'ends' as const, at: [st.at, st.into] },
         knot: 'double-half-hitch' as const, does: tieDoes(st, cp, 'double-half-hitch') }] : []),
     ],
     knot: st ? 'double-half-hitch' : 'starting',
@@ -796,6 +798,7 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
       { label: 'Before the knot: check every cross', pulls: [], tensioned: [], marks: [{ kind: 'weave', lines: allCrosses }], view: { kind: 'bed' },
         does: [`Count ${crosses} crosses, and look down each main: over, under, over, under, with no two the same in a row.`] },
       { label: 'Into the tie-off hole, then the knot', pulls: [], tensioned: [], marks: ct?.into ? [{ kind: 'tie', at: ct.at, into: ct.into }] : [], knot: 'parnell',
+        ...(single && ct?.into ? { view: { kind: 'knot' as const, at: ct.into } } : {}),
         does: ct ? tieDoes(ct, cp, 'parnell') : ['Take the end into the next hole down, pull it to tension and tie a Parnell knot round the anchor string.'] }],
     knot: 'parnell',
     detail: [],

@@ -538,6 +538,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   function frameDrawn() {
     if (!scene || !viewer) return;
     if (!dragging) scrub.value = String(Math.round(scene.progress * 1000));
+    knot?.mark(scene.knotStage);
     const w = viewer.canvas.clientWidth;
     const h = viewer.canvas.clientHeight;
     const at2 = spots.map((s) => viewer.project(s.at));
@@ -601,7 +602,11 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     const tied = b ? b.knot ?? null : step.knot;
     if ((tied ?? '') !== knotShown || fresh) {
       knot?.stop();
-      knot = tied ? knotFigure(tied) : null;
+      // With the 3D view the knot is tied on the racquet, at its hole; the panel keeps the words.
+      knot = tied ? knotFigure(tied, { tied: scene ? (stage) => {
+        scene?.seekKnot(stage);
+        setPaused(true);
+      } : null }) : null;
       knotShown = tied ?? '';
       knotSlot.replaceChildren(...(knot ? [knot.node] : []));
     }

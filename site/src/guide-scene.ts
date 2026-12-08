@@ -28,7 +28,8 @@ import {
   type Object3D,
 } from 'three';
 import { strandGeometry, type Bed, type Beds, type Strand } from '../../src/restring';
-import { EMPTY_BENCH, beatMs, benchAfter, tensionEnd, type Beat, type Bench, type EndRef, type Hole, type LineRef, type Machine as MachineKind, type Mark, type Pull, type Step, type View } from '../../src/stringing';
+import { EMPTY_BENCH, beatMs, benchAfter, tensionEnd, type Beat, type Bench, type EndRef, type Hole, type KnotId, type LineRef, type Machine as MachineKind, type Mark, type Pull, type Step, type View } from '../../src/stringing';
+import { anchorLine, knotStages, stageStops, type KnotFrame } from './knot-3d';
 import { BED_HEIGHT, GRIP_REACH, Machine } from './machine';
 import { ROUGHNESS } from '../../src/styles/finish';
 import { MARKER_LAYER } from './look-passes';
@@ -92,6 +93,8 @@ interface Shown {
   before: Group;
   after: Group;
   grip: Mesh | null;
+  /** The knots tied on the beat: each a line that draws itself, stage by stage. */
+  knots: Array<{ tube: Mesh<TubeGeometry>; perSegment: number; segments: number; stops: number[] }>;
   /** The table turns from one angle to another as the beat begins. */
   turn: { from: number; to: number };
 }
@@ -111,6 +114,11 @@ export interface ShowOptions {
 }
 /** How long a beat held on its own plays before it starts again, ms. */
 export const HELD_BEAT_MS = 2800;
+/** A beat that ties a knot plays long enough to follow every turn of it. */
+export const KNOT_BEAT_MS = 9000;
+/** The part of its beat a knot is tied in. */
+const KNOT_FROM = 0.2;
+const KNOT_FOR = 0.74;
 /** The pause at the end of a step before its beats play again, ms. */
 const LOOP_HOLD = 1600;
 
@@ -132,7 +140,8 @@ export class GuideScene implements Overlay {
   private built: Array<{ geometry: BufferGeometry; material?: Material }> = [];
   private shown: Shown[] = [];
   private beat = -1;
-  private beatLength = 1000;
+  /** How long each beat of the step plays, ms. */
+  private lengths: number[] = [];
   /** Ms into the step's loop, and when it was last moved on. */
   private clock = 0;
   private last = 0;
@@ -140,6 +149,8 @@ export class GuideScene implements Overlay {
   private reduced = false;
   /** Something changed that a frame has not shown yet. */
   private stale = true;
+  /** The knot of the beat being built. */
+  private tying: KnotId | null = null;
   private machine: Machine | null = null;
   private machineKind: MachineKind | null = null;
   private bench: Bench = EMPTY_BENCH;
@@ -356,14 +367,17 @@ export class GuideScene implements Overlay {
     const theta = this.shown[beat]?.turn.to ?? this.angle(this.bench.facing);
     const box = new Box3();
     const add = (p: Vector3) => box.expandByPoint(this.toRoom(p, theta));
-    if (view.kind === 'ends') {
-      for (const e of view.at) {
+    if (view.kind === 'ends' || view.kind === 'knot') {
+      for (const e of view.kind === 'knot' ? [view.at] : view.at) {
         add(this.holeOutside(e));
         add(this.endPoint(e).addScaledVector(this.outward(e), -0.03));
       }
+      const least = view.kind === 'knot' ? 0.07 : 0.2;
       const size = box.getSize(new Vector3());
-      box.expandByVector(new Vector3(Math.max(0, 0.2 - size.x) / 2, 0.01, Math.max(0, 0.2 - size.z) / 2));
-      return { kind: 'box', box, from, space: 'room' };
+      box.expandByVector(new Vector3(Math.max(0, least - size.x) / 2, 0.01, Math.max(0, least - size.z) / 2));
+      // A knot is looked at from over the frame, a little to its outside.
+      const out = view.kind === 'knot' ? this.outward(view.at).applyQuaternion(this.facing(theta)) : null;
+      return { kind: 'box', box, from: out ? new Vector3(out.x * 0.45, 1, out.z * 0.45 + 0.25) : from, space: 'room' };
     }
     for (const axis of ['mains', 'crosses'] as const) for (const [i] of this.bedOf(axis).lines.entries()) {
       add(this.holeOutside({ axis, index: i, end: 'from' }));
@@ -402,6 +416,13 @@ export class GuideScene implements Overlay {
         out.normalize();
         return { kind: 'box', box, from: new Vector3(out.x * 0.35, out.y * 0.35 + 0.06, 1), space: 'racquet' };
       }
+      case 'knot': {
+        const out = this.outward(view.at);
+        box.expandByPoint(this.holeOutside(view.at));
+        box.expandByScalar(0.034);
+        // From over the frame's edge: the turns show as bands across the anchor, not end on.
+        return { kind: 'box', box, from: new Vector3(out.x * 0.95 + 0.1, out.y * 0.95 + 0.1, 0.8), space: 'racquet' };
+      }
       case 'lines': {
         for (const l of view.lines) for (const end of ['from', 'to'] as const) box.expandByPoint(this.holeOutside({ ...l, end }));
         box.expandByScalar(0.008);
@@ -423,7 +444,8 @@ export class GuideScene implements Overlay {
     this.only = only === null ? null : MathUtils.clamp(only, 0, step.beats.length - 1);
     this.last = performance.now();
     this.beat = -1;
-    this.beatLength = this.only !== null ? HELD_BEAT_MS : this.machine ? Math.max(BENCH_BEAT_MS, beatMs(step.beats.length)) : beatMs(step.beats.length);
+    const usual = this.only !== null ? HELD_BEAT_MS : this.machine ? Math.max(BENCH_BEAT_MS, beatMs(step.beats.length)) : beatMs(step.beats.length);
+    this.lengths = step.beats.map((b) => (b.knot && b.marks.some((m) => m.kind === 'tie' || m.kind === 'hole') ? KNOT_BEAT_MS : usual));
     // Reduced motion: everything in the window is shown finished, and stays.
     this.clock = reduced ? this.loop - LOOP_HOLD : 0;
     this.stale = true;
@@ -449,7 +471,8 @@ export class GuideScene implements Overlay {
 
   /** One pass through the beats that play, with the pause at its end, ms. */
   get loop(): number {
-    return this.window.count * this.beatLength + LOOP_HOLD;
+    const { first, count } = this.window;
+    return this.lengths.slice(first, first + count).reduce((a, b) => a + b, 0) + LOOP_HOLD;
   }
 
   /** How far through the pass it is, 0 to 1. */
@@ -465,7 +488,35 @@ export class GuideScene implements Overlay {
 
   /** Where each beat that plays starts, as points of the pass. */
   get marks(): number[] {
-    return Array.from({ length: this.window.count }, (_, i) => (i * this.beatLength) / this.loop);
+    const { first, count } = this.window;
+    let before = 0;
+    return this.lengths.slice(first, first + count).map((l) => {
+      const at = before / this.loop;
+      before += l;
+      return at;
+    });
+  }
+
+  /** The knot being tied now: which of its four stages is going in (from 0), or -1 with no knot on the beat. */
+  get knotStage(): number {
+    const { index, local } = this.playing(this.clock);
+    const k = this.shown[index]?.knots[0];
+    if (!k) return -1;
+    const tied = MathUtils.clamp((local / this.lengths[index] - KNOT_FROM) / KNOT_FOR, 0, 1);
+    return Math.min(k.stops.length - 1, k.stops.findIndex((stop) => tied <= stop + 1e-6));
+  }
+
+  /** Stop with this stage of the beat's knot just tied. */
+  seekKnot(stage: number): void {
+    const { first, count } = this.window;
+    const i = this.shown.findIndex((s, n) => n >= first && n < first + count && s.knots.length > 0);
+    if (i < 0) return;
+    const stops = this.shown[i].knots[0].stops;
+    const tied = stops[MathUtils.clamp(stage, 0, stops.length - 1)];
+    const before = this.lengths.slice(first, i).reduce((a, b) => a + b, 0);
+    this.clock = before + (KNOT_FROM + KNOT_FOR * tied) * this.lengths[i];
+    this.paused = true;
+    this.stale = true;
   }
 
   // ---------- the holes ----------
@@ -492,7 +543,8 @@ export class GuideScene implements Overlay {
 
   private beatOf(b: Beat, on: Bench, next: Bench): Shown {
     const turn = { from: this.angle(on.facing), to: this.angle(next.facing) };
-    const shown: Shown = { live: new Group(), done: new Group(), flows: [], rings: [], pulls: [], before: this.clampsOf(on), after: this.clampsOf(next), grip: null, turn };
+    const shown: Shown = { live: new Group(), done: new Group(), flows: [], rings: [], pulls: [], before: this.clampsOf(on), after: this.clampsOf(next), grip: null, knots: [], turn };
+    this.tying = b.knot ?? null;
     const live = new Set(b.pulls.map((p) => key(p.line)));
     // Strings pulled to tension again without going in now: lit up straight.
     for (const l of b.tensioned.filter((x) => !live.has(key(x)))) {
@@ -680,7 +732,8 @@ export class GuideScene implements Overlay {
       return;
     }
     if (m.kind === 'shared') {
-      this.shared(m.at, shown);
+      // Where a knot is being shown tied, the ring would cover it.
+      if (!this.tying || this.only === null) this.shared(m.at, shown);
       return;
     }
     if (m.kind === 'weave') {
@@ -689,19 +742,38 @@ export class GuideScene implements Overlay {
     }
     const at = this.holeOutside(m.kind === 'tie' ? m.into : m.at);
     // A tie-off hole is a shared one, and the step marks it so: no second ring over it.
-    if (m.kind === 'hole') this.ring(at, 0.005, shown);
+    if (m.kind === 'hole') {
+      this.ring(at, 0.005, shown);
+      // A starting knot is tied where the piece goes in, round the string running past the hole.
+      if (this.tying === 'starting') this.knot('starting', { at, along: m.at.axis === 'mains' ? new Vector3(Math.sign(-at.x) || 1, 0, 0) : new Vector3(0, 1, 0), out: this.outward(m.at) }, shown);
+    }
     if (m.kind === 'tie') {
-      // The knot itself: a small fat lump of string round the anchor, just past the hole.
-      const g = new CylinderGeometry(0.0022, 0.0022, 0.006, 10);
-      const k = this.put(new Mesh(g, this.accent), g, undefined, true);
+      // The knot itself, tied round the string that runs on past the tie-off hole.
       const past = at.clone().sub(this.holeOutside(m.at)).setZ(0).normalize();
-      k.position.copy(at).addScaledVector(past, 0.0105);
-      k.quaternion.setFromUnitVectors(UP, m.at.axis === 'mains' ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0));
-      shown.live.add(k);
+      this.knot(this.tying ?? 'double-half-hitch', { at, along: past, out: this.outward(m.into) }, shown);
       // From the last string's end, round to the tie-off hole.
       const from = this.holeOutside(m.at);
       this.trace([from, from.clone().add(at).multiplyScalar(0.5).addScaledVector(this.outward(m.at), 0.004), at], this.radius(m.at.axis), 1, shown);
     }
+  }
+
+  /** A knot at a hole, with the anchor string it is tied round: it draws itself as the beat plays. */
+  private knot(id: KnotId, f: KnotFrame, shown: Shown): void {
+    const stages = knotStages(id, f);
+    const curve = new CatmullRomCurve3(stages.flat(), false, 'centripetal');
+    const segments = 220;
+    const radial = 8;
+    const g = new TubeGeometry(curve, segments, 0.0007, radial, false);
+    const tube = this.put(new Mesh(g, this.accent), g, undefined, true) as Mesh<TubeGeometry>;
+    tube.name = 'guide_knot';
+    shown.live.add(tube);
+    const [from, to] = anchorLine(f);
+    const ag = new TubeGeometry(new CatmullRomCurve3([from, to]), 4, 0.0009, radial, false);
+    const anchor = this.put(new Mesh(ag, this.inkMaterial), ag, undefined, true);
+    anchor.name = 'guide_anchor';
+    anchor.renderOrder = 9;
+    shown.live.add(anchor);
+    shown.knots.push({ tube, perSegment: radial * 6, segments, stops: stageStops(stages) });
   }
 
   /**
@@ -745,8 +817,13 @@ export class GuideScene implements Overlay {
     const { first, count } = this.window;
     if (this.shown.length === 0) return { index: -1, local: Infinity };
     const at = t % this.loop;
-    const i = Math.min(count - 1, Math.floor(at / this.beatLength));
-    return { index: first + i, local: at - i * this.beatLength };
+    let before = 0;
+    for (let i = 0; i < count; i++) {
+      const l = this.lengths[first + i];
+      if (at < before + l || i === count - 1) return { index: first + i, local: at - before };
+      before += l;
+    }
+    return { index: first, local: at };
   }
 
   tick(now: number, camera: Camera | null): boolean {
@@ -756,7 +833,8 @@ export class GuideScene implements Overlay {
     const t = this.clock;
     const { index, local } = this.playing(t);
     const at = this.shown[index];
-    const part = local / this.beatLength;
+    const length = this.lengths[index] ?? 1000;
+    const part = local / length;
     this.shown.forEach((s, i) => {
       s.live.visible = i === index;
       s.done.visible = i < index;
@@ -779,7 +857,7 @@ export class GuideScene implements Overlay {
     }
     const s = this.shown[index];
     if (!s) return false;
-    const drawn = this.machine ? MathUtils.smootherstep((part - DRAW_FROM) / DRAW_FOR, 0, 1) : MathUtils.smootherstep(local / (this.beatLength * 0.72), 0, 1);
+    const drawn = this.machine ? MathUtils.smootherstep((part - DRAW_FROM) / DRAW_FOR, 0, 1) : MathUtils.smootherstep(local / (Math.min(length, 2 * HELD_BEAT_MS) * 0.72), 0, 1);
     const tangent = new Vector3();
     const q = new Quaternion();
     for (const f of s.flows) {
@@ -800,6 +878,8 @@ export class GuideScene implements Overlay {
         a.scale.setScalar(Math.max(0.6, swell));
       }
     }
+    const tied = MathUtils.clamp((part - KNOT_FROM) / KNOT_FOR, 0, 1);
+    for (const k of s.knots) k.tube.geometry.setDrawRange(0, Math.max(1, Math.round(tied * k.segments)) * k.perSegment);
     const pulse = this.reduced ? 0.5 : (t % PULSE_MS) / PULSE_MS;
     for (const r of s.rings) {
       if (camera) {
