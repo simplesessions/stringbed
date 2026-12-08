@@ -39,7 +39,15 @@ tied off (so no starting knot), and the T hole is where the last cross is tied o
     does not agree with itself.
   - Yonex Percept 97 (plain): not on the sheet.
   - Yonex VCORE 2026: the sheet may predate this generation, so its VCORE holes are not used until a sheet that names it is found.
-  - Head, Babolat and the other brands: no maker's sheet found yet.
+  - Head, Babolat and the other brands: no maker's sheet we can read yet. Checked December 2026:
+    - Head publishes a sheet per frame on head.com, but the site turns automated requests away with
+      a bot check; the sheets need downloading in a browser.
+    - Babolat (product pages) and Tecnifibre (product pages, FAQ) give the pattern only ("16x20"),
+      with no skipped holes, tie-offs or start holes.
+    - Dunlop and Solinco turn automated requests away (a bot check and a 403).
+    - Prince's site is a single page with no product or stringing information.
+    - Tennis Warehouse lists skips and tie-offs for most frames (a retailer source), but turns
+      non-browser requests away.
 
 ## Wilson
 
