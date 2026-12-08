@@ -2,7 +2,7 @@ import { test, expect } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Catalog, StringCatalog } from '../../src/catalog';
-import { parseHash, routeFor, brandRoute, brandSlug, stringsRoute, stringRoute, buildRoute, type Route, findRoute, stringFindRoute } from '../../site/src/routes';
+import { parseHash, routeFor, brandRoute, brandSlug, stringsRoute, stringRoute, buildRoute, stringingRoute, type Route, findRoute, stringFindRoute } from '../../site/src/routes';
 import { brandNamed } from '../../site/src/catalog-view';
 
 const asset = (name: string) => JSON.parse(readFileSync(join(__dirname, '../../assets', name), 'utf8'));
@@ -29,6 +29,12 @@ test.each([
   ['#/building-x', { kind: 'racquet', id: 'building-x', colourway: null }],
   ['#/builder-x/red', { kind: 'racquet', id: 'builder-x', colourway: 'red' }],
   ['#/stringsy-x', { kind: 'racquet', id: 'stringsy-x', colourway: null }],
+  ['#/stringing/wilson-blade-98-v10', { kind: 'stringing', id: 'wilson-blade-98-v10', colourway: null, step: null }],
+  ['#/stringing/yonex-ezone-100/espresso-brown?step=12', { kind: 'stringing', id: 'yonex-ezone-100', colourway: 'espresso-brown', step: 12 }],
+  ['#/stringing/a-b?step=0', { kind: 'stringing', id: 'a-b', colourway: null, step: null }],
+  ['#/stringing/a-b?step=x', { kind: 'stringing', id: 'a-b', colourway: null, step: null }],
+  ['#/stringing', { kind: 'home' }],
+  ['#/stringing-x', { kind: 'racquet', id: 'stringing-x', colourway: null }],
 ])('%s', (hash, route) => expect(parseHash(hash)).toEqual(route as Route));
 
 test('builders produce the documented hashes', () => {
@@ -44,12 +50,15 @@ test('builders produce the documented hashes', () => {
   expect(buildRoute('a-b')).toBe('#/build/a-b');
   expect(buildRoute('a-b', 'red', 'v=1')).toBe('#/build/a-b/red?v=1');
   expect(buildRoute('a-b', null, 'v=1')).toBe('#/build/a-b?v=1');
+  expect(stringingRoute('a-b')).toBe('#/stringing/a-b');
+  expect(stringingRoute('a-b', 'red', 3)).toBe('#/stringing/a-b/red?step=3');
 });
 
 test('builders and parser agree for every racquet, colourway, brand and string', () => {
   for (const r of catalog.racquets) {
     expect(parseHash(routeFor(r.id))).toEqual({ kind: 'racquet', id: r.id, colourway: null });
     expect(parseHash(buildRoute(r.id))).toEqual({ kind: 'build', id: r.id, colourway: null, query: '' });
+    expect(parseHash(stringingRoute(r.id))).toEqual({ kind: 'stringing', id: r.id, colourway: null, step: null });
     for (const c of r.colourways ?? []) {
       expect(parseHash(routeFor(r.id, c.id))).toEqual({ kind: 'racquet', id: r.id, colourway: c.id });
       expect(parseHash(buildRoute(r.id, c.id, 'v=1'))).toEqual({ kind: 'build', id: r.id, colourway: c.id, query: 'v=1' });
@@ -76,9 +85,9 @@ test('unknown brand slugs name no brand', () => {
   expect(brandNamed('nope', ['Babolat', 'Head'])).toBeNull();
 });
 
-test('no racquet or placeholder is called b, build or strings', () => {
+test('no racquet or placeholder is called b, build, find, strings or stringing', () => {
   const ids = [...catalog.racquets.map((r) => r.id), ...(catalog.placeholders ?? []).map((p) => p.id)];
-  for (const reserved of ['b', 'build', 'strings']) expect(ids).not.toContain(reserved);
+  for (const reserved of ['b', 'build', 'find', 'strings', 'stringing']) expect(ids).not.toContain(reserved);
 });
 
 test('no string is called b: #/strings/b/<brand> is a brand floor', () => {

@@ -9,8 +9,11 @@ detail; each item gets its own design when it is picked up.
 overgrip and a dampener on any racquet in the browser, with a weight, balance and swingweight
 estimate and how it plays. 73 strings from 14 brands are in `strings.json`. Racquet downloads stay stock.
 
+**Built:** a stringing guide for every racquet (`#/stringing/<racquet>`), from its pattern.
+
 **Still planned:**
 
+- One-piece stringing and maker-specific skipped and tie-off holes in the guide.
 - A download of the restrung, taped racquet.
 - Leather grips, butt-cap lead (trap door colours) and string weave.
 - Build presets.

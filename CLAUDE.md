@@ -16,6 +16,10 @@ Rules that are easy to break by accident:
   `strings/**/*.json` (and the spool, from `src/core/spool.ts`).
 - Part names and the coordinate convention in the design doc are a public contract.
 - `src/core` must not import from `src/styles` or `site`.
+- Every modelled racquet has an interactive stringing guide (`#/stringing/<racquet>`), owner's rule:
+  no racquet ships without one. It is worked out from the racquet's string pattern and the string
+  lines in its GLB, so a new racquet gets it for free; `tests/site/guide-scene.test.ts` draws every
+  step on one file of each pattern. Keep it working when adding patterns or changing the strings.
 - Design the gallery with the Impeccable skill (`.claude/skills/impeccable`). Its launcher
   downloads a binary; it has not been run here yet (see the design doc's open items).
 
@@ -28,6 +32,7 @@ Layout: `racquets/` specs → `src/core` (model, named parts) → `src/styles` +
 (GLB) → `scripts/generate.ts` writes `assets/`; `site/` is the gallery and reads
 `assets/catalog.json`.
 `strings/` holds one JSON per string (`docs/string-roster.md`, `src/string-spec.ts`); `generate` writes them to `assets/strings.json` and builds `assets/models/string-spool.glb` (`src/core/spool.ts`).
+`src/stringing.ts` is the stringing guide's steps (two-piece: centre mains from the throat outwards, crosses from the head down; starting knot, double half hitch, Parnell); `site/src/stringing-page.ts`, `guide-scene.ts` (the 3D arrows and close-ups) and `knot-figure.ts` (the animated knot diagrams) draw it.
 `src/restring.ts`, `tape.ts`, `mass.ts` and `play.ts` are the browser-safe build logic (strings on the bed, lead tape, weight/balance/swingweight, play estimate); all but `play.ts` are exported from `src/index.ts`. In `site/src`, `routes.ts` holds every `#/` address; `strings-page.ts`, `string-view.ts` and `strings-data.ts` are the Strings room; `build-page.ts` is the Build page and `build-state.ts` holds the Build page's address (`#/build/<racquet>?v=1&...`, stable: do not change what a `v=1` link means). Design: `docs/superpowers/specs/2026-11-24-strings-and-build-design.md`.
 `placeholders/` holds research-only records for racquets not yet modelled
 (see `docs/placeholder-roster.md`); no model is built from it, but `generate` copies it into

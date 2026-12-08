@@ -1832,3 +1832,85 @@ html:has(.is-full) body { background: var(--niche); }
   .is-full :is(.full-facts, .reading-cells) { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
   .is-full .beam { display: none; }
 }
+
+/* ---------- stringing guide ---------- */
+
+/* One signal colour for the guide, the same orange the 3D arrows are drawn in (guide-scene.ts). */
+.guide { --signal: #ff5a1f; --signal-ink: oklch(0.52 0.17 42); grid-template: 'rig bench' auto 'rig knots' 1fr / minmax(0, 1fr) minmax(320px, 420px); }
+@media (min-width: 1240px) {
+  .guide { grid-template: 'rig bench' auto 'rig knots' 1fr / minmax(420px, 1.3fr) minmax(360px, 1fr); }
+}
+.guide-open { border-style: dashed; }
+@media (min-width: 721px) { .guide .build-rig { height: min(calc(100svh - 120px), 920px); } }
+
+.guide-phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 20px 0 0; padding: 0; list-style: none; }
+.guide-phase {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 6px 0; border: 0; background: none;
+  color: var(--ink-2); font: 720 0.75rem/1 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; text-align: start; cursor: pointer;
+}
+.guide-phase.is-now { color: var(--ink); }
+.guide-phase-bar { display: block; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.guide-phase-fill { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--done, 0)); transition: transform 0.45s var(--ease-out); }
+.guide-phase.is-now .guide-phase-fill { background: var(--signal); }
+.guide-phase:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+.guide-card { margin-top: 16px; padding: 18px 20px 20px; border-radius: 12px; background: var(--wall-2); border-left: 4px solid var(--signal); }
+.guide-count { margin: 0; color: var(--ink-2); font: 720 0.8125rem/1.2 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; }
+.guide-step-title { margin: 6px 0 10px; font: 800 1.5rem/1.05 var(--sans); font-stretch: 80%; letter-spacing: -0.01em; text-wrap: balance; }
+.guide-step-title:focus { outline: none; }
+.guide-says p { margin: 0 0 8px; line-height: 1.5; text-wrap: pretty; }
+.guide-says p:last-child { margin-bottom: 0; }
+.guide-knot:not([hidden]) { margin-top: 16px; }
+.guide-card .guide-says { animation: guide-in 0.45s var(--ease-out); }
+@keyframes guide-in { from { opacity: 0; transform: translateY(6px); } }
+
+.guide-controls { display: flex; gap: 8px; margin-top: 16px; }
+.guide-card .knot-picture { max-width: 340px; }
+.guide-controls .button { flex: 1 1 0; justify-content: center; }
+.guide-controls .guide-play { flex: 0 0 auto; min-width: 84px; }
+.guide-scrub { width: 100%; margin: 12px 0 0; accent-color: var(--signal-ink); }
+.guide-all { margin-top: 12px; }
+.guide-all summary { cursor: pointer; font-weight: 640; }
+.guide-list { margin: 8px 0 0; padding-inline-start: 1.6em; columns: 2; column-gap: 20px; font-size: 0.875rem; line-height: 1.6; }
+.guide-list a { color: var(--ink-2); text-decoration: none; }
+.guide-list a:hover { color: var(--ink); text-decoration: underline; }
+.guide-list a.is-now { color: var(--ink); font-weight: 700; }
+.guide-fine { margin: 16px 0 0; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.45; text-wrap: pretty; }
+
+.guide-knots { grid-area: knots; min-width: 0; padding-bottom: 32px; }
+.guide-knot-row { display: grid; gap: 14px; }
+
+/* ---- a knot, drawn ---- */
+.knot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }
+.knot.is-compact { padding: 14px; border-radius: 12px; background: var(--wall-2); }
+.knot-picture { border-radius: 10px; background: var(--niche-lit); }
+.knot-art { display: block; width: 100%; height: auto; overflow: visible; }
+.knot-frame { fill: var(--rail); }
+.knot-hole { fill: var(--ink); }
+.knot-anchor { stroke: #b8b2a6; stroke-width: 6; stroke-linecap: round; }
+.knot-label { fill: var(--ink-2); font: 600 8px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.knot-string { fill: none; stroke: var(--signal-ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.knot-under .knot-string { opacity: 0.35; }
+.knot-string.is-new { opacity: 1; stroke: var(--signal); stroke-dasharray: 1; stroke-dashoffset: 1; animation: knot-draw 1.4s var(--ease-out) forwards; }
+.knot-under .knot-string.is-new { opacity: 0.7; }
+@keyframes knot-draw { to { stroke-dashoffset: 0; } }
+.knot-head { fill: var(--ink); offset-rotate: auto; offset-distance: 100%; }
+.knot-head.is-riding { animation: knot-ride 1.4s var(--ease-out) forwards; }
+@keyframes knot-ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.knot-name { margin: 0; font: 800 1.0625rem/1.1 var(--sans); font-stretch: 84%; }
+.knot-use { margin: 2px 0 6px; color: var(--ink-2); font-size: 0.875rem; line-height: 1.4; }
+.knot-steps { margin: 0; padding-inline-start: 1.4em; font-size: 0.875rem; line-height: 1.45; }
+.knot-steps li { padding: 2px 4px; border-radius: 4px; color: var(--ink-2); cursor: pointer; }
+.knot-steps li.is-now { color: var(--ink); background: oklch(0.9 0.06 50 / 0.6); }
+.knot-steps li:focus-visible { outline: 2px solid var(--ink); }
+@media (min-width: 1240px) { .guide-knot-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 721px) and (max-width: 1239px) { .knot.is-compact { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: start; } }
+
+@media (max-width: 720px) {
+  .guide-list { columns: 1; }
+  .guide-step-title { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knot-string.is-new, .knot-head.is-riding, .guide-card .guide-says { animation: none; stroke-dashoffset: 0; }
+  .guide-phase-fill { transition: none; }
+}

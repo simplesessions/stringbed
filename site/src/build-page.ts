@@ -22,7 +22,7 @@ import { announcement, chosenStrings, droppedNotice, figures, finishSaid, hexOf,
 import { formatLength, inColourway, isJunior, type Racquet } from './catalog-view';
 import { el, icon } from './dom';
 import { loadProfiles, type Profile } from './profiles';
-import { buildRoute, parseHash, routeFor } from './routes';
+import { buildRoute, parseHash, routeFor, stringingRoute } from './routes';
 import { play, pluck } from './sound';
 import { loadStrings } from './strings-data';
 import type { Exhibit, Stage } from './strings-page';
@@ -288,6 +288,7 @@ function onePage(host: BuildHost, base: Racquet, first: To, word: string, sendOf
 
   const back = el('a', { class: 'back' }, icon('back'), el('span', {}, base.model));
   const about = el('a', {}, 'Specs, write-up and stock 3D file');
+  const howTo = el('a', {}, 'How to string it, step by step');
   const swap = el('button', { class: 'text-button', type: 'button', 'aria-haspopup': 'dialog' }, 'Change racquet');
   swap.addEventListener('click', () => {
     address.flush();
@@ -335,7 +336,7 @@ function onePage(host: BuildHost, base: Racquet, first: To, word: string, sendOf
     readings.small);
   const rig = el('div', { class: 'build-rig' }, stage.node, readings.node);
   const root = el('div', { class: 'build' }, rig,
-    el('div', { class: 'build-bench' }, title, stringBench.node, tension.node, lead.node, finish.node, numbers.node, el('p', { class: 'build-more' }, about)),
+    el('div', { class: 'build-bench' }, title, stringBench.node, tension.node, lead.node, finish.node, numbers.node, el('p', { class: 'build-more' }, about, ' · ', howTo)),
     does.node);
 
   // The estimate sticks beside the bench; taller than the window, it sticks by its foot.
@@ -455,6 +456,7 @@ function onePage(host: BuildHost, base: Racquet, first: To, word: string, sendOf
     arrived = word;
     note();
     back.href = about.href = routeFor(base.id, colourway);
+    howTo.href = stringingRoute(base.id, colourway);
     root.style.setProperty('--swatch', shown.swatch);
     if (repaint) {
       stage.update(host.exhibit(shown));

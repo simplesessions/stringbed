@@ -33,6 +33,7 @@ import { placeTape, tapeGeometry, type TapePiece } from '../../src/tape';
 import { createRenderer, createStudio, loadModel, prefersReducedMotion, tinted, untint, type Studio } from './studio';
 import { between, ease, fitDistance, fitModel, holdTarget, nearSide, partBoxes, presence, type Pose } from './view-math';
 import type { PartView } from './parts';
+import type { Overlay } from './guide-scene';
 import { LookPainter, MARKER_LAYER, type LookScale } from './look-passes';
 import type { Look } from './look';
 
@@ -261,6 +262,8 @@ export class Viewer {
   private reveal = 0;
   private over = { top: 0, bottom: 0 };
   private lit = 0; // when the alcove's light began to come up; 0 before the first racquet
+  /** Something drawn over the racquet on show, such as the stringing guide. */
+  private overlaid: Overlay | null = null;
 
   static create(): Viewer | null {
     const renderer = createRenderer();
@@ -402,12 +405,50 @@ export class Viewer {
   /** Take the model off the stage, with the materials made for it. */
   private drop() {
     if (!this.model) return;
+    this.overlay(null);
     this.studio.scene.remove(this.model);
     this.outfit?.wear(null);
     this.outfit = null;
     this.parts = null;
     untint(this.model);
     this.model = null;
+  }
+
+  /**
+   * Hang `o` on the racquet on show, hiding the parts it names, until it is taken off (null) or the
+   * racquet goes. One built for another racquet is refused.
+   */
+  overlay(o: Overlay | null): boolean {
+    const was = this.overlaid;
+    if (was === o) return true;
+    if (was) {
+      was.node.removeFromParent();
+      for (const name of was.hides) {
+        const part = was.root.getObjectByName(name);
+        if (part) part.visible = true;
+      }
+      this.overlaid = null;
+    }
+    this.dirty = true;
+    if (!o) return true;
+    if (o.root !== this.model) return false;
+    for (const name of o.hides) {
+      const part = o.root.getObjectByName(name);
+      if (part) part.visible = false;
+    }
+    o.root.add(o.node);
+    this.overlaid = o;
+    return true;
+  }
+
+  /** Glide to look at a box of the racquet (racquet space) from the side `from` points to. */
+  frameOn(box: Box3, from: Vector3): void {
+    if (!this.model) return;
+    this.model.updateWorldMatrix(true, false);
+    const b = box.clone().applyMatrix4(this.model.matrixWorld);
+    const c = this.controls;
+    const distance = MathUtils.clamp(fitDistance(b, FOV, this.camera.aspect, 1.22), c.minDistance, c.maxDistance);
+    this.glideTo({ target: b.getCenter(new Vector3()), offset: from.clone().normalize().multiplyScalar(distance) });
   }
 
   reset(): void {
@@ -574,7 +615,7 @@ export class Viewer {
 
   private draw() {
     this.dirty = false;
-    this.camera.layers[this.outfit?.marked ? 'enable' : 'disable'](MARKER_LAYER);
+    this.camera.layers[this.outfit?.marked || this.overlaid ? 'enable' : 'disable'](MARKER_LAYER);
     const yaw = this.controls.getAzimuthalAngle();
     const there = presence(this.camera.position, this.controls.target, this.box.min.y);
     this.studio.face(yaw, 1 - there.floor);
@@ -594,6 +635,7 @@ export class Viewer {
     this.step(now);
     if (c.update()) this.dirty = true;
     if (c.autoRotate && this.model) this.dirty = true;
+    if (this.overlaid?.tick(now, this.camera)) this.dirty = true;
     if (this.model && !this.glide) {
       const moved = holdTarget(c.target, this.box, this.camera.position.distanceTo(c.target), this.distance);
       if (moved.lengthSq() > 0) {

@@ -61,6 +61,10 @@ can be swapped or restyled later.
   weight, balance and swingweight are arithmetic on numbers published by the maker or a retailer
   where they exist, and how the setup plays is our estimate from the string ratings, never a measurement.
   The address is a saved build and is stable from `v=1`. The download stays the stock model.
+- Stringing guide: every modelled racquet has a step-by-step guide at `#/stringing/<racquet>`, worked
+  out from its pattern: where to start, the order of every main and cross, the knots (starting knot,
+  double half hitch, Parnell), with the camera moving in on each step and animated arrows on the
+  model. A generic two-piece method; the guide says the maker's own instructions win.
 - Planned, not built: downloading the restrung racquet, leather grips, butt-cap lead, string
   weave, build presets, more string brands and further visual styles (toon, voxel).
 - At most two WebGL contexts on the page however many racquets exist; works without WebGL

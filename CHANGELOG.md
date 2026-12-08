@@ -7,6 +7,8 @@ bump; new racquets, new colourways and fixes to existing models are minor or pat
 
 ## Unreleased
 
+- Gallery: every modelled racquet has a stringing guide at `#/stringing/<racquet>` (`?step=<n>` opens a step), reached from the racquet page ("Stringing guide") and the Build page. It walks a two-piece job from cutting the string to trimming the knots: where to start (the two centre mains, from the throat), each main pair outwards, the tie-offs, then every cross from the head down. The camera moves in on each step; the string going in draws itself through the frame with arrows running the way it is pulled, rings pulse on the holes, clamps and the tension head's pull are shown, and each tensioned string plucks at its own pitch when sound is on. The three most common knots (starting knot, double half hitch, Parnell) are drawn as animated diagrams. Play steps through on its own; reduced motion keeps everything still.
+- Package: new browser-safe exports `stringingSteps`, `lengthsOf`, `mainOrder`, `phaseStarts`, `KNOTS`, `PHASES`, `PHASE_LABEL` and their types.
 - Gallery: the overgrip's sound is one soft stroke in place of four knocks.
 - Gallery: choosing a dampener plays the bed with it on, a muted pluck, and taking it off lets the bed ring, in place of a thump.
 - Fix: the Build page's dampener was squeezed under the lowest cross, half behind the frame. It now sits on that cross at full size, and `dampenerMass` weighs it there (about 3 mm higher).
