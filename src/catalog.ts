@@ -1,5 +1,5 @@
 import type { PartName } from './core/build';
-import type { HexColor, RacquetSpec } from './core/spec';
+import type { HexColor, RacquetSpec, StringingPattern } from './core/spec';
 import type { SpoolPartName } from './core/spool';
 import type { Placeholder } from './placeholders';
 import type { StringSpec } from './string-spec';
@@ -37,6 +37,8 @@ export interface Catalog {
       swatch: HexColor;
       assets: Record<string, { path: string; bytes: number; triangles: number }>;
     }>;
+    /** The maker's stringing instructions (skipped holes, tie-offs), where researched. */
+    stringing?: StringingPattern;
   }>;
   /**
    * Every downloadable file, one row each: the quickest way to import a racquet. Filter by brand,

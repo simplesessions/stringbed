@@ -116,5 +116,28 @@
       ]
     }
   ],
-  "variantLabel": "MP"
+  "variantLabel": "MP",
+  "stringing": {
+    "mainsSkip": [
+      "7H",
+      "9H",
+      "7T",
+      "9T"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "8H"
+      ],
+      "crossesStart": "7H",
+      "crossesTieOff": [
+        "6H",
+        "9T"
+      ]
+    },
+    "source": {
+      "url": "https://klipperusa.com/pages/head-tennis-racquet-patterns",
+      "by": "chart",
+      "name": "Klipper USA"
+    }
+  }
 }

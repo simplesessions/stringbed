@@ -211,7 +211,39 @@
         },
         "dampener": null
       },
-      "colourway": "Classic"
+      "colourway": "Classic",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7T",
+          "9T",
+          "7H",
+          "9H"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_Classic_97L_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-pro-staff-team-classic",
@@ -272,8 +304,72 @@
         },
         "dampener": null
       },
-      "colourway": "Classic"
+      "colourway": "Classic",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "6T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_Classic_Team_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     }
   ],
-  "variantLabel": "97"
+  "variantLabel": "97",
+  "stringing": {
+    "mainsStart": "throat",
+    "mainsSkip": [
+      "7T",
+      "9T",
+      "7H",
+      "9H"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "6T"
+      ],
+      "crossesStart": "7H",
+      "crossesTieOff": [
+        "5H",
+        "8T"
+      ]
+    },
+    "onePiece": {
+      "mainsTieOff": [
+        "6T"
+      ],
+      "crossesStart": "7T",
+      "crossesTieOff": [
+        "5H"
+      ]
+    },
+    "source": {
+      "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_v14_97_StringingInstructions.pdf",
+      "by": "maker"
+    }
+  }
 }

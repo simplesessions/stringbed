@@ -76,6 +76,7 @@ export async function generateInMemory(): Promise<Generated> {
       ...(spec.variants?.length ? { variants: [{ id: spec.id, label: spec.variantLabel ?? spec.model }, ...spec.variants.map((v) => ({ id: v.id, label: v.label }))] } : {}),
       ...(spec.colourway ? { colourway: spec.colourway } : {}),
       ...(colourways.length ? { colourways } : {}),
+      ...(spec.stringing ? { stringing: spec.stringing } : {}),
     });
   }
   for (const r of catalog.racquets) {

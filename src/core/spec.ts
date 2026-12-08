@@ -8,7 +8,33 @@ export type HexColor = string; // "#rrggbb"
 export type BeamFace = 'outer' | 'inner' | 'front' | 'back';
 export type RacquetSide = 'left' | 'right';
 
-export interface Variant extends Partial<Pick<RacquetSpec, 'model' | 'generation' | 'year' | 'specs' | 'geometry' | 'paint' | 'parts' | 'sources' | 'verified' | 'colourway' | 'colourways'>> {
+/**
+ * A hole in a maker's stringing instructions: the count of holes out from the centre of the head
+ * (H) or throat (T), the same on each side. "8T" is the eighth hole from the centre of the throat.
+ */
+export type HoleLabel = string;
+
+/** The maker's own stringing instructions for one frame, as published. Every field is as stated. */
+export interface StringingPattern {
+  /** The end the centre mains go in at, where stated. */
+  mainsStart?: 'head' | 'throat';
+  /** Holes the mains pass by on the outside of the frame. Empty: the source says there are none. */
+  mainsSkip: HoleLabel[];
+  /**
+   * Two-piece: where the mains tie off (each side), where the crosses start, and where they tie
+   * off (the starting end, at the head, and the last cross, at the throat), where stated.
+   */
+  twoPiece?: { mainsTieOff?: HoleLabel[]; crossesStart?: HoleLabel; crossesTieOff?: HoleLabel[] };
+  /** One-piece, where stated (the guide strings two pieces; kept for the record). */
+  onePiece?: { mainsTieOff?: HoleLabel[]; crossesStart?: HoleLabel; crossesTieOff?: HoleLabel[] };
+  /**
+   * Where it is published: the maker's own instructions, a retailer's listing of them, or a
+   * third party's pattern chart (such as a stringing-machine maker's), named in `name`.
+   */
+  source: { url: string; by: 'maker' | 'retailer' | 'chart'; name?: string };
+}
+
+export interface Variant extends Partial<Pick<RacquetSpec, 'model' | 'generation' | 'year' | 'specs' | 'geometry' | 'paint' | 'parts' | 'sources' | 'verified' | 'colourway' | 'colourways' | 'stringing'>> {
   id: string;
   label: string;
 }
@@ -109,6 +135,8 @@ export interface RacquetSpec {
    * colours it lists; geometry is shared. Built as its own file: `<id>--<colourway id>.glb`.
    */
   colourways?: Colourway[];
+  /** The maker's stringing instructions for this frame, where researched. A variant never inherits them. */
+  stringing?: StringingPattern;
 }
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/, 'expected a #rrggbb colour');
@@ -117,6 +145,16 @@ const trimPart = z.object({ color: hex, paint: z.literal('frame').optional(), ch
 const patternCount = z.number().int().min(12).max(22);
 const beam = z.number().min(14).max(32);
 const unit = z.number().min(0).max(1);
+const hole = z.string().regex(/^([1-9]|1[0-9]|2[0-2])[HT]$/, 'expected a hole like "8T" or "10H"');
+const stringingSchema = z
+  .object({
+    mainsStart: z.enum(['head', 'throat']).optional(),
+    mainsSkip: z.array(hole),
+    twoPiece: z.object({ mainsTieOff: z.array(hole).min(1).optional(), crossesStart: hole.optional(), crossesTieOff: z.array(hole).min(1).optional() }).strict().optional(),
+    onePiece: z.object({ mainsTieOff: z.array(hole).min(1).optional(), crossesStart: hole.optional(), crossesTieOff: z.array(hole).min(1).optional() }).strict().optional(),
+    source: z.object({ url: z.string().url(), by: z.enum(['maker', 'retailer', 'chart']), name: z.string().min(1).optional() }).strict(),
+  })
+  .strict();
 
 const zone = z
   .object({
@@ -221,6 +259,7 @@ const baseSpecSchema = z
           .strict(),
       )
       .optional(),
+    stringing: stringingSchema.optional(),
   })
   .strict();
 
@@ -231,7 +270,7 @@ const variantSchema = z
   })
   .extend(
     baseSpecSchema
-      .pick({ model: true, generation: true, year: true, specs: true, geometry: true, paint: true, parts: true, sources: true, verified: true, colourway: true, colourways: true })
+      .pick({ model: true, generation: true, year: true, specs: true, geometry: true, paint: true, parts: true, sources: true, verified: true, colourway: true, colourways: true, stringing: true })
       .partial().shape,
   )
   .strict();
@@ -252,7 +291,8 @@ export function lineageOf(spec: Pick<RacquetSpec, 'lineage' | 'brand' | 'line'>)
 /** A family's variant as a full spec: the base with the variant's fields in place of its own. */
 export function withVariant(base: RacquetSpec, v: Variant): RacquetSpec {
   const { id, label, ...fields } = v;
-  return { ...base, colourway: undefined, colourways: undefined, ...fields, id, variantLabel: label, variants: undefined, variantOf: base.id };
+  // Stringing instructions are for one frame: a variant has its own or none.
+  return { ...base, colourway: undefined, colourways: undefined, stringing: undefined, ...fields, id, variantLabel: label, variants: undefined, variantOf: base.id };
 }
 
 /** The spec as it would read for one of its colourways: that paint, those part colours. */

@@ -56,6 +56,13 @@ describe('parseSpec', () => {
     bad.geometry.head.shape = 'square';
     expect(() => parseSpec(bad, 'x.json')).toThrow(/geometry\.head\.shape/);
   });
+  test('accepts maker stringing data and rejects a hole label off the frame', () => {
+    const withData = { ...structuredClone(good), stringing: { mainsStart: 'head' as const, mainsSkip: ['8H', '8T'], twoPiece: { mainsTieOff: ['6H'], crossesStart: '8H', crossesTieOff: ['5H', '7T'] }, source: { url: 'https://example.com/s.pdf', by: 'maker' as const } } };
+    expect(parseSpec(withData, 'x.json').stringing?.mainsSkip).toEqual(['8H', '8T']);
+    const bad: any = structuredClone(withData);
+    bad.stringing.mainsSkip = ['8X'];
+    expect(() => parseSpec(bad, 'x.json')).toThrow(/stringing/);
+  });
   test('rejects a zero-main string pattern', () => {
     const bad = structuredClone(good);
     bad.specs.stringPattern = [0, 19];

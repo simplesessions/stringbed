@@ -146,7 +146,39 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Ultra_99_Pro_v5/descpageRCWILSON-WU99P5.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_99Pro.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-100l-v5-2025",
@@ -167,7 +199,37 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Ultra_100L_v5/descpageRCWILSON-WU10L5.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100L.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-111-v5-2025",
@@ -188,7 +250,39 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Ultra_111_v5/descpageRCWILSON-WU1115.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "5H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "7T",
+          "crossesTieOff": [
+            "5H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_111.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-team-v5-2025",
@@ -230,7 +324,37 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Ultra_100UL_v5/descpageRCWILSON-WU1UL5.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100UL.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-ultra-25-v5",
@@ -251,7 +375,67 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Ultra_25_v5_Junior/descpageRCWILSON-WU255R.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "6T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "6T"
+          ],
+          "crossesStart": "8T",
+          "crossesTieOff": [
+            "6H"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_25-26.pdf",
+          "by": "maker"
+        }
+      }
     }
-  ]
+  ],
+  "stringing": {
+    "mainsStart": "throat",
+    "mainsSkip": [
+      "8H",
+      "8T"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "7T"
+      ],
+      "crossesStart": "8H",
+      "crossesTieOff": [
+        "6H",
+        "6T"
+      ]
+    },
+    "onePiece": {
+      "mainsTieOff": [
+        "6T"
+      ],
+      "crossesStart": "8T",
+      "crossesTieOff": [
+        "6H"
+      ]
+    },
+    "source": {
+      "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100.pdf",
+      "by": "maker"
+    }
+  }
 }

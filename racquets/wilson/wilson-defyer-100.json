@@ -136,7 +136,39 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Defyer_98_Pro_Racquet/descpageRCWILSON-WRL98.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "7H",
+          "9H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "5H",
+            "8T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "8H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "8T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_98Pro_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-defyer-100l",
@@ -157,7 +189,37 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Defyer_100L_Racquet/descpageRCWILSON-RL100L.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100L_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     },
     {
       "id": "wilson-defyer-100ul",
@@ -178,7 +240,67 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_Defyer_100UL_Racquet/descpageRCWILSON-WR10UL.html"
-      ]
+      ],
+      "stringing": {
+        "mainsStart": "head",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "6H",
+            "7T"
+          ]
+        },
+        "onePiece": {
+          "mainsTieOff": [
+            "7H"
+          ],
+          "crossesStart": "7H",
+          "crossesTieOff": [
+            "7T"
+          ]
+        },
+        "source": {
+          "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100UL_StringingInstructions.pdf",
+          "by": "maker"
+        }
+      }
     }
-  ]
+  ],
+  "stringing": {
+    "mainsStart": "head",
+    "mainsSkip": [
+      "8H",
+      "8T"
+    ],
+    "twoPiece": {
+      "mainsTieOff": [
+        "7H"
+      ],
+      "crossesStart": "7H",
+      "crossesTieOff": [
+        "6H",
+        "7T"
+      ]
+    },
+    "onePiece": {
+      "mainsTieOff": [
+        "7H"
+      ],
+      "crossesStart": "7H",
+      "crossesTieOff": [
+        "7T"
+      ]
+    },
+    "source": {
+      "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100_StringingInstructions.pdf",
+      "by": "maker"
+    }
+  }
 }
