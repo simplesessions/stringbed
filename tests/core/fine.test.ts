@@ -94,14 +94,41 @@ test('there is a grommet barrel at each end of every string, inside the hoop', (
 });
 
 test('the grommets carry their own colours, with dark holes in the collars', () => {
-  const g = part(base, 'grommets');
+  // One plain colour, so the only darker vertices are the holes.
+  const plain: RacquetSpec = { ...base, parts: { ...base.parts, grommets: { color: '#808080', channel: 0.45 } } };
+  const g = part(plain, 'grommets');
   expect(g.surface.vertexColors).toBe(true);
   const col = g.geometry.getAttribute('color');
   const brightness = Array.from({ length: col.count }, (_, i) => col.getX(i) + col.getY(i) + col.getZ(i));
   const full = Math.max(...brightness);
-  const dark = brightness.filter((b) => b < full * 0.2).length;
   // One hole per string end that comes out through the hoop: at least the tops of the mains and both ends of most crosses.
-  expect(dark).toBeGreaterThan((16 + 2 * 15) * 10);
+  expect(brightness.filter((b) => b < full * 0.2).length).toBeGreaterThan((16 + 2 * 15) * 10);
+});
+
+test('the Pure Aero’s grommets are yellow over the top and in the middle of the bridge, black elsewhere', () => {
+  const g = part(base, 'grommets').geometry;
+  const pos = g.getAttribute('position'), col = g.getAttribute('color');
+  // Yellow is strong in green and weak in blue; the black pieces are grey.
+  const yellowNear = (x: number, y: number, z: number) => {
+    let seen = 0, yellow = 0;
+    for (let i = 0; i < pos.count; i++) {
+      if (Math.abs(pos.getZ(i) - z) > 0.0014 || Math.hypot(pos.getX(i) - x, pos.getY(i) - y) > 0.0065 || Math.min(Math.abs(pos.getX(i) - x), Math.abs(pos.getY(i) - y)) > 0.0014) continue;
+      seen++;
+      if (col.getY(i) > 0.5 && col.getZ(i) < 0.2) yellow++;
+    }
+    return seen > 0 && yellow === seen;
+  };
+  const { mains, crosses } = stringLines(base, layoutOf(base));
+  // Every main's top is in the bumper's piece; the six centre mains' bottoms are in the throat piece.
+  expect(mains.every((l) => yellowNear(l.at, l.to, MAINS_Z))).toBe(true);
+  expect(mains.map((l) => yellowNear(l.at, l.from, MAINS_Z))).toEqual(mains.map((_, i) => i >= 5 && i <= 10));
+  // The crosses' holes down the sides are black; the top few are in the bumper's piece.
+  const sides = crosses.map((l) => yellowNear(l.to, l.at, CROSSES_Z));
+  // (The lowest crosses stop at the bridge, beside the throat piece's barrels: not theirs.)
+  expect(sides.slice(3, 13).every((y) => !y)).toBe(true);
+  expect(sides[sides.length - 1]).toBe(true);
+  // A standard model takes no notice of the zones.
+  expect(part(standardOf(base), 'grommets').geometry.getAttribute('color')).toBeUndefined();
 });
 
 test('trim and handle face outward, with no zero-area triangles in the handle', () => {

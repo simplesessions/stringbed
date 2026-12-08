@@ -58,6 +58,14 @@ export interface TrimPart {
    * whole outer half of the section.
    */
   channel?: number;
+  /**
+   * Grommets only, on a fine model: pieces moulded in another colour, by frame coordinate u (the
+   * bridge is u = 0.34). The strip, the collars and the barrels inside the hoop all take it.
+   * Later zones win. A standard model ignores it.
+   */
+  zones?: Array<{ from: number; to: number; color: HexColor }>;
+  /** Grommets only, on a fine model: the throat piece, the holes of the middle `mains` mains on the bridge, in its own colour. */
+  bridge?: { mains: number; color: HexColor };
 }
 
 export interface RacquetSpec {
@@ -146,7 +154,8 @@ export interface RacquetSpec {
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/, 'expected a #rrggbb colour');
 const color = z.object({ color: hex }).strict();
-const trimPart = z.object({ color: hex, paint: z.literal('frame').optional(), channel: z.number().min(0.2).max(1).optional() }).strict();
+const trimZone = z.object({ from: z.number().min(0).max(1), to: z.number().min(0).max(1), color: hex }).strict().refine((z) => z.from < z.to, { message: 'from must be less than to', path: ['to'] });
+const trimPart = z.object({ color: hex, paint: z.literal('frame').optional(), channel: z.number().min(0.2).max(1).optional(), zones: z.array(trimZone).optional(), bridge: z.object({ mains: z.number().int().min(1).max(22), color: hex }).strict().optional() }).strict();
 const patternCount = z.number().int().min(12).max(22);
 const beam = z.number().min(14).max(32);
 const unit = z.number().min(0).max(1);

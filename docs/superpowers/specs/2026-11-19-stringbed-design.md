@@ -202,6 +202,9 @@ named parts, modelled to be looked at closely (`src/core/detail.ts`, `trim-fine.
 - **grommets**: a raised strip round the whole hoop, a flared collar with a dark hole where each
   string comes out through it, and inside the hoop the barrel each string leaves the frame
   through (on the bridge too, for the centre mains). Always carries vertex colours.
+  `parts.grommets.zones` and `.bridge` colour the pieces a maker moulds in another colour (the
+  Pure Aero's are yellow over the top and in the middle of the bridge). The strip ends in a
+  square cut at the throat.
 - **bumper**: two rails over the top of the head with the strip running in the channel between
   them, fading into the frame at 10 and 2 o'clock.
 - **strings**: round (eight sides), still straight and one per line, so the Build page and the

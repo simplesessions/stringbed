@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
 import { hexToLinear } from './color';
 import { FINE, FINE_BUMPER_OUT } from './detail';
-import { beamRadialAt, beamThicknessAt, paintSeams, U_JUNCTION } from './frame';
+import { beamRadialAt, beamThicknessAt, BRIDGE_U, paintSeams, U_JUNCTION } from './frame';
 import type { Layout } from './layout';
 import type { Vec2 } from './outline';
 import { RawMesh } from './raw';
@@ -120,11 +120,11 @@ function shell(spec: RacquetSpec, u: number, ex: number, ez: number): Vec2[] {
   return points.map((q) => ({ x: centre + q.x, y: q.y }));
 }
 
-/** The strip's section: a wall up from the frame, the band, a wall back down. */
-function stripRuns(spec: RacquetSpec, u: number): Vec2[][] {
+/** The strip's section, `out` proud of the frame: a wall up from the frame, the band, a wall back down. */
+function stripRuns(spec: RacquetSpec, u: number, out: number): Vec2[][] {
   const cz = channelHalf(spec, u);
   const frame = shell(spec, u, 0, 0);
-  const top = shell(spec, u, STRIP_OUT, 0);
+  const top = shell(spec, u, out, 0);
   const band = resample(between(top, -cz, cz), STRIP_POINTS);
   return [
     [{ x: xAtZ(frame, -cz) - SINK, y: -cz }, band[0]],
@@ -305,11 +305,20 @@ function indexWhere(tc: TrimContext, of: (p: Vec2) => number, value: number, fro
 export function buildFineGrommets(spec: RacquetSpec, layout: Layout): THREE.BufferGeometry {
   const tc = trimContext(spec, layout);
   const paint: PaintFn | undefined = trimPaint(spec, 'grommets');
-  const seams = paint ? paintSeams(spec) : [];
   const base = hexToLinear(spec.parts.grommets.color);
+  const zones = (spec.parts.grommets.zones ?? []).map((z) => ({ ...z, rgb: hexToLinear(z.color) }));
+  /** The grommets' own colour at u: the part's, or that of the last zone that covers it. */
+  const tint = (u: number): readonly number[] => zones.reduce<readonly number[]>((c, z) => (u >= z.from && u <= z.to ? z.rgb : c), base);
+  const seams = [...(paint ? paintSeams(spec) : []), ...zones.flatMap((z) => [z.from, z.to]).filter((u) => u > 0.001 && u < 0.999)].sort((a, b) => a - b);
   const m = new RawMesh();
   const fEnd = Math.floor(tc.fJ);
-  sweepRuns(m, overTheTop(tc, fEnd, FINE.grommetGaps, seams).map((p) => ({ p, runs: stripRuns(spec, p.u), colour: paint?.(p.u) ?? base })));
+  const colourAt = (u: number) => paint?.(u) ?? tint(u);
+  const path = overTheTop(tc, fEnd, FINE.grommetGaps, seams);
+  sweepRuns(m, path.map((p) => ({ p, runs: stripRuns(spec, p.u, STRIP_OUT), colour: colourAt(p.u) })));
+  // Each end, at the throat, is cut square: a wall from the top of the strip down into the frame.
+  const cut = (p: RimPoint, out: number): RunRing => ({ p, runs: stripRuns(spec, p.u, out), colour: colourAt(p.u) });
+  sweepRuns(m, [cut(path[0], -SINK), cut(path[0], STRIP_OUT)]);
+  sweepRuns(m, [cut(path[path.length - 1], STRIP_OUT), cut(path[path.length - 1], -SINK)]);
 
   const bed = stringBed(spec, layout);
   const { mains, crosses } = stringLines(spec, layout, bed);
@@ -320,23 +329,31 @@ export function buildFineGrommets(spec: RacquetSpec, layout: Layout): THREE.Buff
   for (let i = 1; i < tc.ctx.inner.length; i++) if (tc.ctx.inner[i].x > tc.ctx.inner[widest].x) widest = i;
   const last = tc.ctx.inner.length - 1;
 
+  /** Frame coordinate at rim index f; a string that ends on the bridge (no index, or past the junction) has the bridge's. */
+  const uAt = (f: number | null) => (f === null || f > tc.fJ ? BRIDGE_U : rimAt(tc.ctx, f, 1, tc.sJ).u);
   /** A collar on the strip over rim index f, unless the string leaves below the strip's end. */
   const collarAt = (f: number | null, side: 1 | -1) => {
     if (f === null || f > fEnd) return;
     const p = rimAt(tc.ctx, f, side, tc.sJ);
     const r = beamRadialAt(spec, p.u) + STRIP_OUT;
     const scale = Math.min(1, channelHalf(spec, p.u) / (COLLAR_FOOT * 1.1));
-    collar(m, [p.x + p.nx * r, p.y + p.ny * r, 0], [p.nx, p.ny, 0], scale, base);
+    collar(m, [p.x + p.nx * r, p.y + p.ny * r, 0], [p.nx, p.ny, 0], scale, tint(p.u));
   };
 
-  for (const l of mains) {
+  const throat = spec.parts.grommets.bridge;
+  const throatTint = throat && hexToLinear(throat.color);
+  mains.forEach((l, i) => {
     const side = l.at < 0 ? -1 : 1;
     const ax = Math.abs(l.at);
-    barrel(m, [l.at, l.to, MAINS_Z], [0, 1, 0], Math.abs(bed.upperY(l.at + D) - bed.upperY(l.at - D)) / (2 * D), hole, base);
-    barrel(m, [l.at, l.from, MAINS_Z], [0, -1, 0], Math.abs(bed.lowerY(l.at + D) - bed.lowerY(l.at - D)) / (2 * D), hole, base);
-    collarAt(indexWhere(tc, (q) => q.x, ax, 0, widest), side);
-    collarAt(indexWhere(tc, (q) => q.x, ax, widest, last), side);
-  }
+    const top = indexWhere(tc, (q) => q.x, ax, 0, widest);
+    const bottom = indexWhere(tc, (q) => q.x, ax, widest, last);
+    barrel(m, [l.at, l.to, MAINS_Z], [0, 1, 0], Math.abs(bed.upperY(l.at + D) - bed.upperY(l.at - D)) / (2 * D), hole, tint(uAt(top)));
+    const onBridge = bottom === null || bottom > tc.fJ;
+    const inThroatPiece = throatTint && onBridge && Math.abs(i - (mains.length - 1) / 2) < throat.mains / 2;
+    barrel(m, [l.at, l.from, MAINS_Z], [0, -1, 0], Math.abs(bed.lowerY(l.at + D) - bed.lowerY(l.at - D)) / (2 * D), hole, inThroatPiece ? throatTint : tint(uAt(bottom)));
+    collarAt(top, side);
+    collarAt(bottom, side);
+  });
   for (const l of crosses) {
     // A cross stopped short by the bridge does not reach the hoop: it has no grommet of its own.
     const reachable = Math.min(bed.halfWidthAt(l.at - g / 2), bed.halfWidthAt(l.at + g / 2));
@@ -344,7 +361,7 @@ export function buildFineGrommets(spec: RacquetSpec, layout: Layout): THREE.Buff
     const slope = Math.abs(bed.halfWidthAt(l.at + D) - bed.halfWidthAt(l.at - D)) / (2 * D);
     const f = indexWhere(tc, (q) => q.y, l.at, 0, last);
     for (const side of [1, -1] as const) {
-      barrel(m, [side * l.to, l.at, CROSSES_Z], [side, 0, 0], slope, hole, base);
+      barrel(m, [side * l.to, l.at, CROSSES_Z], [side, 0, 0], slope, hole, tint(uAt(f)));
       collarAt(f, side);
     }
   }

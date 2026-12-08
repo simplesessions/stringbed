@@ -42,6 +42,12 @@
     "finish": "gloss",
     "zones": [
       {
+        "from": 0.57,
+        "to": 1,
+        "color": "#3c4850",
+        "blend": 0.08
+      },
+      {
         "from": 0.416,
         "to": 0.521,
         "color": "#d2f53a"
@@ -67,7 +73,7 @@
       "color": "#1e1e1e"
     },
     "collar": {
-      "color": "#3a4449"
+      "color": "#1c1d1f"
     },
     "buttCap": {
       "color": "#1e1e1e"
@@ -77,11 +83,22 @@
       "gaugeMm": 1.25
     },
     "grommets": {
-      "color": "#3a4449",
-      "channel": 0.45
+      "color": "#1a1b1d",
+      "channel": 0.45,
+      "zones": [
+        {
+          "from": 0.7,
+          "to": 1,
+          "color": "#d2f53a"
+        }
+      ],
+      "bridge": {
+        "mains": 6,
+        "color": "#d2f53a"
+      }
     },
     "bumper": {
-      "color": "#3a4449"
+      "color": "#25282a"
     },
     "dampener": null
   },
@@ -114,6 +131,12 @@
         "base": "#55626a",
         "finish": "gloss",
         "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#3c4850",
+            "blend": 0.08
+          },
           {
             "from": 0.417,
             "to": 0.522,
