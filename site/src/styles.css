@@ -2006,6 +2006,61 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-focus.is-following .guide-dots { display: none; }
 .guide-play[hidden] { display: none; }
 
+/* The card and the job log, under the step. */
+.guide-extras { display: grid; gap: 8px; margin: 16px 0 0; }
+.guide-sheet, .guide-log { border: 1px solid var(--rail); border-radius: 10px; background: var(--wall); }
+.guide-sheet > summary, .guide-log > summary { padding: 10px 12px; font: 640 0.875rem/1.3 var(--sans); cursor: pointer; }
+.guide-sheet[open] > summary, .guide-log[open] > summary { border-bottom: 1px solid var(--rail); }
+.guide-sheet .card { padding: 12px; }
+.guide-print { display: inline-flex; align-items: center; gap: 8px; margin: 0 12px 12px; }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.card-name { margin: 0; font: 700 1rem/1.25 var(--sans); }
+.card-kind { margin: 0; color: var(--ink-2); font: 720 0.6875rem/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.card-cols { display: grid; gap: 12px; }
+.card-rows { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 0.8125rem; line-height: 1.4; }
+.card-rows dt { color: var(--ink-2); }
+.card-rows dd { margin: 0; text-wrap: pretty; }
+.card-figure { margin: 0; }
+.card-figure figcaption, .card-foot { margin: 6px 0 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.4; }
+.card-bed { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.card-main, .card-cross { stroke: currentColor; stroke-width: 2.5; opacity: 0.45; }
+.card-hole { fill: currentColor; font: 600 15px/1 var(--sans); opacity: 0.75; }
+.card-hole.is-marked { font-weight: 800; opacity: 1; }
+.card-tie { fill: currentColor; }
+.card-skip { fill: none; stroke: currentColor; stroke-width: 3; }
+.guide-log-new { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 12px 0; }
+.guide-note { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--rail); border-radius: 8px; background: var(--wall); color: var(--ink); font: inherit; font-size: 0.875rem; }
+.guide-log-new .button { display: inline-flex; align-items: center; gap: 8px; }
+.guide-log-said { margin: 0; padding: 0 12px; color: var(--ink-2); font-size: 0.75rem; }
+.guide-log-none { margin: 0; padding: 10px 12px 12px; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.45; text-wrap: pretty; }
+.guide-jobs { display: grid; gap: 0; margin: 8px 0 0; padding: 0; list-style: none; }
+.guide-job { position: relative; display: grid; gap: 2px; padding: 10px 48px 10px 12px; border-top: 1px solid var(--rail); font-size: 0.8125rem; line-height: 1.4; }
+.guide-job p { margin: 0; }
+.guide-job-when { color: var(--ink-2); }
+.guide-job-when b { color: var(--ink); }
+.guide-job-note { font-style: italic; }
+.guide-job-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.guide-job-links a { color: var(--ink); font-weight: 620; text-decoration-color: var(--rail); text-underline-offset: 0.25em; }
+.guide-job-drop { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; }
+.guide-job-drop:hover { background: var(--wall-2); color: var(--ink); }
+.guide-job-drop svg { width: 16px; height: 16px; }
+
+/* The card on a sheet of its own, for the printer. */
+.print-sheet { display: none; }
+@media print {
+  html.is-printing-card body > *:not(.print-sheet) { display: none !important; }
+  html.is-printing-card, html.is-printing-card body { background: #fff !important; color: #000 !important; }
+  html.is-printing-card .print-sheet { display: block; padding: 0; color: #000; font-family: var(--sans); }
+  .print-sheet .card-name { font-size: 20pt; }
+  .print-sheet .card-kind { font-size: 9pt; color: #444; }
+  .print-sheet .card-cols { grid-template-columns: 1.15fr 1fr; gap: 18pt; align-items: start; }
+  .print-sheet .card-rows { font-size: 11pt; gap: 5pt 14pt; }
+  .print-sheet .card-rows dt, .print-sheet .card-figure figcaption, .print-sheet .card-foot { color: #444; }
+  .print-sheet .card-bed { max-width: none; }
+  .print-sheet .card-figure figcaption, .print-sheet .card-foot { font-size: 8.5pt; }
+  @page { margin: 14mm; }
+}
+
 @media (max-width: 899px) {
   /* A phone: the racquet on top, the step under it, Back and Next under the thumb. */
   .guide-focus { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; }

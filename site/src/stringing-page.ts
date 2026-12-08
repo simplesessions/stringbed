@@ -6,13 +6,14 @@
 import { pitchHz, type Strung } from '../../src/mass';
 import type { Beds } from '../../src/restring';
 import type { StringSpec } from '../../src/string-spec';
-import { CLAMPS_LABEL, PHASES, PHASE_LABEL, SHARED_WAYS, STOCK_SETUP, TENSIONERS, TENSIONER_LABEL, benchBefore, holesOf, isHybrid, lengthsOf, moveBy, moveOf, phaseStarts, planOf, stepMs, stringingSteps, type Beat, type Clamps, type EndRef, type Hole, type Lengths, type Setup, type Step, type Tensioner, type View } from '../../src/stringing';
+import { cardNode, printCard, type CardOf } from './guide-card';
+import { CLAMPS_LABEL, PHASES, PHASE_LABEL, SHARED_WAYS, STOCK_SETUP, TENSIONERS, TENSIONER_LABEL, benchBefore, holesOf, methodsOf, METHOD_LABEL, type Method, isHybrid, lengthsOf, moveBy, moveOf, phaseStarts, planOf, stepMs, stringingSteps, type Beat, type Clamps, type EndRef, type Hole, type Lengths, type Setup, type Step, type Tensioner, type View } from '../../src/stringing';
 import { parseBuild, type Build } from './build-state';
 import { chosenStrings, type Chosen } from './build-view';
 import { formatPattern, inColourway, type Racquet } from './catalog-view';
 import { el, icon } from './dom';
 import type { Eye, GuideScene, Strands } from './guide-scene';
-import { SPEEDS, ago, deviceStore, placeKey, readPlace, readPrefs, writePlace, writePrefs } from './guide-store';
+import { SPEEDS, addJob, ago, deviceStore, dropJob, readJobs, placeKey, readPlace, readPrefs, writePlace, writePrefs } from './guide-store';
 import { fitLabels } from './hole-labels';
 import { knotFigure } from './knot-figure';
 import { buildRoute, parseHash, routeFor, stringingRoute, type GuideHow, type GuideView } from './routes';
@@ -107,12 +108,16 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   let lengths: Lengths | null = null;
   // The maker's own holes (skips, tie-offs), where we have their instructions for this frame.
   const maker = base.stringing ? { brand: base.brand, pattern: base.stringing } : null;
-  const holes: Hole[] = holesOf(pattern, planOf(pattern, maker).skips);
+
   /** Following along: one string at a time, by hand. Otherwise the steps play. */
   let follow = first.step !== null && first.beat !== null;
   /** The racquet on a stringing machine, not on the wall. */
   let onMachine = first.view === 'machine';
-  const how: GuideHow | null = first.how;
+  /** The ways this frame can be strung, and the one in use: two pieces unless the address asks otherwise. */
+  const methods = methodsOf(pattern, maker);
+  let how: GuideHow | null = first.how && methods.includes(first.how) ? first.how : null;
+  const method = (): Method => how ?? 'two-piece';
+  const holes: Hole[] = holesOf(pattern, planOf(pattern, maker, method()).skips);
   let steps: Step[] = [];
   let at = 0;
   /** Following along: the beat of the step. */
@@ -125,7 +130,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   let eye: Eye = 'stringer';
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const back = routeFor(base.id, colourway);
-  const key = placeKey(base.id, query, how ?? 'two-piece');
+  let key = placeKey(base.id, query, method());
   /** Where this job was left on this device, offered once. */
   let place = first.step === null ? readPlace(store, key, Date.now()) : null;
   if (place && place.step === 0 && place.beat === 0) place = null;
@@ -144,7 +149,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   const strands = (): Strands | null => (chosen ? { mains: strandOf(chosen.mains), crosses: strandOf(chosen.crosses) } : null);
   /** The steps for how the guide is being used: worded for the machine once it is in the picture. */
   function restep() {
-    steps = stringingSteps(pattern, { lengths, setup: setup(), maker, single: follow || onMachine, machine: follow || onMachine ? prefs.machine : null });
+    steps = stringingSteps(pattern, { lengths, setup: setup(), maker, single: follow || onMachine, machine: follow || onMachine ? prefs.machine : null, method: method() });
     at = Math.max(0, Math.min(at, steps.length - 1));
     beat = Math.max(0, Math.min(beat, steps[at].beats.length - 1));
   }
@@ -180,6 +185,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     framed = '';
     stand();
     render(true);
+    extrasChanged();
   }
 
   /** On the machine or back on the wall, as `onMachine` says. */
@@ -192,11 +198,13 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
 
   // ---------- the panel ----------
 
+  const subSaid = () => `${base.brand} · ${formatPattern(pattern)} · ${METHOD_LABEL[method()].toLowerCase()}`;
+  const sub = el('p', { class: 'guide-sub' }, subSaid());
   const close = el('a', { class: 'guide-close', href: back, 'aria-label': `Leave the guide, back to the ${base.model}`, title: 'Leave the guide (Esc)' }, icon('close'));
   const top = el('div', { class: 'guide-top' },
     el('div', { class: 'guide-who' },
       el('h1', { class: 'guide-name', tabindex: '-1' }, `String the ${base.model}`),
-      el('p', { class: 'guide-sub' }, `${base.brand} · ${formatPattern(pattern)} · two-piece`)),
+      sub),
     close);
 
   // Watch the steps play, or follow along one string at a time.
@@ -223,8 +231,9 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     render(true);
   };
   const setupPanel = el('details', { class: 'guide-setup' },
-    el('summary', {}, icon('gear'), el('span', {}, 'Your machine')),
+    el('summary', {}, icon('gear'), el('span', {}, methods.length > 1 ? 'Method and machine' : 'Your machine')),
     el('div', { class: 'guide-setup-body' },
+      ...(methods.length > 1 ? [select<Method>('Method', methods.map((m) => [m, METHOD_LABEL[m]] as const), method(), setHow)] : []),
       select<Tensioner>('Tension head', TENSIONERS.map((t) => [t, TENSIONER_LABEL[t]] as const), prefs.machine.tensioner, (v) => {
         prefs.machine = { ...prefs.machine, tensioner: v };
         machineChanged();
@@ -269,7 +278,10 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
 
   const stringsNote = el('p', { class: 'guide-strings' });
   const extras = el('div', { class: 'guide-extras' });
-  const fine = el('p', { class: 'guide-fine' }, 'A common two-piece method worked out from this racquet’s pattern. The maker’s instructions win where they differ.');
+  const fineSaid = () => (method() === 'atw'
+    ? 'One common around-the-world pattern, worked out from this racquet’s pattern and not checked against a published source: there are several. The maker’s instructions win where they differ.'
+    : `A common ${METHOD_LABEL[method()].toLowerCase()} method worked out from this racquet’s pattern. The maker’s instructions win where they differ.`);
+  const fine = el('p', { class: 'guide-fine' }, fineSaid());
   const body = el('div', { class: 'guide-body' }, resume, card, stringsNote, extras, fine);
 
   // The scrubber: where the step's little film is, to drag, stop and slow.
@@ -416,10 +428,12 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     if (byHand) pause();
     if (to === at && b === beat) return;
     const stepChanged = to !== at;
+    const lastTouched = stepChanged && (to === steps.length - 1 || at === steps.length - 1);
     at = to;
     beat = b;
     if (place) dismiss();
     render(false, stepChanged);
+    if (lastTouched) extrasChanged();
     if (byHand) play('pick');
     readdress();
     remember();
@@ -453,6 +467,28 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     render(false);
     readdress();
     remember();
+  }
+
+  /** Two pieces, one piece or round the world: a different job, so it starts again from the top. */
+  function setHow(m: Method) {
+    const to: GuideHow | null = m === 'two-piece' || !methods.includes(m) ? null : m;
+    if (to === how) return;
+    pause();
+    how = to;
+    key = placeKey(base.id, query, method());
+    place = null;
+    resume.hidden = true;
+    spent = 0;
+    at = 0;
+    beat = 0;
+    restep();
+    sub.textContent = subSaid();
+    fine.textContent = fineSaid();
+    const pick = setupPanel.querySelector<HTMLSelectElement>('select');
+    if (pick && methods.length > 1) pick.value = method();
+    render(true);
+    readdress();
+    extrasChanged();
   }
 
   function setMachine(on: boolean) {
@@ -647,7 +683,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     stringsNote.replaceChildren(...stringsSaid());
     if (place) {
       const p = place;
-      const there = stringingSteps(pattern, { lengths, setup: setup(), maker, single: true, machine: prefs.machine });
+      const there = stringingSteps(pattern, { lengths, setup: setup(), maker, single: true, machine: prefs.machine, method: method() });
       const s = there[Math.min(p.step, there.length - 1)];
       const { move: n, of } = moveOf(there, Math.min(p.step, there.length - 1), p.beat);
       const pick = el('button', { class: 'button is-main', type: 'button' }, 'Pick up there');
@@ -677,6 +713,58 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     if (!quiet) host.announce(b ? `${title.textContent}. ${(b.does ?? []).join(' ')}` : `Step ${at + 1} of ${steps.length}: ${step.title}.`);
   }
 
+  // ---------- the card and the job log ----------
+
+  const cardOf = (): CardOf => ({ name: `${base.brand} ${base.model}`, pattern, method: method(), plan: planOf(pattern, maker, method()), holes, lengths, setup: setup(), beds });
+  const pieceSaid = (p: Setup['mains']) => (p.name ? `${p.name}${p.about ? `, ${p.about}` : ''}${p.tensionLb !== null ? `, ${p.tensionLb} lb` : ''}` : p.tensionLb !== null ? `Stock string, ${p.tensionLb} lb` : '');
+  let cardOpen = false;
+  let logOpen = false;
+  /** The one-page card and this racquet's jobs, under the step. */
+  function extrasChanged() {
+    const print = el('button', { class: 'button button-quiet guide-print', type: 'button' }, icon('print'), el('span', {}, 'Print the card'));
+    print.addEventListener('click', () => printCard(cardOf()));
+    const sheet = el('details', { class: 'guide-sheet', open: cardOpen }, el('summary', {}, 'Stringing card'), cardNode(cardOf()), print);
+    sheet.addEventListener('toggle', () => (cardOpen = sheet.open));
+
+    const jobs = readJobs(store).filter((j) => j.racquet === base.id);
+    const note = el('input', { class: 'guide-note', type: 'text', maxlength: '120', placeholder: 'A note: who it is for, how it felt', 'aria-label': 'A note for this job' });
+    const log = el('button', { class: 'button is-main', type: 'button' }, icon('check'), el('span', {}, 'Log this job'));
+    const said = el('p', { class: 'guide-log-said', role: 'status' });
+    log.addEventListener('click', () => {
+      const s = setup();
+      const now = Date.now();
+      const took = spent + (since ? Math.min(LONGEST_MOVE, now - since) : 0);
+      const ok = addJob(store, { racquet: base.id, name: `${base.brand} ${base.model}`, query, mains: pieceSaid(s.mains), crosses: how ? '' : pieceSaid(s.crosses), how: METHOD_LABEL[method()],
+        when: now, minutes: took >= 60_000 ? Math.round(took / 60_000) : null, note: note.value.trim() });
+      logOpen = true;
+      extrasChanged();
+      host.announce(ok ? 'Job logged on this device.' : 'This browser would not keep the job.');
+      if (!ok) extras.querySelector('.guide-log-said')!.textContent = 'This browser would not keep the job: its storage is off or full.';
+    });
+    const day = (when: number) => new Date(when).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    const rows = jobs.map((j) => {
+      const drop = el('button', { class: 'guide-job-drop', type: 'button', 'aria-label': `Remove the job of ${day(j.when)}`, title: 'Remove' }, icon('close'));
+      drop.addEventListener('click', () => {
+        dropJob(store, j.when);
+        extrasChanged();
+      });
+      const strings = [j.mains, j.crosses && j.crosses !== j.mains ? j.crosses : ''].filter(Boolean).join(' / ') || 'Stock strings';
+      return el('li', { class: 'guide-job' },
+        el('p', { class: 'guide-job-when' }, el('b', {}, day(j.when)), ` · ${ago(j.when, Date.now())}${j.how ? ` · ${j.how.toLowerCase()}` : ''}${j.minutes ? ` · ${j.minutes} min` : ''}`),
+        el('p', { class: 'guide-job-strings' }, strings),
+        ...(j.note ? [el('p', { class: 'guide-job-note' }, j.note)] : []),
+        el('p', { class: 'guide-job-links' }, el('a', { href: buildRoute(base.id, colourway, j.query) }, 'Open this build'), el('a', { href: stringingRoute(base.id, colourway, 1, j.query, {}) }, 'String it again')),
+        drop);
+    });
+    const book = el('details', { class: 'guide-log', open: logOpen || at === steps.length - 1 },
+      el('summary', {}, jobs.length ? `Job log · ${jobs.length}` : 'Job log'),
+      el('div', { class: 'guide-log-new' }, note, log),
+      said,
+      jobs.length ? el('ol', { class: 'guide-jobs' }, ...rows) : el('p', { class: 'guide-log-none' }, 'No jobs logged for this racquet yet. Log one when you finish, and it is kept on this device with its strings and tension.'));
+    book.addEventListener('toggle', () => (logOpen = book.open));
+    extras.replaceChildren(sheet, book);
+  }
+
   /** Which strings the guide is using, and the way to change them. */
   function stringsSaid(): Array<Node | string> {
     const plan = el('a', { href: buildRoute(base.id, colourway, query) }, chosen ? 'Change them' : 'Choose strings and tension');
@@ -684,9 +772,8 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     const s = setup();
     const line = (what: string, p: Setup['mains']) => el('span', { class: 'guide-piece' }, el('b', {}, what), ` ${p.name}, ${p.about}, ${p.tensionLb} lb`);
     return [
-      el('span', { class: 'guide-strings-head' }, isHybrid(s) ? 'Your hybrid' : 'Your strings'),
-      line('Mains', s.mains),
-      line('Crosses', s.crosses),
+      el('span', { class: 'guide-strings-head' }, how ? 'Your string' : isHybrid(s) ? 'Your hybrid' : 'Your strings'),
+      ...(how ? [line('String', s.mains)] : [line('Mains', s.mains), line('Crosses', s.crosses)]),
       plan,
     ];
   }
@@ -694,6 +781,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   /** The address changed under the page: go where it says. */
   function read(to: To) {
     const wantFollow = to.step !== null && to.beat !== null;
+    setHow(to.how ?? 'two-piece');
     if (wantFollow !== follow) setFollow(wantFollow);
     if ((to.view === 'machine') !== onMachine) setMachine(to.view === 'machine');
     if (to.step !== null) go(to.step - 1, (to.beat ?? 1) - 1, false);
@@ -710,6 +798,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   pause();
   host.note('');
   render(true);
+  extrasChanged();
   if (build) {
     loadStrings().then((c) => {
       if (left) return;
@@ -719,6 +808,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
       if (parsed.dropped.length) host.note(`Some of the build could not be read (${parsed.dropped.join(', ')}); the guide shows the rest.`);
       restep();
       render(true);
+      extrasChanged();
     }, () => {
       if (!left) host.note('The string list did not load, so the guide shows the racquet’s stock strings.');
     });
