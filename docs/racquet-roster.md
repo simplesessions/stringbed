@@ -34,7 +34,8 @@ that fades out above it; the letters are cropped by the beam's edges, solid at t
 halftone at the tops (the owner raised the fine models' cap to 200 KB for it);
 one arm on each face, which the butt-end photo (-4) bears out: lettering shows on both outer edges; not on the Carlitos Juniors, whose
 own graphics were not checked). The small "PURE" (on the shaft, beside the A) and the fade of light-grey squares up the
-other side from the shaft were added 2026-12-09 (owner's word; positions by eye from that photo). Still left out: the maker's logo and name, the printed spec list inside the
+other side from the shaft were added 2026-12-09 (owner's word; positions by eye from that photo). Paint relaid the same day from that photo: matte, not gloss, and a darker blue-grey
+(`#445665`, sampled from the lit side of the arm; upper head `#2f3c49`, panel `#222d3b`). Still left out: the maker's logo and name, the printed spec list inside the
 hoop, the dot texture on the upper head, and two small yellow ticks on the bridge's face.
 
 **Generations.** A new generation is a new frame: its own spec file (a frame family), with its
