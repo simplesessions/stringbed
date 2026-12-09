@@ -726,7 +726,12 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
       resume.replaceChildren(el('p', {}, el('strong', {}, 'You left this job part done'), ` ${ago(p.when, Date.now())}, at move ${n} of ${of}: ${s.beats[Math.min(p.beat, s.beats.length - 1)].label.replace(/ · .*$/, '').toLowerCase()}.`), el('div', { class: 'guide-resume-buttons' }, pick, fresh2));
       resume.hidden = false;
     }
-    if (fresh) body.scrollTop = 0;
+    if (fresh) {
+      body.scrollTop = 0;
+      // On a phone the whole panel scrolls: bring the new step's top back into view, if it was scrolled past.
+      const panel = body.parentElement;
+      if (panel && panel.scrollTop > body.offsetTop - panel.offsetTop) panel.scrollTop = body.offsetTop - panel.offsetTop;
+    }
     using = inUse(step.beats[follow ? beat : 0]);
     labelled = '';
     if (scene) {
