@@ -16,7 +16,8 @@ import type { RacquetSpec } from './spec';
 // print on the frames that carry it (dots fine enough to read cost five times the bytes). The
 // stripes lie a hair above the front face of the right arm, reading from the shaft up to the head
 // with the letter tops towards the throat opening, and again on the back face of the left arm (the
-// same decal turned half round the handle), so each face shows it once. The letterforms are our
+// same decal turned half round the handle), so each face shows it once. The word fills the arm
+// and its letters are taller than the arm's face, as the print is. The letterforms are our
 // own extended block capitals, drawn here as inside/outside tests; no font is used.
 // ---------------------------------------------------------------------------------------------
 
@@ -26,17 +27,23 @@ export const STRIPE_PITCH = 0.00065;
 const STRIPE_MIN = 0.3;
 /** How far the lettering stands off the paint: enough not to flicker against it, too little to see. */
 export const LETTER_LIFT = 0.00016;
-/** The lettering's share of the arm: along it from the shaft end, and across its half width. */
-const ALONG: [number, number] = [0.05, 0.84];
-const ACROSS = 0.84;
-/** A letter's width and the gap between letters, in letter heights. */
-const WIDTH = 2;
-const GAP = 0.38;
+/** The lettering's share of the arm along it, from the shaft end: the word fills it. */
+const ALONG: [number, number] = [0.02, 0.82];
+/**
+ * Across it, as shares of the beam's half width. The letters are taller than the arm's face, as
+ * the print is: their feet run over the outer edge of the beam, their tops stop short of the inner.
+ */
+const OUTER = 0.92;
+const INNER = 0.8;
+/** Share of the arm's length, from the shaft end, above which the bridge crowds its inner side. */
+const BRIDGE_FROM = 0.5;
+/** Gap between letters, in letter heights. */
+const GAP = 0.3;
 /** Italic lean: how far the top of a letter runs ahead of its foot, in letter heights. */
 const LEAN = 0.3;
 /** Stroke weight, in letter heights. */
-const STEM = 0.34;
-const BAR = 0.23;
+const STEM = 0.6;
+const BAR = 0.26;
 
 /** x runs along the line of text from 0 to `w`, y from foot (0) to top (1); both in letter heights. */
 type Glyph = (x: number, y: number, w: number) => boolean;
@@ -145,18 +152,18 @@ function halfAt(st: Station[], s: number): number {
 /** The lettering on the right arm's front face, as stripes running up the arm. */
 function stripesOn(st: Station[], text: string): Stripe[] {
   const length = st[st.length - 1].s;
-  // The word is set at the arm's middle height and centred in its share of the arm, cut short if
-  // it would not fit.
-  const height = 2 * halfAt(st, length / 2) * ACROSS;
-  const room = (ALONG[1] - ALONG[0]) * length;
-  const advance = Math.min((WIDTH + GAP) * height, room / text.length);
-  const from = ALONG[0] * length + (room - advance * text.length) / 2;
-  const to = from + advance * text.length;
+  const height = halfAt(st, length / 2) * (OUTER + INNER);
+  const from = ALONG[0] * length;
+  const to = ALONG[1] * length;
+  const advance = (to - from) / text.length;
   /** Is the point `s` up the arm and `w` across it inside a letter? Also returns its height there. */
   const at = (s: number, w: number): { ink: boolean; y: number } => {
-    const reach = halfAt(st, s) * ACROSS;
-    const y = (reach - w) / (2 * reach); // foot at the outer edge, top towards the throat opening
+    const half = halfAt(st, s);
+    const y = (OUTER * half - w) / ((OUTER + INNER) * half); // foot at the outer edge, top towards the throat opening
     if (y < 0 || y > 1 || s < from || s >= to) return { ink: false, y };
+    // Towards the head the bridge grows out of the arm's inner side: the letters stop short of it.
+    const clear = Math.min(1, Math.max(0, (s / length - BRIDGE_FROM) / (1 - BRIDGE_FROM)));
+    if (w < -half * mix(INNER, 0.3, clear)) return { ink: false, y };
     const along = s - from - LEAN * (y - 0.5) * height;
     const i = Math.floor(along / advance);
     if (i < 0 || i >= text.length) return { ink: false, y };
@@ -171,7 +178,7 @@ function stripesOn(st: Station[], text: string): Stripe[] {
     }
     return ink;
   };
-  const widest = Math.max(...st.map((x) => x.half)) * ACROSS;
+  const widest = Math.max(...st.map((x) => x.half));
   const rows = Math.ceil(widest / STRIPE_PITCH);
   const STEP = 0.0003;
   const stripes: Stripe[] = [];

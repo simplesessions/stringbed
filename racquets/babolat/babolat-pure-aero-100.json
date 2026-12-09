@@ -53,6 +53,30 @@
         "color": "#d2f53a"
       },
       {
+        "from": 0.1,
+        "to": 0.336,
+        "color": "#2b3a45",
+        "blend": 0.05,
+        "faces": [
+          "front",
+          "outer"
+        ],
+        "side": "right",
+        "bridge": false
+      },
+      {
+        "from": 0.1,
+        "to": 0.336,
+        "color": "#2b3a45",
+        "blend": 0.05,
+        "faces": [
+          "back",
+          "outer"
+        ],
+        "side": "left",
+        "bridge": false
+      },
+      {
         "from": 0.306,
         "to": 0.376,
         "color": "#d2f53a",
@@ -145,6 +169,30 @@
             "from": 0.417,
             "to": 0.522,
             "color": "#d2f53a"
+          },
+          {
+            "from": 0.1,
+            "to": 0.336,
+            "color": "#2b3a45",
+            "blend": 0.05,
+            "faces": [
+              "front",
+              "outer"
+            ],
+            "side": "right",
+            "bridge": false
+          },
+          {
+            "from": 0.1,
+            "to": 0.336,
+            "color": "#2b3a45",
+            "blend": 0.05,
+            "faces": [
+              "back",
+              "outer"
+            ],
+            "side": "left",
+            "bridge": false
           },
           {
             "from": 0.31,
