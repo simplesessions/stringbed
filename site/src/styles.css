@@ -397,6 +397,7 @@ main { flex: 1; padding: 6px var(--pad) 72px; overflow-x: clip; }
   text-transform: uppercase;
 }
 .floor-tally { margin: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.floor-tip { margin: 4px 0 0; color: var(--ink-2); font-size: 0.875rem; }
 .floor-index {
   position: sticky;
   top: 0;
@@ -2194,9 +2195,13 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .compare-side { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 /* One height for both, so the two stand at one scale, as on the wall. */
 .compare-stage { position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; width: 100%; height: min(42dvh, 340px); border-radius: 12px; background: color-mix(in oklch, var(--swatch, var(--rail)) 13%, var(--wall)); }
-.compare-canvas { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-.compare-stage .compare-canvas { position: static; inset: auto; opacity: 1; }
-.compare-stage .silhouette { height: 92%; width: auto; color: var(--swatch); }
+.compare-canvas, .compare-stage .silhouette { position: absolute; inset: 0; width: 100%; height: 100%; }
+.compare-canvas { opacity: 0; transition: opacity 0.5s var(--ease-out); }
+.compare-stage[data-state='ready'] .compare-canvas { opacity: 1; }
+.compare-stage[data-state='ready'] .silhouette { visibility: hidden; }
+.compare-stage[data-state='loading'] .silhouette { animation: breathe 1.4s ease-in-out infinite alternate; }
+.compare-stage .bay-fault { position: absolute; inset: auto 0 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink-2); font-size: 0.8125rem; }
+.compare-stage .bay-fault[hidden] { display: none; }
 .compare-side figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
 .compare-name { color: var(--ink); font: 760 1.0625rem/1.15 var(--sans); font-stretch: 84%; text-underline-offset: 3px; }
 .compare-meta { color: var(--ink-2); font-size: 0.8125rem; }
@@ -2206,5 +2211,13 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .compare-rows td { width: 38%; padding: 8px 6px; text-align: center; font-weight: 640; }
 .compare-rows tbody tr { border-top: 1px solid var(--line); }
 .compare-rows tr.is-same td { color: var(--ink-2); font-weight: 450; }
-.compare-note { margin: 12px 0 0; color: var(--ink-2); font-size: 0.8125rem; }
-@media (prefers-reduced-motion: reduce) { .compare[open] { animation: none; } }
+.compare-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.compare-note { margin: 0; color: var(--ink-2); font-size: 0.8125rem; }
+.compare-share { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 640; cursor: pointer; }
+.compare-share:hover { background: var(--ink); color: var(--wall); border-color: var(--ink); }
+.compare-share .icon { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .compare[open] { animation: none; }
+  .compare-canvas { transition: none; }
+  .compare-stage[data-state='loading'] .silhouette { animation: none; }
+}

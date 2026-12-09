@@ -55,7 +55,7 @@ import {
   isEmptyFind, orderNote, parseRacquetFind, patternChoices, spotOf, spotWords, type RacquetFind, type RacquetHit, type Spot,
 } from './find';
 import { topRatings } from './ratings-view';
-import { compareOn, type Row } from './compare';
+import { compareOn, type Comparer, type Row } from './compare';
 import { el, faultPage, icon, silhouette } from './dom';
 import { fetchModelBytes } from './prefetch';
 import { RATING_KEYS, RATING_LABEL, loadProfiles, type Profile } from './profiles';
@@ -117,6 +117,8 @@ interface App {
   thumbs: Thumbnails | null;
   viewer: Viewer | null | undefined; // undefined: not tried yet
   lastOpened: string | null;
+  /** Two racquets side by side, over the floor. */
+  compare?: Comparer;
 }
 let app: App | null = null;
 /** False until the 3D code has settled; routing waits so a detail view never misreports WebGL. */
@@ -185,7 +187,7 @@ async function boot() {
   a.brand = first.kind === 'brand' ? brandNamed(first.slug, brandsOf(a)) : null;
   if (first.kind === 'find') a.find = parseRacquetFind(first.query);
   buildHeader(a);
-  wallCompare(a);
+  a.compare = wallCompare(a);
   if (isStringsRoute(first)) rooms(a).route(first);
   else {
     enterRoom('racquets');
@@ -205,23 +207,22 @@ async function boot() {
 // ---------- holding one racquet up against another ----------
 
 /** Drag one racquet on the wall onto another (or hold one, then tap another) to see the two side by side. */
-function wallCompare(a: App) {
+function wallCompare(a: App): Comparer {
   const byId = new Map(a.catalog.racquets.map((r) => [r.id, r] as const));
-  const drawnOf = (id: string) => {
-    const on = wall.querySelector<HTMLElement>(`[data-racquet="${CSS.escape(id)}"]`);
-    const canvas = on?.querySelector<HTMLCanvasElement>('.slot:not(.is-out) .bay-canvas, .bay-stage .bay-canvas');
-    const shown = canvas?.closest<HTMLElement>('[data-state]')?.dataset.state;
-    return canvas && (shown === 'ready' || shown === undefined) ? canvas : null;
-  };
   const dash = '–';
-  compareOn(wall, {
+  return compareOn(wall, {
     sides(x, y) {
       const l = byId.get(x);
       const r = byId.get(y);
       if (!l || !r) return null;
       const side = (q: Racquet) => ({
         name: wallName(q), meta: `${q.brand} · ${generationLabel(q)}`, href: routeFor(q.id), swatch: q.swatch,
-        drawn: drawnOf(q.id), flat: silhouette(q.specs.headSizeSqIn),
+        draw(stage: HTMLElement) {
+          a.thumbs?.prune(); // the last comparison's canvases
+          const canvas = el('canvas', { class: 'compare-canvas', 'aria-hidden': 'true' });
+          stage.replaceChildren(silhouette(q.specs.headSizeSqIn), canvas);
+          thumbnail(a, q, stage, canvas, stage);
+        },
       });
       return [side(l), side(r)];
     },
@@ -257,6 +258,7 @@ function wallCompare(a: App) {
       const q = byId.get(id);
       return q ? `${q.brand} ${wallName(q)}` : id;
     },
+    under: () => (a.brand ? brandRoute(a.brand) : findRoute(formatRacquetFind(a.find))),
   });
 }
 
@@ -685,6 +687,7 @@ function brandFloor(a: App, brand: string): HTMLElement[] {
     x
       ? el('p', { class: 'floor-tally' }, `${x.lines} ${x.lines === 1 ? 'line' : 'lines'} · ${x.racquets} racquets${x.colourways ? ` · ${x.colourways} colourways` : ''}`)
       : null,
+    shelves.length > 1 ? el('p', { class: 'floor-tip' }, COMPARE_TIP()) : null,
   );
   // Outside the header, so it can stay pinned for the whole floor, not just the header's height.
   const index = shelves.length > 1
@@ -920,6 +923,14 @@ function route() {
     routed = true;
     return;
   }
+  // A comparison opens over whatever floor is showing, or over the home floor.
+  const pair = parsed.kind === 'compare' ? parsed : null;
+  if (!pair) a.compare?.dismiss();
+  else if (!wall.hidden && wall.dataset.floor && document.body.dataset.view === 'wall') {
+    if (!a.compare?.open(pair.a, pair.b)) note(noPair(a, pair));
+    routed = true;
+    return;
+  }
   const brand = parsed.kind === 'brand' ? brandNamed(parsed.slug, brandsOf(a)) : null;
   // An unknown brand slug has always read as a racquet called "b" (the notice names it).
   const { racquetId, colourway } =
@@ -950,6 +961,7 @@ function route() {
     }
     markSigns(a.brand);
     scrollToShelf(shelfId, true);
+    if (pair && !a.compare?.open(pair.a, pair.b)) note(noPair(a, pair));
     routed = true;
     return;
   }
@@ -970,9 +982,16 @@ function route() {
       document.title = brand ? `${brand} · ${baseTitle.split(':')[0]}` : homeTitle(a);
     }
     markSigns(a.brand);
+    if (pair && !a.compare?.open(pair.a, pair.b)) note(noPair(a, pair));
   };
   // Moving within a line changes the page in place, so there is nothing to transition between.
   present(change, !!r && page?.lineage === r.lineage);
+}
+
+/** Why a comparison's link opened nothing. */
+function noPair(a: App, pair: { a: string; b: string }): string {
+  const gone = [pair.a, pair.b].filter((id) => !a.catalog.racquets.some((r) => r.id === id));
+  return gone.length ? `There is no racquet with the id “${gone[0]}”, so there is nothing to compare.` : '';
 }
 
 function homeTitle(a: App): string {

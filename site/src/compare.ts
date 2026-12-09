@@ -1,8 +1,11 @@
 // Hold one racquet up against another. With a mouse or pen, drag one onto another; on a touch screen,
 // press and hold one, then tap another; from the keyboard, press C on one, then C on another. Both
 // then stand side by side at one scale, their specs lined up. Pure DOM, with UI SDK's drag.
+// While it is open the address is the comparison's own (#/compare/<a>/<b>), so it can be shared;
+// closing it puts back the address of the page underneath.
 import { bindDrag, bindDragPreview, dragThreshold, type DragPreview } from '@ui-sdk/core';
 import { el, icon } from './dom';
+import { compareRoute } from './routes';
 
 /** Anything on the wall that stands for one racquet carries `data-racquet` with its id. */
 const PICKABLE = '[data-racquet]';
@@ -13,9 +16,8 @@ export interface Side {
   meta: string;
   href: string;
   swatch: string;
-  /** The racquet as drawn on the wall, copied at the same scale; null draws `flat` instead. */
-  drawn: HTMLCanvasElement | null;
-  flat: Node;
+  /** Draw the racquet on its stage. Both stages are one size, so both stand at one scale. */
+  draw(stage: HTMLElement): void;
 }
 export interface Row {
   label: string;
@@ -32,6 +34,16 @@ export interface CompareSpec {
   say(text: string): void;
   /** The racquet's name, for what is said. */
   nameOf(id: string): string;
+  /** The address of the page underneath, put back when the comparison closes. */
+  under(): string;
+}
+
+export interface Comparer {
+  /** Open the comparison of `a` against `b`; false when either is unknown. */
+  open(a: string, b: string): boolean;
+  /** Close it, leaving the address alone: the page has already moved on. */
+  dismiss(): void;
+  dispose(): void;
 }
 
 /** Copy a drawn racquet onto a canvas of its own, pixel for pixel, so both keep one scale. */
@@ -51,7 +63,7 @@ function copyOf(c: HTMLCanvasElement | null): HTMLCanvasElement | null {
   return out;
 }
 
-export function compareOn(root: HTMLElement, spec: CompareSpec): { dispose(): void } {
+export function compareOn(root: HTMLElement, spec: CompareSpec): Comparer {
   const gone = new AbortController();
   const { signal } = gone;
   let held: string | null = null;
@@ -64,13 +76,24 @@ export function compareOn(root: HTMLElement, spec: CompareSpec): { dispose(): vo
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close(); // the backdrop
   }, { signal });
+  // Where the page underneath was, while the address names the comparison; null once it has moved on.
+  let back: string | null = null;
+  dialog.addEventListener('close', () => {
+    if (back !== null && location.hash.startsWith('#/compare/')) history.replaceState(history.state, '', back);
+    back = null;
+  }, { signal });
 
-  function open(a: string, b: string) {
+  function open(a: string, b: string): boolean {
     const sides = spec.sides(a, b);
-    if (!sides) return;
-    const side = (s: Side) => el('figure', { class: 'compare-side', style: `--swatch: ${s.swatch}` },
-      el('div', { class: 'compare-stage' }, copyOf(s.drawn) ?? s.flat),
-      el('figcaption', {}, el('a', { class: 'compare-name', href: s.href }, s.name), el('span', { class: 'compare-meta' }, s.meta)));
+    if (!sides) return false;
+    const side = (s: Side) => {
+      const stage = el('div', { class: 'compare-stage' });
+      const figure = el('figure', { class: 'compare-side', style: `--swatch: ${s.swatch}` },
+        stage,
+        el('figcaption', {}, el('a', { class: 'compare-name', href: s.href }, s.name), el('span', { class: 'compare-meta' }, s.meta)));
+      return { figure, stage, draw: () => s.draw(stage) };
+    };
+    const [left, right] = [side(sides[0]), side(sides[1])];
     const table = el('table', { class: 'compare-rows' });
     const fill = (rows: Row[]) => table.replaceChildren(
       el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, el('span', { class: 'sr-only' }, 'Spec')), el('th', { scope: 'col' }, sides[0].name), el('th', { scope: 'col' }, sides[1].name))),
@@ -83,13 +106,38 @@ export function compareOn(root: HTMLElement, spec: CompareSpec): { dispose(): vo
     fill(rows);
     const close = el('button', { class: 'compare-close', type: 'button', 'aria-label': 'Close the comparison' }, icon('close'));
     close.addEventListener('click', () => dialog.close());
+    const link = compareRoute(a, b);
+    const share = el('button', { class: 'compare-share', type: 'button' }, icon('link'), el('span', {}, 'Copy link'));
+    share.addEventListener('click', () => {
+      const url = new URL(link, location.href).href;
+      const said = (text: string) => {
+        share.lastElementChild!.textContent = text;
+        spec.say(text);
+        window.setTimeout(() => (share.lastElementChild!.textContent = 'Copy link'), 2400);
+      };
+      navigator.clipboard?.writeText(url).then(() => said('Link copied'), () => said('Copy the address bar'))
+        ?? said('Copy the address bar');
+    });
     dialog.replaceChildren(
       el('header', { class: 'compare-head' }, el('h2', { id: 'compare-title' }, `${sides[0].name} against ${sides[1].name}`), close),
-      el('div', { class: 'compare-pair' }, side(sides[0]), side(sides[1])),
+      el('div', { class: 'compare-pair' }, left.figure, right.figure),
       table,
-      el('p', { class: 'compare-note' }, 'Drawn at one scale, as on the wall. Rows that differ are in ink; rows that match are grey.'));
-    dialog.showModal();
+      el('footer', { class: 'compare-foot' },
+        el('p', { class: 'compare-note' }, 'Drawn at one scale. Rows that differ are in bold.'),
+        share));
+    if (!location.hash.startsWith('#/compare/')) {
+      back = location.hash || '#/';
+      history.replaceState(history.state, '', link);
+    } else if (location.hash !== link) {
+      history.replaceState(history.state, '', link);
+    }
+    if (back === null) back = spec.under();
+    if (!dialog.open) dialog.showModal();
+    // Drawn once the stages are on screen and have their size.
+    left.draw();
+    right.draw();
     close.focus();
+    return true;
   }
 
   // ---------- holding one, for touch and keys ----------
@@ -238,6 +286,11 @@ export function compareOn(root: HTMLElement, spec: CompareSpec): { dispose(): vo
   }, { signal });
 
   return {
+    open,
+    dismiss() {
+      back = null;
+      if (dialog.open) dialog.close();
+    },
     dispose() {
       stop?.();
       letGo(false);
