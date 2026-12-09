@@ -2069,9 +2069,11 @@ html.is-guided, html.is-guided body { overflow: hidden; }
   .guide-view { padding: 8px 8px 0; }
   /* Every bit of height goes to the racquet and the step: the view's own buttons wait for a wider screen. */
   .guide-view .stage-controls { display: none; }
-  .guide-panel { max-height: 56dvh; padding: 10px 16px 0; }
-  .guide-body { margin-inline: -16px; padding-inline: 16px; }
-  .guide-nav { margin-inline: -16px; padding-inline: 16px; }
+  /* The whole panel scrolls as one, so the step is never squeezed out by the controls above it:
+     its name, modes and phases scroll away under the thumb, and Back and Next stay pinned. */
+  .guide-panel { max-height: 58dvh; padding: 10px 16px 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .guide-body { flex: none; overflow: visible; min-height: auto; margin-inline: -16px; padding-inline: 16px; }
+  .guide-nav { position: sticky; bottom: 0; z-index: 2; margin-inline: -16px; padding-inline: 16px; }
   .guide-phases { margin-top: 10px; }
   .guide-phase { padding: 4px 0; }
   .guide-sub { display: none; }
@@ -2082,8 +2084,11 @@ html.is-guided, html.is-guided body { overflow: hidden; }
   .guide-card { padding: 12px 14px 14px; }
   .guide-dots { margin-bottom: 6px; }
   .guide-dot { height: 16px; }
-  .guide-modes { margin-top: 8px; }
-  .guide-seg { min-height: 40px; }
+  /* Watch / Follow along and the machine's settings share one row, so the step starts higher up. */
+  .guide-modes { margin-top: 6px; flex-wrap: nowrap; align-items: center; gap: 4px; }
+  .guide-seg { min-height: 40px; padding: 0 12px; }
+  .guide-setup summary { padding: 0 8px; gap: 4px; }
+  .guide-body { margin-top: 10px; }
   .guide-sights { top: 16px; left: 16px; }
   .guide-film { margin-bottom: 6px; }
   .guide-focus.is-following .guide-panel { max-height: 60dvh; }
