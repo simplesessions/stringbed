@@ -5,8 +5,9 @@ import type { Catalog, StringCatalog } from '../../src/catalog';
 import type { Profile } from '../../site/src/profiles';
 import {
   NO_RACQUET_FIND, NO_STRING_FIND, findRacquets, findStrings, formatRacquetFind, formatStringFind,
-  isEmptyFind, parseRacquetFind, parseStringFind,
+  isEmptyFind, parseRacquetFind, parseStringFind, spotOf, spotWords,
 } from '../../site/src/find';
+import { fromPad } from '../../site/src/court';
 
 const root = join(__dirname, '../..');
 const catalog: Catalog = JSON.parse(readFileSync(join(root, 'assets/catalog.json'), 'utf8'));
@@ -16,7 +17,7 @@ const profiles = new Map(
 );
 
 test('a racquet filter survives its address; junk is dropped', () => {
-  const f = { play: ['spin', 'control'], level: 'advanced', head: 'mid', weight: 'light', pattern: '16x19' } as const;
+  const f = { play: ['spin', 'control'], court: null, level: 'advanced', head: 'mid', weight: 'light', pattern: '16x19' } as const;
   const q = formatRacquetFind({ ...f, play: [...f.play] });
   expect(q).toBe('play=spin,control&level=advanced&head=mid&weight=light&pattern=16x19');
   expect(parseRacquetFind(q)).toEqual({ ...f, play: [...f.play] });
@@ -86,4 +87,30 @@ test('a line counts as left out for missing facts only when none of its generati
   expect(findRacquets(catalog, profiles, parseRacquetFind('play=spin,control'), 'adult').unrated).toBeLessThanOrEqual(unratedLines);
   const weightless = [...lines.values()].filter((rs) => !rs.some((r) => r.specs.unstrungWeightG !== undefined)).length;
   expect(findRacquets(catalog, profiles, parseRacquetFind('weight=heavy'), 'all').noWeight).toBeLessThanOrEqual(weightless);
+});
+
+test('a spot on the court survives its address, kept on the court and on its half-steps', () => {
+  expect(parseRacquetFind('court=1.5,-2').court).toEqual({ x: 1.5, y: -2 });
+  expect(formatRacquetFind({ ...NO_RACQUET_FIND, court: { x: 1.5, y: -2 } })).toBe('court=1.5,-2');
+  expect(parseRacquetFind('court=9,0.3').court).toEqual({ x: 4, y: 0.5 });
+  expect(parseRacquetFind('court=a,b').court).toBeNull();
+  expect(isEmptyFind(parseRacquetFind('court=0,0'))).toBe(false);
+});
+
+test('a spot puts the closest rated lines first, and leaves out the unrated', () => {
+  const at = { x: 2, y: 2 };
+  const found = findRacquets(catalog, profiles, { ...NO_RACQUET_FIND, court: at }, 'adult');
+  expect(found.hits.length).toBeGreaterThan(20);
+  expect(found.hits.every((h) => h.ratings !== null)).toBe(true);
+  const gaps = found.hits.map((h) => Math.hypot(spotOf(h.ratings!).x - at.x, spotOf(h.ratings!).y - at.y));
+  expect(gaps).toEqual([...gaps].sort((a, b) => a - b));
+});
+
+test('a spot in words, and the pad turned into spots', () => {
+  expect(spotWords({ x: 0, y: 0 })).toBe('All-round');
+  expect(spotWords({ x: 3, y: 1 })).toBe('Some spin, lots of power');
+  expect(spotWords({ x: -1.5, y: -3 })).toBe('Lots of comfort, some control');
+  expect(fromPad(0.5, 0.5)).toEqual({ x: 0, y: 0 });
+  expect(fromPad(0, 0)).toEqual({ x: -4, y: 4 });
+  expect(fromPad(1, 1)).toEqual({ x: 4, y: -4 });
 });

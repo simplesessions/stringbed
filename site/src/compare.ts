@@ -1,0 +1,249 @@
+// Hold one racquet up against another. With a mouse or pen, drag one onto another; on a touch screen,
+// press and hold one, then tap another; from the keyboard, press C on one, then C on another. Both
+// then stand side by side at one scale, their specs lined up. Pure DOM, with UI SDK's drag.
+import { bindDrag, bindDragPreview, dragThreshold, type DragPreview } from '@ui-sdk/core';
+import { el, icon } from './dom';
+
+/** Anything on the wall that stands for one racquet carries `data-racquet` with its id. */
+const PICKABLE = '[data-racquet]';
+const HOLD_MS = 450;
+
+export interface Side {
+  name: string;
+  meta: string;
+  href: string;
+  swatch: string;
+  /** The racquet as drawn on the wall, copied at the same scale; null draws `flat` instead. */
+  drawn: HTMLCanvasElement | null;
+  flat: Node;
+}
+export interface Row {
+  label: string;
+  left: string;
+  right: string;
+}
+
+export interface CompareSpec {
+  /** Both sides, or null when either is unknown. */
+  sides(a: string, b: string): [Side, Side] | null;
+  /** The rows to line up, given at once; `later` fills in rows that wait on a load (the ratings). */
+  rows(a: string, b: string, later: (rows: Row[]) => void): Row[];
+  /** Say something to a screen reader. */
+  say(text: string): void;
+  /** The racquet's name, for what is said. */
+  nameOf(id: string): string;
+}
+
+/** Copy a drawn racquet onto a canvas of its own, pixel for pixel, so both keep one scale. */
+function copyOf(c: HTMLCanvasElement | null): HTMLCanvasElement | null {
+  if (!c || !c.clientWidth || !c.clientHeight) return null;
+  // Sized from how the canvas is shown, not its backing store: a 'bitmaprenderer' canvas keeps its
+  // default 300 × 150 while holding a frame of the bay's own size.
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const out = el('canvas', { class: 'compare-canvas', 'aria-hidden': 'true' });
+  out.width = Math.round(c.clientWidth * dpr);
+  out.height = Math.round(c.clientHeight * dpr);
+  try {
+    out.getContext('2d')?.drawImage(c, 0, 0, out.width, out.height);
+  } catch {
+    return null;
+  }
+  return out;
+}
+
+export function compareOn(root: HTMLElement, spec: CompareSpec): { dispose(): void } {
+  const gone = new AbortController();
+  const { signal } = gone;
+  let held: string | null = null;
+  let heldEl: HTMLElement | null = null;
+  let stop: (() => void) | undefined;
+
+  // ---------- the sheet ----------
+  const dialog = el('dialog', { class: 'compare', 'aria-labelledby': 'compare-title' });
+  document.body.append(dialog);
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close(); // the backdrop
+  }, { signal });
+
+  function open(a: string, b: string) {
+    const sides = spec.sides(a, b);
+    if (!sides) return;
+    const side = (s: Side) => el('figure', { class: 'compare-side', style: `--swatch: ${s.swatch}` },
+      el('div', { class: 'compare-stage' }, copyOf(s.drawn) ?? s.flat),
+      el('figcaption', {}, el('a', { class: 'compare-name', href: s.href }, s.name), el('span', { class: 'compare-meta' }, s.meta)));
+    const table = el('table', { class: 'compare-rows' });
+    const fill = (rows: Row[]) => table.replaceChildren(
+      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, el('span', { class: 'sr-only' }, 'Spec')), el('th', { scope: 'col' }, sides[0].name), el('th', { scope: 'col' }, sides[1].name))),
+      el('tbody', {}, ...rows.map((r) => el('tr', { class: r.left === r.right ? 'is-same' : '' },
+        el('th', { scope: 'row' }, r.label), el('td', {}, r.left), el('td', {}, r.right)))));
+    let rows = spec.rows(a, b, (more) => {
+      rows = [...rows, ...more];
+      if (dialog.open) fill(rows);
+    });
+    fill(rows);
+    const close = el('button', { class: 'compare-close', type: 'button', 'aria-label': 'Close the comparison' }, icon('close'));
+    close.addEventListener('click', () => dialog.close());
+    dialog.replaceChildren(
+      el('header', { class: 'compare-head' }, el('h2', { id: 'compare-title' }, `${sides[0].name} against ${sides[1].name}`), close),
+      el('div', { class: 'compare-pair' }, side(sides[0]), side(sides[1])),
+      table,
+      el('p', { class: 'compare-note' }, 'Drawn at one scale, as on the wall. Rows that differ are in ink; rows that match are grey.'));
+    dialog.showModal();
+    close.focus();
+  }
+
+  // ---------- holding one, for touch and keys ----------
+  const hint = el('div', { class: 'compare-hint', role: 'status', hidden: true });
+  const drop = el('button', { class: 'compare-hint-drop', type: 'button' }, 'Put it back');
+  drop.addEventListener('click', () => letGo(true));
+  document.body.append(hint);
+
+  function hold(id: string, from: HTMLElement, how: 'touch' | 'keys') {
+    letGo(false);
+    held = id;
+    heldEl = from;
+    from.classList.add('is-held');
+    const next = how === 'touch' ? 'Tap another racquet to compare.' : 'Move to another racquet and press C.';
+    hint.replaceChildren(el('span', {}, el('b', {}, spec.nameOf(id)), ` picked up. ${next}`), drop);
+    hint.hidden = false;
+    spec.say(`${spec.nameOf(id)} picked up. ${next}`);
+  }
+  function letGo(said: boolean) {
+    if (held && said) spec.say('Put back.');
+    held = null;
+    heldEl?.classList.remove('is-held');
+    heldEl = null;
+    hint.hidden = true;
+  }
+  const pickable = (t: EventTarget | null) => ((t as Element | null)?.closest?.(PICKABLE) as HTMLElement | null) ?? null;
+  const idOf = (x: HTMLElement) => x.dataset.racquet!;
+
+  // ---------- dragging, with a mouse or a pen ----------
+  root.addEventListener('dragstart', (e) => {
+    if (pickable(e.target)) e.preventDefault(); // the browser's own link drag would fight ours
+  }, { signal });
+  root.addEventListener('pointerdown', (e) => {
+    const from = pickable(e.target);
+    if (!from || e.button !== 0) return;
+    if (e.pointerType === 'touch') return pressAndHold(e, from);
+    stop?.();
+    let preview: DragPreview | undefined;
+    let over: HTMLElement | null = null;
+    const art = from.querySelector<HTMLElement>('.bay-stage, .shelf-slots') ?? from;
+    const release = bindDrag(from, e, {
+      threshold: dragThreshold,
+      cancelOnEscape: true,
+      onStart: () => {
+        preview = bindDragPreview(art, { x: e.clientX, y: e.clientY });
+        // A cloned canvas comes out blank: paint the racquet into the preview's own.
+        const shown = art.querySelector<HTMLCanvasElement>('.slot:not(.is-out) .bay-canvas, .bay-canvas');
+        const blank = shown && preview.el.querySelectorAll<HTMLCanvasElement>('canvas')[[...art.querySelectorAll('canvas')].indexOf(shown)];
+        if (shown && blank) {
+          const copy = copyOf(shown);
+          if (copy) {
+            copy.className = shown.className;
+            copy.style.opacity = '1'; // the wall shows it only inside a ready bay
+            blank.replaceWith(copy);
+            for (const flat of preview.el.querySelectorAll<SVGElement>('.silhouette')) flat.style.visibility = 'hidden';
+          }
+        }
+        root.classList.add('is-comparing');
+        from.classList.add('is-held');
+      },
+      onMove: ({ x, y }) => {
+        preview?.move(x, y);
+        const under = pickable(document.elementFromPoint(x, y));
+        const target = under && idOf(under) !== idOf(from) ? under : null;
+        if (target !== over) {
+          over?.classList.remove('is-drop');
+          target?.classList.add('is-drop');
+          over = target;
+        }
+      },
+      onEnd: (_end, canceled) => {
+        const to = over;
+        finish();
+        if (preview && to && !canceled) open(idOf(from), idOf(to));
+      },
+    });
+    const finish = () => {
+      release();
+      preview?.remove();
+      over?.classList.remove('is-drop');
+      from.classList.remove('is-held');
+      root.classList.remove('is-comparing');
+      stop = undefined;
+    };
+    stop = finish;
+  }, { signal });
+
+  // ---------- press and hold, on a touch screen ----------
+  let swallow = false;
+  function pressAndHold(e: PointerEvent, from: HTMLElement) {
+    const x0 = e.clientX;
+    const y0 = e.clientY;
+    const timer = window.setTimeout(() => {
+      swallow = true; // the lift that ends the hold is not a tap on the link
+      navigator.vibrate?.(12);
+      hold(idOf(from), from, 'touch');
+    }, HOLD_MS);
+    const cancel = () => {
+      clearTimeout(timer);
+      from.removeEventListener('pointermove', moved);
+    };
+    const moved = (m: PointerEvent) => {
+      if (Math.hypot(m.clientX - x0, m.clientY - y0) > 10) cancel(); // a scroll, not a hold
+    };
+    from.addEventListener('pointermove', moved, { signal });
+    from.addEventListener('pointerup', cancel, { once: true, signal });
+    from.addEventListener('pointercancel', cancel, { once: true, signal });
+  }
+  // A held racquet's long press opens the browser's link menu otherwise.
+  root.addEventListener('contextmenu', (e) => {
+    if (held && pickable(e.target)) e.preventDefault();
+  }, { signal });
+
+  // While one is held, a tap on another compares instead of opening it.
+  root.addEventListener('click', (e) => {
+    const on = pickable(e.target);
+    if (swallow) {
+      swallow = false;
+      if (on) e.preventDefault();
+      return;
+    }
+    if (!held || !on) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (idOf(on) === held) return letGo(true);
+    const a = held;
+    letGo(false);
+    open(a, idOf(on));
+  }, { capture: true, signal });
+
+  // ---------- the keyboard ----------
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'c' && e.key !== 'C') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const on = pickable(e.target);
+    if (!on) return;
+    e.preventDefault();
+    if (!held) return hold(idOf(on), on, 'keys');
+    if (idOf(on) === held) return letGo(true);
+    const a = held;
+    letGo(false);
+    open(a, idOf(on));
+  }, { signal });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && held && !dialog.open) letGo(true);
+  }, { signal });
+
+  return {
+    dispose() {
+      stop?.();
+      letGo(false);
+      gone.abort();
+      dialog.remove();
+      hint.remove();
+    },
+  };
+}

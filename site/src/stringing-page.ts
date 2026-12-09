@@ -7,7 +7,7 @@ import { pitchHz, type Strung } from '../../src/mass';
 import type { Beds } from '../../src/restring';
 import type { StringSpec } from '../../src/string-spec';
 import { cardNode, printCard, type CardOf } from './guide-card';
-import { CLAMPS_LABEL, PHASES, PHASE_LABEL, SHARED_WAYS, STOCK_SETUP, TENSIONERS, TENSIONER_LABEL, benchBefore, holesOf, methodsOf, METHOD_LABEL, type Method, isHybrid, lengthsOf, moveBy, moveOf, phaseStarts, planOf, stepMs, stringingSteps, type Beat, type Clamps, type EndRef, type Hole, type Lengths, type Setup, type Step, type Tensioner, type View } from '../../src/stringing';
+import { CLAMPS_LABEL, PHASE_LABEL, SHARED_WAYS, STOCK_SETUP, TENSIONERS, TENSIONER_LABEL, benchBefore, holesOf, methodsOf, METHOD_LABEL, type Method, isHybrid, lengthsOf, moveBy, moveOf, planOf, stepMs, stringingSteps, type Beat, type Clamps, type EndRef, type Hole, type Lengths, type Setup, type Step, type Tensioner, type View } from '../../src/stringing';
 import { parseBuild, type Build } from './build-state';
 import { chosenStrings, type Chosen } from './build-view';
 import { formatPattern, inColourway, type Racquet } from './catalog-view';
@@ -19,6 +19,7 @@ import { knotFigure } from './knot-figure';
 import { buildRoute, parseHash, routeFor, stringingRoute, type GuideHow, type GuideView } from './routes';
 import { play, pluck } from './sound';
 import { loadStrings } from './strings-data';
+import { rope } from './rope';
 import type { Exhibit, Stage } from './strings-page';
 
 type GL = typeof import('./gl');
@@ -251,14 +252,6 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
       el('p', { class: 'guide-setup-note' }, 'Remembered on this device. The pulls and clamps are worded for this machine when you follow along or put the racquet on the machine.')));
   const modes = el('div', { class: 'guide-modes' }, el('div', { class: 'guide-segs', role: 'group', 'aria-label': 'How to use the guide' }, watchButton, followButton), setupPanel);
 
-  const phases = el('ol', { class: 'guide-phases', 'aria-label': 'Stages' });
-  const phaseButtons = PHASES.map((p) => {
-    const b = el('button', { class: 'guide-phase', type: 'button' }, el('span', { class: 'guide-phase-name' }, PHASE_LABEL[p]), el('span', { class: 'guide-phase-bar' }, el('span', { class: 'guide-phase-fill' })));
-    b.addEventListener('click', () => go(phaseStarts(steps)[p], 0, true));
-    phases.append(el('li', {}, b));
-    return b;
-  });
-
   const counter = el('p', { class: 'guide-count' });
   const title = el('h2', { class: 'guide-step-title' });
   const beatLine = el('p', { class: 'guide-beat', 'aria-hidden': 'true' });
@@ -323,11 +316,14 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   const nextWord = el('span', {}, 'Next');
   const next = el('button', { class: 'button is-main guide-next', type: 'button' }, nextWord, icon('next'));
   const playButton = el('button', { class: 'button button-quiet guide-play', type: 'button', 'aria-pressed': 'false' }, 'Play');
-  const dots = el('ol', { class: 'guide-dots', 'aria-label': 'Steps' });
   prev.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   playButton.addEventListener('click', () => (timer ? pause() : start()));
-  const nav = el('div', { class: 'guide-nav' }, dots, film, el('div', { class: 'guide-buttons' }, prev, playButton, next));
+  // The steps are knots on one string: pull it to scrub, tap a knot to jump.
+  const line = rope((i) => go(i, 0, true));
+  // Watching: Play and Next under the rope (the rope is the way back). Following along: Back and "Done, next".
+  const buttons = el('div', { class: 'guide-buttons' }, prev, playButton, next);
+  const nav = el('div', { class: 'guide-nav' }, film, line.node, buttons);
 
   // Over the picture: the racquet alone, or on the machine; and from where it is seen there.
   const wallButton = modeButton('Racquet', !onMachine);
@@ -367,7 +363,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   }
   const sights = el('div', { class: 'guide-sights' }, el('div', { class: 'guide-segs', role: 'group', 'aria-label': 'What the picture shows' }, wallButton, machineButton), eyeButton, cameraButton);
 
-  const panel = el('aside', { class: 'guide-panel', 'aria-label': 'Steps' }, top, modes, phases, body, nav);
+  const panel = el('aside', { class: 'guide-panel', 'aria-label': 'Steps' }, top, modes, body, nav);
   const view = el('div', { class: 'guide-view' }, stage.node, viewer ? sights : null);
   const root = el('div', { class: 'guide-focus' }, view, panel);
   root.style.setProperty('--swatch', shown.swatch);
@@ -546,7 +542,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   function pause() {
     clearTimeout(timer);
     timer = 0;
-    playButton.textContent = 'Play all';
+    playButton.textContent = 'Play';
     playButton.setAttribute('aria-pressed', 'false');
   }
 
@@ -688,22 +684,8 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     next.disabled = atEnd;
     nextWord.textContent = follow ? (atEnd ? 'Finished' : 'Done, next') : 'Next';
     playButton.hidden = follow;
-    const starts = phaseStarts(steps);
-    PHASES.forEach((p, i) => {
-      const from = starts[p];
-      const to = i + 1 < PHASES.length ? starts[PHASES[i + 1]] : steps.length;
-      const within = follow ? (beat + 1) / step.beats.length : 1;
-      phaseButtons[i].style.setProperty('--done', String(Math.max(0, Math.min(1, (at + within - from) / (to - from)))));
-      phaseButtons[i].classList.toggle('is-now', step.phase === p);
-      if (step.phase === p) phaseButtons[i].setAttribute('aria-current', 'step');
-      else phaseButtons[i].removeAttribute('aria-current');
-    });
-    dots.replaceChildren(...steps.map((s, i) => {
-      const d = el('button', { class: i === at ? 'guide-dot is-now' : i < at ? 'guide-dot is-done' : 'guide-dot', type: 'button', 'aria-label': `Step ${i + 1}: ${s.title}`, title: s.title });
-      if (i === at) d.setAttribute('aria-current', 'step');
-      d.addEventListener('click', () => go(i, 0, true));
-      return el('li', {}, d);
-    }));
+    prev.hidden = !follow;
+    line.set(steps.map((s) => ({ title: s.title, stage: PHASE_LABEL[s.phase] })), at, follow ? beat / step.beats.length : 0);
     stringsNote.replaceChildren(...stringsSaid());
     if (place) {
       const p = place;
@@ -855,6 +837,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
       if (viewer) viewer.onTakeOver = null;
       pause();
       sleep();
+      line.dispose();
       knot?.stop();
       gone.abort();
       labels.remove();

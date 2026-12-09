@@ -56,9 +56,10 @@
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.6",
     "@types/three": "^0.187.0",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "three": "^0.187.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "three": "^0.187.0"
+    "vite": "^8.3.8"
   },
   "packageManager": "bun@1.4.4",
   "peerDependencies": {

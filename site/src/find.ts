@@ -56,8 +56,30 @@ const headOf = (sqIn: number): Head => (sqIn <= 98 ? 'small' : sqIn < 105 ? 'mid
 const weightOf = (g: number): Weight => (g < 285 ? 'light' : g < 305 ? 'medium' : 'heavy');
 const gaugeOf = (mm: number): Gauge => (mm <= 1.2 ? 'thin' : mm < 1.28 ? 'middle' : 'thick');
 
+/**
+ * A spot on the court: how a racquet plays, as two leanings from its ratings. `x` is power less
+ * control (right is power), `y` is spin less comfort (up is spin); each runs from -4 to 4.
+ */
+export interface Spot { x: number; y: number }
+export const COURT_REACH = 4;
+export const COURT_STEP = 0.5;
+/** Where a racquet's ratings put it on the court. */
+export const spotOf = (r: Pick<Profile['ratings'], 'power' | 'control' | 'spin' | 'comfort'>): Spot => ({ x: r.power - r.control, y: r.spin - r.comfort });
+const onCourt = (v: number) => Math.max(-COURT_REACH, Math.min(COURT_REACH, Math.round(v / COURT_STEP) * COURT_STEP));
+/** How far apart two spots are. */
+export const courtGap = (a: Spot, b: Spot) => Math.hypot(a.x - b.x, a.y - b.y);
+
+/** A spot in words: "Lots of spin, some power"; the middle is "All-round". */
+export function spotWords(s: Spot): string {
+  const lean = (v: number, up: string, down: string) => (Math.abs(v) < 1 ? null : `${Math.abs(v) >= 2.5 ? 'lots of' : 'some'} ${v > 0 ? up : down}`);
+  const said = [lean(s.y, 'spin', 'comfort'), lean(s.x, 'power', 'control')].filter((x): x is string => x !== null).join(', ');
+  return said ? said.charAt(0).toUpperCase() + said.slice(1) : 'All-round';
+}
+
 export interface RacquetFind {
   play: PlayKey[];
+  /** A spot picked on the court: the closest come first. */
+  court: Spot | null;
   level: Level | null;
   head: Head | null;
   weight: Weight | null;
@@ -70,7 +92,7 @@ export interface StringFind {
   shape: Shape | null;
   value: boolean;
 }
-export const NO_RACQUET_FIND: RacquetFind = { play: [], level: null, head: null, weight: null, pattern: null };
+export const NO_RACQUET_FIND: RacquetFind = { play: [], court: null, level: null, head: null, weight: null, pattern: null };
 export const NO_STRING_FIND: StringFind = { play: [], gauge: null, shape: null, value: false };
 
 export const isEmptyFind = (f: RacquetFind | StringFind): boolean => Object.values(f).every((v) => !v || (Array.isArray(v) && v.length === 0));
@@ -83,8 +105,10 @@ const query = (pairs: Array<[string, string | null]>) => pairs.flatMap(([k, v]) 
 export function parseRacquetFind(q: string): RacquetFind {
   const p = new URLSearchParams(q);
   const pattern = p.get('pattern');
+  const court = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(p.get('court') ?? '');
   return {
     play: many(RACQUET_TRAITS, p.get('play')),
+    court: court ? { x: onCourt(Number(court[1])), y: onCourt(Number(court[2])) } : null,
     level: one(LEVEL_CHOICES, p.get('level')),
     head: one(HEAD_CHOICES, p.get('head')),
     weight: one(WEIGHT_CHOICES, p.get('weight')),
@@ -92,7 +116,7 @@ export function parseRacquetFind(q: string): RacquetFind {
   };
 }
 export const formatRacquetFind = (f: RacquetFind): string =>
-  query([['play', f.play.join(',')], ['level', f.level], ['head', f.head], ['weight', f.weight], ['pattern', f.pattern]]);
+  query([['play', f.play.join(',')], ['court', f.court ? `${f.court.x},${f.court.y}` : null], ['level', f.level], ['head', f.head], ['weight', f.weight], ['pattern', f.pattern]]);
 
 export function parseStringFind(q: string): StringFind {
   const p = new URLSearchParams(q);
@@ -136,7 +160,7 @@ export interface RacquetFound {
 
 /** One hit per line. With traits picked, the highest rated come first; otherwise the newest. */
 export function findRacquets(c: Catalog, profiles: Map<string, Profile>, f: RacquetFind, age: Age): RacquetFound {
-  const rated = f.play.length > 0 || f.level !== null;
+  const rated = f.play.length > 0 || f.level !== null || f.court !== null;
   const fits = (r: Racquet, weight: boolean) =>
     (f.head === null || headOf(r.specs.headSizeSqIn) === f.head)
     && (f.pattern === null || r.specs.stringPattern.join('x') === f.pattern)
@@ -178,7 +202,8 @@ export function findRacquets(c: Catalog, profiles: Map<string, Profile>, f: Racq
     else if (gap && rated && !judged && (f.weight === null || weighed)) out.unrated++;
   }
   const score = (h: RacquetHit) => f.play.reduce((n, k) => n + (h.ratings?.[k] ?? 0), 0);
-  out.hits.sort((a, b) => score(b) - score(a) || b.family.year - a.family.year
+  const away = (h: RacquetHit) => (f.court && h.ratings ? courtGap(spotOf(h.ratings), f.court) : 0);
+  out.hits.sort((a, b) => away(a) - away(b) || score(b) - score(a) || b.family.year - a.family.year
     || a.family.brand.localeCompare(b.family.brand, 'en') || wallName(a.family).localeCompare(wallName(b.family), 'en'));
   return out;
 }
