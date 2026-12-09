@@ -40,9 +40,11 @@ string pattern, and colourway.
 - **Brand logos, wordmarks and string stencils.** The repo is public. Shapes and colourways
   are reproduced; trademarks are not. Model names are used only as labels. Owner's exception
   (2026-12-08): `paint.lettering` sets a racquet's model name up the throat arms, in letterforms
-  drawn in `src/core/lettering.ts` (no font, no maker artwork), as a halftone of small dots on the
-  front of the right arm and the back of the left; optionally a second small word (`small`) and a
-  dotted fade (`fade`) on the other arm. The Pure Aero 2026 frames say "AERO", with "PURE" small. Maker logos and maker
+  drawn in `src/core/lettering.ts` (no font, no maker artwork), laid out as on the frame: the word starts on the
+  shaft and runs up the right arm, its letters taller than the beam is wide (so cropped by its
+  edges), solid at the foot and a halftone of shrinking dots towards the tops; optionally a second
+  small word (`small`) on the shaft and a fade of small squares (`fade`) up the other side. All of
+  it again on the back, turned half round the handle. The Pure Aero 2026 frames say "AERO", with "PURE" small. Maker logos and maker
   names stay out.
 - **Hand-edited meshes.** If a `.glb` cannot be regenerated from its data file, the
   customization and style plans both break.

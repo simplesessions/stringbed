@@ -14,8 +14,8 @@ Rules that are easy to break by accident:
 
 - No brand logos, wordmarks or string stencils in any asset or on the site. One exception, the
   owner's (2026-12-08): a spec may set `paint.lettering` to put its *model* name up the throat arms
-  in our own letterforms (`src/core/lettering.ts`; the Pure Aero 2026 frames say "AERO" in dots,
-  with a small "PURE" on the other arm, added at the owner's word 2026-12-09). Still out: maker
+  in our own letterforms (`src/core/lettering.ts`; the Pure Aero 2026 frames say "AERO" from the
+  shaft up one arm, with a small "PURE" on the shaft, added at the owner's word 2026-12-09). Still out: maker
   logos, maker names, any real typeface or artwork, string stencils. Do not widen this to another
   racquet or another word without the owner asking.
 - Never hand-edit files in `assets/`. They are generated from `racquets/**/*.json` and

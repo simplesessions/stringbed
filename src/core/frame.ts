@@ -64,7 +64,7 @@ const FLAT_BRIDGE_SOFTNESS = 0.012; // metres; smooth-max width
 /** The bridge is a hair smaller than the hoop so it nests inside it where they meet. */
 const BRIDGE_INSET = 0.97;
 /** The shaft is a hair wider than the two arms it holds, so their surfaces never coincide. */
-const SHAFT_CLEARANCE = 0.0002;
+export const SHAFT_CLEARANCE = 0.0002;
 
 const smoothstep = (t: number) => {
   const x = Math.min(1, Math.max(0, t));

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildRacquet } from '../../src/core/build';
 import { hexToLinear } from '../../src/core/color';
 import { computeLayout } from '../../src/core/layout';
-import { DOT_PITCH, LETTER_LIFT, letteringDots } from '../../src/core/lettering';
+import { DOT_PITCH, LETTER_LIFT, letteringOf } from '../../src/core/lettering';
 import { HOOP_RADIAL } from '../../src/core/section';
 import { loadAllSpecs, parseSpec, type RacquetSpec } from '../../src/core/spec';
 
@@ -54,7 +54,7 @@ test('it lies just above the front of the right arm and the back of the left, in
   for (let i = n0; i < pos.count; i++) {
     const p = new THREE.Vector3().fromBufferAttribute(pos, i);
     const n = new THREE.Vector3().fromBufferAttribute(nor, i);
-    expect(p.y).toBeGreaterThan(layout.gripTopY);
+    expect(p.y).toBeGreaterThan(layout.gripTopY + 0.009); // above the collar
     expect(p.y).toBeLessThan(layout.bridgeY + 0.03);
     expect(Math.sign(n.z)).toBe(Math.sign(p.z));
     if (p.z > 0) front++; else back++;
@@ -72,44 +72,52 @@ test('it lies just above the front of the right arm and the back of the left, in
   expect(back).toBe(front);
 });
 
-test('the main word is dots: four letters, filling the arm, smaller towards the tops', () => {
+test('the main word: solid at the foot, a halftone towards the tops, from the shaft up the arm', () => {
   const layout = computeLayout(base, HOOP_RADIAL[base.geometry.beam.profile]);
-  const dots = letteringDots(base, layout);
-  expect(letteringDots(plain, layout)).toEqual([]);
-  expect(dots.length).toBeGreaterThan(450);
-  const from = Math.min(...dots.map((d) => d.s));
-  const to = Math.max(...dots.map((d) => d.s));
+  expect(letteringOf(plain, layout)).toBeNull();
+  const l = letteringOf(base, layout)!;
+  expect(l.main.length).toBeGreaterThan(60);
+  expect(l.dots.length).toBeGreaterThan(150);
+  // It starts on the shaft (below the fork, s < 0) and ends well short of the bridge.
+  const from = Math.min(...l.main.map((x) => x.from));
+  const to = Math.max(...l.main.map((x) => x.to));
+  expect(from).toBeLessThan(-0.03);
   expect(to - from).toBeGreaterThan(0.11);
-  // Dots never overlap: the nearest two are a pitch apart.
-  for (const d of dots) expect(d.r * 2).toBeLessThan(DOT_PITCH * 1.05);
-  // Feet (outer edge, w > 0) are full size, tops (inner, w < 0) smaller.
-  const size = (pick: (d: { w: number }) => boolean) => { const p = dots.filter(pick); return p.reduce((a, d) => a + d.r, 0) / p.length; };
-  expect(size((d) => d.w > 0.003)).toBeGreaterThan(size((d) => d.w < -0.003) * 1.3);
-  // Along the row up the middle, the dots fall into runs with gaps between: letters.
-  const row = dots.filter((d) => Math.abs(d.w) < 1e-9).map((d) => d.s).sort((a, b) => a - b);
-  let gaps = 0;
-  for (let i = 1; i < row.length; i++) if (row[i] - row[i - 1] > DOT_PITCH * 1.5) gaps++;
-  expect(gaps).toBeGreaterThanOrEqual(3);
+  // Solid towards the outer edge (w > 0), dots towards the inner, shrinking as they go in.
+  const mean = (v: number[]) => v.reduce((a, x) => a + x, 0) / v.length;
+  expect(mean(l.main.map((x) => x.w))).toBeGreaterThan(mean(l.dots.map((d) => d.w)) + 0.002);
+  const inner = l.dots.filter((d) => d.s < 0 && d.w < -0.004).map((d) => d.r);
+  const outer = l.dots.filter((d) => d.s < 0 && d.w > -0.003).map((d) => d.r);
+  expect(mean(outer)).toBeGreaterThan(mean(inner) * 1.2);
+  for (const d of l.dots) expect(d.r * 2).toBeLessThan(DOT_PITCH * 1.2);
+  // No piece lies across the step where the arm stands on the shaft.
+  for (const d of [...l.dots, ...l.fade]) expect(Math.abs(d.s)).toBeGreaterThan(d.r);
 });
 
-test('the small word and the fade go on the other arm, and can be left off', () => {
+test('the small word stands on the shaft beside the first letter; the fade is on the other side', () => {
+  const layout = computeLayout(base, HOOP_RADIAL[base.geometry.beam.profile]);
   const count = (s: RacquetSpec) => frameOf(s).getAttribute('position').count;
-  const l = base.paint.lettering!;
-  expect(l.small).toBe('PURE');
-  const with_ = (lettering: typeof l): RacquetSpec => ({ ...base, paint: { ...base.paint, lettering } });
-  const main = count(with_({ text: l.text, color: l.color }));
-  const small = count(with_({ text: l.text, color: l.color, small: 'PURE' }));
-  const all = count(base);
+  const spec = base.paint.lettering!;
+  expect(spec.small).toBe('PURE');
+  const l = letteringOf(base, layout)!;
+  expect(l.small.length).toBeGreaterThan(20);
+  for (const x of l.small) {
+    expect(x.to).toBeLessThan(0); // on the shaft
+    // Clear of the main word: no solid stripe or dot of it within a millimetre.
+    for (const m of l.main) if (Math.abs(m.w - x.w) < 0.001) expect(m.from > x.to + 0.001 || m.to < x.from - 0.001).toBe(true);
+  }
+  const with_ = (lettering: typeof spec): RacquetSpec => ({ ...base, paint: { ...base.paint, lettering } });
+  const main = count(with_({ text: spec.text, color: spec.color }));
+  const small = count(with_({ text: spec.text, color: spec.color, small: 'PURE' }));
   expect(small).toBeGreaterThan(main);
-  expect(all).toBeGreaterThan(small);
-  // Everything beyond the main word is on the left arm in front and the right arm behind.
+  expect(count(base)).toBeGreaterThan(small);
+  // The fade's squares are on the left in front and the right behind.
   const frame = frameOf(base);
   const pos = frame.getAttribute('position');
   const col = frame.getAttribute('color');
-  const n0 = count(plain);
-  const ground = hexToLinear(l.fade!);
+  const ground = hexToLinear(spec.fade!);
   let fadeVerts = 0;
-  for (let i = n0; i < pos.count; i++) {
+  for (let i = count(plain); i < pos.count; i++) {
     if (Math.abs(col.getX(i) - ground[0]) > 1e-4) continue;
     fadeVerts++;
     expect(Math.sign(pos.getX(i))).toBe(-Math.sign(pos.getZ(i)));
