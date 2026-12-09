@@ -14,9 +14,10 @@ Rules that are easy to break by accident:
 
 - No brand logos, wordmarks or string stencils in any asset or on the site. One exception, the
   owner's (2026-12-08): a spec may set `paint.lettering` to put its *model* name up the throat arms
-  in our own letterforms (`src/core/lettering.ts`; the Pure Aero 2026 frames say "AERO"). Still out:
-  maker logos, maker names, any real typeface or artwork, string stencils. Do not widen this to
-  another racquet or another word without the owner asking.
+  in our own letterforms (`src/core/lettering.ts`; the Pure Aero 2026 frames say "AERO" in dots,
+  with a small "PURE" on the other arm, added at the owner's word 2026-12-09). Still out: maker
+  logos, maker names, any real typeface or artwork, string stencils. Do not widen this to another
+  racquet or another word without the owner asking.
 - Never hand-edit files in `assets/`. They are generated from `racquets/**/*.json` and
   `strings/**/*.json` (and the spool, from `src/core/spool.ts`).
 - Part names and the coordinate convention in the design doc are a public contract.
@@ -29,7 +30,8 @@ Rules that are easy to break by accident:
   intricate detail" rule; the Pure Aero 2026 family is the first): every grommet, the bumper's
   channel, round strings, a wound grip (`src/core/detail.ts`, `trim-fine.ts`, `handle.ts`; design
   doc, "Fine detail"). Same part names, same length (measured over the bumper, so the frame's tip is
-  1.2 mm lower), own budget (30,000 triangles, 150 KB). Standard models must stay byte-identical:
+  1.2 mm lower), own budget (35,000 triangles, 200 KB:
+  the owner raised it from 150 KB on 2026-12-09 for the dotted lettering; standard models keep 150 KB). Standard models must stay byte-identical:
   `tests/core/fine.test.ts`.
 - Design the gallery with the Impeccable skill (`.claude/skills/impeccable`). Its launcher
   downloads a binary; it has not been run here yet (see the design doc's open items).

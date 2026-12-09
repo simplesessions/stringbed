@@ -40,8 +40,9 @@ string pattern, and colourway.
 - **Brand logos, wordmarks and string stencils.** The repo is public. Shapes and colourways
   are reproduced; trademarks are not. Model names are used only as labels. Owner's exception
   (2026-12-08): `paint.lettering` sets a racquet's model name up the throat arms, in letterforms
-  drawn in `src/core/lettering.ts` (no font, no maker artwork), as fine stripes on the front of the
-  right arm and the back of the left; the Pure Aero 2026 frames say "AERO". Maker logos and maker
+  drawn in `src/core/lettering.ts` (no font, no maker artwork), as a halftone of small dots on the
+  front of the right arm and the back of the left; optionally a second small word (`small`) and a
+  dotted fade (`fade`) on the other arm. The Pure Aero 2026 frames say "AERO", with "PURE" small. Maker logos and maker
   names stay out.
 - **Hand-edited meshes.** If a `.glb` cannot be regenerated from its data file, the
   customization and style plans both break.
@@ -62,8 +63,9 @@ string pattern, and colourway.
 - The gallery is designed with the Impeccable skill (installed at
   `.claude/skills/impeccable`).
 - Per-racquet budget: at most 15,000 triangles and 150 KB per `.glb`. No textures in v1. (v1.0.0 files are meshopt-compressed, about 35 KB each; the 150 KB cap now guards the compressed size.)
-- A fine model's budget is 30,000 triangles, under the same 150 KB cap (they come to about
-  21,000 triangles and 125 KB).
+- A fine model's budget is 35,000 triangles and 200 KB (the owner raised it from 30,000 and
+  150 KB on 2026-12-09, to make room for dotted lettering; the Pure Aero 2026 files come to about
+  27,000 triangles and 180 KB). Standard models keep 15,000 and 150 KB.
 - Generation is deterministic: the same data file always produces a byte-identical `.glb`.
 
 ## Approaches considered

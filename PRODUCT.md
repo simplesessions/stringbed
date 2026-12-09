@@ -90,7 +90,7 @@ can be swapped or restyled later.
 - No brand logos, wordmarks or string stencils anywhere, in assets or on the site. Brand,
   model and string names appear only as plain text labels. The one exception is in the models: a
   racquet may carry its model name on the throat in the project's own lettering (the Pure Aero 2026
-  frames say "AERO"); never a maker's logo or name.
+  frames say "AERO", and "PURE" small on the other arm); never a maker's logo or name.
 - The footer carries the README's trademark line verbatim and a link to the repo
   (`https://github.com/simplesessions/stringbed`).
 - The owner chose Impeccable for the gallery's design; its guidance wins over generic

@@ -206,4 +206,4 @@ MIT, see `LICENSE`.
 Racquet, string and brand names are trademarks of their owners and are used here only to identify
 the models. This project is not affiliated with or endorsed by any manufacturer. Assets
 contain no maker logos, maker names or string stencils. The Pure Aero 2026 models carry their model
-name ("AERO") on the throat in the project's own lettering, not the maker's artwork.
+name ("PURE AERO") on the throat in the project's own lettering, not the maker's artwork.

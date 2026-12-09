@@ -28,11 +28,12 @@ the trim: the head is a darker blue-grey from the tip down to about 3 o'clock; t
 grommet strips and the collar are black; the grommets in the bumper's piece (every main's top and the
 top few crosses, and the strip seen in the bumper's channel) and the six centre mains' holes on the
 bridge are neon yellow. The big "AERO" up the throat arm is now on the model (owner's exception to the no-wordmarks rule,
-2026-12-08: `paint.lettering`, in our own letterforms and as fine stripes, not the printed dots, which do not fit the
-150 KB cap; the word fills the arm on a dark navy panel, its feet over the beam's outer edge, as
+2026-12-08: `paint.lettering`, in our own letterforms, as dots like the print since 2026-12-09, when the owner raised
+the fine models' cap to 200 KB; the word fills the arm on a dark navy panel, its feet over the beam's outer edge, as
 in photos BPAR26-2 and -4;
 one arm on each face, which the butt-end photo (-4) bears out: lettering shows on both outer edges; not on the Carlitos Juniors, whose
-own graphics were not checked). Still left out: the maker's logo and name, the small "PURE", the printed spec list inside the
+own graphics were not checked). The small "PURE" and the square-dot fade up from the shaft on the other arm were added 2026-12-09 (owner's word; positions by eye from
+BPAR26-2). Still left out: the maker's logo and name, the printed spec list inside the
 hoop, the dot texture on the upper head, and two small yellow ticks on the bridge's face.
 
 **Generations.** A new generation is a new frame: its own spec file (a frame family), with its

@@ -119,7 +119,14 @@ export interface RacquetSpec {
      * exception to the no-wordmarks rule: a model name only (never a maker's name or logo), in our
      * own letterforms, and only the letters that module draws.
      */
-    lettering?: { text: string; color: HexColor };
+    lettering?: {
+      text: string;
+      color: HexColor;
+      /** A second, small word on the other arm (the "PURE" of a Pure Aero). */
+      small?: string;
+      /** A dotted fade of this colour up the other arm from the shaft. */
+      fade?: HexColor;
+    };
   };
   parts: {
     grip: { color: HexColor };
@@ -199,7 +206,12 @@ const paintSchema = z
       .strict()
       .optional(),
     lettering: z
-      .object({ text: z.string().regex(/^[AERO]{1,6}$/, 'lettering is drawn for the letters A, E, R and O only'), color: hex })
+      .object({
+        text: z.string().regex(/^[AEOPRU]{1,6}$/, 'lettering is drawn for the letters A, E, O, P, R and U only'),
+        color: hex,
+        small: z.string().regex(/^[AEOPRU]{1,6}$/, 'lettering is drawn for the letters A, E, O, P, R and U only').optional(),
+        fade: hex.optional(),
+      })
       .strict()
       .optional(),
   })

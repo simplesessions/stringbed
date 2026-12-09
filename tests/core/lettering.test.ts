@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildRacquet } from '../../src/core/build';
 import { hexToLinear } from '../../src/core/color';
 import { computeLayout } from '../../src/core/layout';
-import { LETTER_LIFT, letteringStripes } from '../../src/core/lettering';
+import { DOT_PITCH, LETTER_LIFT, letteringDots } from '../../src/core/lettering';
 import { HOOP_RADIAL } from '../../src/core/section';
 import { loadAllSpecs, parseSpec, type RacquetSpec } from '../../src/core/spec';
 
@@ -48,6 +48,7 @@ test('it lies just above the front of the right arm and the back of the left, in
   const mesh = new THREE.Mesh(bare, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
   const ray = new THREE.Raycaster();
   const want = hexToLinear(base.paint.lettering!.color);
+  const ground = hexToLinear(base.paint.lettering!.fade!);
   const layout = computeLayout(base, HOOP_RADIAL[base.geometry.beam.profile]);
   let front = 0, back = 0;
   for (let i = n0; i < pos.count; i++) {
@@ -55,10 +56,10 @@ test('it lies just above the front of the right arm and the back of the left, in
     const n = new THREE.Vector3().fromBufferAttribute(nor, i);
     expect(p.y).toBeGreaterThan(layout.gripTopY);
     expect(p.y).toBeLessThan(layout.bridgeY + 0.03);
-    expect(Math.sign(p.x)).toBe(Math.sign(p.z)); // right arm in front, left arm behind
     expect(Math.sign(n.z)).toBe(Math.sign(p.z));
     if (p.z > 0) front++; else back++;
-    for (let k = 0; k < 3; k++) expect(col.getComponent(i, k)).toBeCloseTo(want[k], 5);
+    const yellow = Math.abs(col.getX(i) - want[0]) < 1e-4;
+    if (!yellow) for (let k = 0; k < 3; k++) expect(col.getComponent(i, k)).toBeCloseTo(ground[k], 5);
     if ((i - n0) % 7 === 0) {
       ray.set(p.clone().addScaledVector(n, 0.002), n.clone().negate());
       const hit = ray.intersectObject(mesh)[0];
@@ -71,30 +72,55 @@ test('it lies just above the front of the right arm and the back of the left, in
   expect(back).toBe(front);
 });
 
-test('four letters, spaced apart, inside the arm', () => {
+test('the main word is dots: four letters, filling the arm, smaller towards the tops', () => {
   const layout = computeLayout(base, HOOP_RADIAL[base.geometry.beam.profile]);
-  const stripes = letteringStripes(base, layout);
-  expect(letteringStripes(plain, layout)).toEqual([]);
-  const from = Math.min(...stripes.map((s) => s.from));
-  const to = Math.max(...stripes.map((s) => s.to));
-  // The letters lean, so a gap shows on one row: take the row through the middle of the letters.
-  const mid = stripes.filter((s) => Math.abs(s.w) < 0.0004).sort((a, b) => a.from - b.from);
+  const dots = letteringDots(base, layout);
+  expect(letteringDots(plain, layout)).toEqual([]);
+  expect(dots.length).toBeGreaterThan(450);
+  const from = Math.min(...dots.map((d) => d.s));
+  const to = Math.max(...dots.map((d) => d.s));
+  expect(to - from).toBeGreaterThan(0.11);
+  // Dots never overlap: the nearest two are a pitch apart.
+  for (const d of dots) expect(d.r * 2).toBeLessThan(DOT_PITCH * 1.05);
+  // Feet (outer edge, w > 0) are full size, tops (inner, w < 0) smaller.
+  const size = (pick: (d: { w: number }) => boolean) => { const p = dots.filter(pick); return p.reduce((a, d) => a + d.r, 0) / p.length; };
+  expect(size((d) => d.w > 0.003)).toBeGreaterThan(size((d) => d.w < -0.003) * 1.3);
+  // Along the row up the middle, the dots fall into runs with gaps between: letters.
+  const row = dots.filter((d) => Math.abs(d.w) < 1e-9).map((d) => d.s).sort((a, b) => a - b);
   let gaps = 0;
-  for (let i = 1; i < mid.length; i++) if (mid[i].from - mid[i - 1].to > 0.003 && isBetweenLetters(mid[i - 1].to, mid[i].from)) gaps++;
-  function isBetweenLetters(a: number, b: number) {
-    const advance = (to - from) / 4;
-    const k = Math.round(((a + b) / 2 - from) / advance);
-    return Math.abs((a + b) / 2 - from - k * advance) < advance * 0.2;
+  for (let i = 1; i < row.length; i++) if (row[i] - row[i - 1] > DOT_PITCH * 1.5) gaps++;
+  expect(gaps).toBeGreaterThanOrEqual(3);
+});
+
+test('the small word and the fade go on the other arm, and can be left off', () => {
+  const count = (s: RacquetSpec) => frameOf(s).getAttribute('position').count;
+  const l = base.paint.lettering!;
+  expect(l.small).toBe('PURE');
+  const with_ = (lettering: typeof l): RacquetSpec => ({ ...base, paint: { ...base.paint, lettering } });
+  const main = count(with_({ text: l.text, color: l.color }));
+  const small = count(with_({ text: l.text, color: l.color, small: 'PURE' }));
+  const all = count(base);
+  expect(small).toBeGreaterThan(main);
+  expect(all).toBeGreaterThan(small);
+  // Everything beyond the main word is on the left arm in front and the right arm behind.
+  const frame = frameOf(base);
+  const pos = frame.getAttribute('position');
+  const col = frame.getAttribute('color');
+  const n0 = count(plain);
+  const ground = hexToLinear(l.fade!);
+  let fadeVerts = 0;
+  for (let i = n0; i < pos.count; i++) {
+    if (Math.abs(col.getX(i) - ground[0]) > 1e-4) continue;
+    fadeVerts++;
+    expect(Math.sign(pos.getX(i))).toBe(-Math.sign(pos.getZ(i)));
   }
-  expect(gaps).toBe(3);
-  expect(to - from).toBeGreaterThan(0.09);
-  for (const s of stripes) expect(Math.abs(s.w) + s.half).toBeLessThan(0.012);
+  expect(fadeVerts).toBeGreaterThan(400);
 });
 
 test('only the letters that are drawn can be asked for, and standard models take it too', () => {
   const raw = rawOf(base);
-  raw.paint.lettering = { text: 'PURE', color: '#d2f53a' };
-  expect(() => parseSpec(raw, 'x.json')).toThrow(/A, E, R and O/);
+  raw.paint.lettering = { text: 'SPEED', color: '#d2f53a' };
+  expect(() => parseSpec(raw, 'x.json')).toThrow(/A, E, O, P, R and U/);
   raw.paint.lettering = { text: 'AERO', color: '#d2f53a' };
   delete raw.geometry.detail;
   const standard = parseSpec(raw, 'x.json');

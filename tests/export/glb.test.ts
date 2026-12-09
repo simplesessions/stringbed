@@ -34,12 +34,12 @@ test('GLB is deterministic and under 60 KB', async () => {
   expect(a.byteLength).toBeLessThanOrEqual(60 * 1024);
 });
 
-test('a fine model is deterministic too, and under the 150 KB cap', async () => {
+test('a fine model is deterministic too, and under its 200 KB cap', async () => {
   const a = await realistic.render(buildRacquet(fine));
   const b = await realistic.render(buildRacquet(fine));
   expect(Buffer.from(a).equals(Buffer.from(b))).toBe(true);
   expect(a.byteLength).toBeGreaterThan(60 * 1024);
-  expect(a.byteLength).toBeLessThanOrEqual(150 * 1024);
+  expect(a.byteLength).toBeLessThanOrEqual(200 * 1024);
 });
 
 test('materialFor is asked once per part, even when parts share one surface', async () => {

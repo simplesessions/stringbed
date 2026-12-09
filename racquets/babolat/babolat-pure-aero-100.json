@@ -93,7 +93,9 @@
     ],
     "lettering": {
       "text": "AERO",
-      "color": "#d2f53a"
+      "color": "#d2f53a",
+      "small": "PURE",
+      "fade": "#2b3a45"
     }
   },
   "parts": {
@@ -203,7 +205,9 @@
         ],
         "lettering": {
           "text": "AERO",
-          "color": "#d2f53a"
+          "color": "#d2f53a",
+          "small": "PURE",
+          "fade": "#2b3a45"
         }
       },
       "sources": [
