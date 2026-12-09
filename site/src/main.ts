@@ -52,9 +52,10 @@ import { aisleView } from './aisle-view';
 import { finder, foundHead, foundNone, type Finder } from './find-view';
 import {
   HEAD_CHOICES, LEVEL_CHOICES, NO_RACQUET_FIND, RACQUET_TRAITS, WEIGHT_CHOICES, findRacquets, formatRacquetFind,
-  isEmptyFind, orderNote, parseRacquetFind, patternChoices, type RacquetFind, type RacquetHit,
+  isEmptyFind, orderNote, parseRacquetFind, patternChoices, spotOf, spotWords, type RacquetFind, type RacquetHit, type Spot,
 } from './find';
 import { topRatings } from './ratings-view';
+import { compareOn, type Row } from './compare';
 import { el, faultPage, icon, silhouette } from './dom';
 import { fetchModelBytes } from './prefetch';
 import { RATING_KEYS, RATING_LABEL, loadProfiles, type Profile } from './profiles';
@@ -184,6 +185,7 @@ async function boot() {
   a.brand = first.kind === 'brand' ? brandNamed(first.slug, brandsOf(a)) : null;
   if (first.kind === 'find') a.find = parseRacquetFind(first.query);
   buildHeader(a);
+  wallCompare(a);
   if (isStringsRoute(first)) rooms(a).route(first);
   else {
     enterRoom('racquets');
@@ -198,6 +200,64 @@ async function boot() {
   ready = true;
   no3D = !a.gl ? 'code' : !a.thumbs ? 'webgl' : null;
   route();
+}
+
+// ---------- holding one racquet up against another ----------
+
+/** Drag one racquet on the wall onto another (or hold one, then tap another) to see the two side by side. */
+function wallCompare(a: App) {
+  const byId = new Map(a.catalog.racquets.map((r) => [r.id, r] as const));
+  const drawnOf = (id: string) => {
+    const on = wall.querySelector<HTMLElement>(`[data-racquet="${CSS.escape(id)}"]`);
+    const canvas = on?.querySelector<HTMLCanvasElement>('.slot:not(.is-out) .bay-canvas, .bay-stage .bay-canvas');
+    const shown = canvas?.closest<HTMLElement>('[data-state]')?.dataset.state;
+    return canvas && (shown === 'ready' || shown === undefined) ? canvas : null;
+  };
+  const dash = '–';
+  compareOn(wall, {
+    sides(x, y) {
+      const l = byId.get(x);
+      const r = byId.get(y);
+      if (!l || !r) return null;
+      const side = (q: Racquet) => ({
+        name: wallName(q), meta: `${q.brand} · ${generationLabel(q)}`, href: routeFor(q.id), swatch: q.swatch,
+        drawn: drawnOf(q.id), flat: silhouette(q.specs.headSizeSqIn),
+      });
+      return [side(l), side(r)];
+    },
+    rows(x, y, later) {
+      const l = byId.get(x)!;
+      const r = byId.get(y)!;
+      const both = (label: string, of: (q: Racquet) => string | null): Row[] => {
+        const [lv, rv] = [of(l), of(r)];
+        return lv === null && rv === null ? [] : [{ label, left: lv ?? dash, right: rv ?? dash }];
+      };
+      const n = (v: number | undefined, unit: string) => (v ? `${formatCount(v)} ${unit}` : null);
+      const rows = [
+        ...both('Head size', (q) => formatHeadSize(q.specs.headSizeSqIn).primary),
+        ...both('Length', (q) => formatLength(q.specs.lengthIn).primary),
+        ...both('String pattern', (q) => formatPattern(q.specs.stringPattern)),
+        ...both('Beam', (q) => formatBeam(q.specs.beamMm)),
+        ...both('Weight, unstrung', (q) => n(q.specs.unstrungWeightG, 'g')),
+        ...both('Balance, unstrung', (q) => n(q.specs.balanceMm, 'mm')),
+        ...both('Swingweight', (q) => (q.specs.swingweight ? String(q.specs.swingweight) : null)),
+        ...both('Stiffness', (q) => (q.specs.stiffnessRa ? `${q.specs.stiffnessRa} RA` : null)),
+      ];
+      // The ratings describe a family's adult frame: a junior size goes without.
+      const ratingsOf = (profiles: Map<string, Profile>, q: Racquet) => (isJunior(q) ? null : profiles.get(q.variantOf ?? q.id)?.ratings ?? null);
+      void loadProfiles().then((profiles) => {
+        const [lr, rr] = [ratingsOf(profiles, l), ratingsOf(profiles, r)];
+        if (!lr && !rr) return;
+        later(RATING_KEYS.map((k) => ({ label: RATING_LABEL[k], left: lr ? `${lr[k]} / 5` : dash, right: rr ? `${rr[k]} / 5` : dash })));
+      }, () => {}); // the specs stand alone
+      return rows;
+    },
+    say: (text) => (announce.textContent = text),
+    nameOf: (id) => {
+      const q = byId.get(id);
+      return q ? `${q.brand} ${wallName(q)}` : id;
+    },
+  });
 }
 
 function catalogFailed(err: unknown) {
@@ -478,6 +538,7 @@ function homeFloor(a: App): Node[] {
     ],
     empty: NO_RACQUET_FIND,
     format: formatRacquetFind,
+    court: () => courtMarks(a),
     change(f) {
       history.replaceState(null, '', findRoute(formatRacquetFind(f)));
       a.lastOpened = null;
@@ -488,6 +549,24 @@ function homeFloor(a: App): Node[] {
     results: (f) => (isEmptyFind(f) ? [aisleList(a)] : racquetResults(a, f)),
   }, a.find);
   return [el('h1', { class: 'sr-only' }, 'Racquets'), ...a.finder.nodes];
+}
+
+/** Where the rated lines stand on the court: one mark per line, its newest rated generation. */
+function courtMarks(a: App): Spot[] {
+  if (!a.profiles) {
+    void loadProfiles().then((profiles) => {
+      a.profiles = profiles;
+      a.finder?.refresh();
+    }, () => {}); // the court works without its marks
+    return [];
+  }
+  const profiles = a.profiles;
+  const lines = new Map<string, Spot>();
+  for (const r of [...a.catalog.racquets].sort((x, y) => y.year - x.year)) {
+    const p = profiles.get(r.id);
+    if (p && !lines.has(r.lineage)) lines.set(r.lineage, spotOf(p.ratings));
+  }
+  return [...lines.values()];
 }
 
 /** Say what the filter found, once it is on the wall. */
@@ -522,10 +601,11 @@ function racquetResults(a: App, f: RacquetFind): Node[] {
   const notes = [
     unrated ? `${lines(unrated)} with no ratings yet ${unrated === 1 ? 'is' : 'are'} left out.` : null,
     noWeight ? `${lines(noWeight)} with no listed weight ${noWeight === 1 ? 'is' : 'are'} left out.` : null,
+    hits.length > 1 ? COMPARE_TIP() : null,
   ];
   const head = foundHead(
     hits.length ? `${lines(hits.length)} ${hits.length === 1 ? 'matches' : 'match'}` : 'No racquets match',
-    hits.length ? orderNote(RACQUET_TRAITS, f.play, 'Newest first.') : '',
+    hits.length ? (f.court ? `Closest to “${spotWords(f.court).toLowerCase()}” first.` : orderNote(RACQUET_TRAITS, f.play, 'Newest first.')) : '',
     notes,
   );
   if (!hits.length) {
@@ -540,6 +620,11 @@ function racquetResults(a: App, f: RacquetFind): Node[] {
   return [head, list];
 }
 
+/** How to hold one racquet up against another, in the words of the pointer in hand. */
+const COMPARE_TIP = () => matchMedia('(pointer: coarse)').matches
+  ? 'Press and hold a racquet, then tap another, to compare the two.'
+  : 'Drag a racquet onto another, or press C on each, to compare the two.';
+
 /** A match: the first size that fits stands for its line, with why it is here. */
 function racquetBay(a: App, h: RacquetHit, f: RacquetFind): HTMLElement {
   const r = h.matching[0];
@@ -551,7 +636,7 @@ function racquetBay(a: App, h: RacquetHit, f: RacquetFind): HTMLElement {
     : `Matches: ${h.matching.map((m) => m.variantLabel ?? wallName(m)).join(', ')}`;
   const canvas = el('canvas', { class: 'bay-canvas', 'aria-hidden': 'true' });
   const stage = el('span', { class: 'bay-stage' }, silhouette(s.headSizeSqIn), canvas);
-  const link = el('a', { class: 'bay-link', href: routeFor(r.id) },
+  const link = el('a', { class: 'bay-link', href: routeFor(r.id), 'data-racquet': r.id, draggable: 'false' },
     stage,
     el('span', { class: 'tag' },
       el('span', { class: 'tag-model' }, wallName(h.family)),
@@ -643,7 +728,7 @@ function shelf(a: App, sh: Shelf): HTMLElement {
     : el('span', { class: 'gen-only' }, generationShort(family));
 
   const initial = members.find((r) => r.id === a.shelfPick.get(family.id)) ?? members[0];
-  const stageLink = el('a', { class: 'shelf-stage', href: routeFor(initial.id), 'data-family': family.id });
+  const stageLink = el('a', { class: 'shelf-stage', href: routeFor(initial.id), 'data-family': family.id, draggable: 'false' });
   const slotHost = el('span', { class: 'shelf-slots' });
   const title = el('span', { class: 'shelf-title' });
   const readout = el('dl', { class: 'readout' });
@@ -680,6 +765,7 @@ function shelf(a: App, sh: Shelf): HTMLElement {
     slot.classList.toggle('is-first', how === 'first');
     thumbnail(a, r, slot, canvas, stageLink);
     stageLink.href = routeFor(r.id);
+    stageLink.dataset.racquet = r.id;
     stageLink.style.setProperty('--swatch', r.swatch);
     stageLink.setAttribute('aria-label', `${wallName(r)}, open the 3D view`);
     title.replaceChildren(el('span', { class: 'shelf-title-name' }, wallName(r)), el('span', { class: 'shelf-title-meta' }, generationLabel(r)));
@@ -1552,7 +1638,10 @@ function sheet(a: App, family: Racquet, base: Racquet, r: Racquet, colourway: st
     const p = profiles.get(family.id);
     if (!p || !profileSlot.isConnected) return;
     lineup?.setNotes(p.variantNotes ?? {});
-    profileSlot.append(profileOf(a, profiles, family)!);
+    const spot = spotOf(p.ratings);
+    profileSlot.append(profileOf(a, profiles, family)!,
+      el('p', { class: 'more-like' }, el('a', { href: findRoute(formatRacquetFind({ ...NO_RACQUET_FIND, court: spot })) }, 'More that play like this'),
+        ` · ${spotWords(spot).toLowerCase()}, on the court`));
   }, () => {}); // the page goes without its write-up; the next one tries again
 
   // The page is the family's: its name and write-up stay put, and the line-up says which version is on show.
