@@ -66,9 +66,12 @@ const BENCH_BEAT_MS = 2300;
 const TURN = 0.24;
 const DRAW_FROM = 0.2;
 const DRAW_FOR = 0.5;
-const PULL_FROM = 0.72;
-const PULL_FOR = 0.18;
-const CLAMP_AT = 0.93;
+const PULL_FROM = 0.66;
+const PULL_FOR = 0.16;
+const CLAMP_AT = 0.85;
+/** Once the clamp holds, the tension head lets go and runs back (the bar is raised) for the next string. */
+const RELEASE_FROM = 0.89;
+const RELEASE_FOR = 0.1;
 /** The handle swings clear of the tension head when a main is pulled at the throat. */
 const HANDLE_CLEAR = 0.24;
 
@@ -286,7 +289,7 @@ export class GuideScene implements Overlay {
       const d = this.hits(new Vector3(0, y, c.z), new Vector3(sx, 0, 0), 0.4);
       return new Vector3(sx * ((d[d.length - 1] ?? 0.13) + 0.001), y, c.z);
     }));
-    this.machine = new Machine({ centre: c, z: c.z, head: innerAt(new Vector3(0, 1, 0)), throat: innerAt(new Vector3(0, -1, 0)), sides }, kind.tensioner);
+    this.machine = new Machine({ centre: c, z: c.z, head: innerAt(new Vector3(0, 1, 0)), throat: innerAt(new Vector3(0, -1, 0)), sides }, kind.tensioner, kind.clamps);
     this.node.add(this.machine.table);
     this.pose(this.angle(null));
   }
@@ -343,8 +346,9 @@ export class GuideScene implements Overlay {
       // A flying clamp holds its string to the one next in: the main nearer the centre, the cross above.
       const mid = (lines.length - 1) / 2;
       const next = e.axis === 'mains' ? (e.index === Math.floor(mid) && lines.length % 2 === 0 ? e.index + 1 : e.index + (e.index > mid ? -1 : 1)) : e.index + 1;
-      const beside = lines[next] ? this.inside({ ...e, index: next }) : null;
       const at = this.inside(e);
+      // With no string beside it (the top cross), a flying clamp closes on an offcut in its other slot.
+      const beside = lines[next] ? this.inside({ ...e, index: next }) : this.machineKind.clamps === 'flying' ? at.clone().add(e.axis === 'mains' ? new Vector3(0.011, 0, 0) : new Vector3(0, 0.011, 0)) : null;
       if (beside) (e.axis === 'mains' ? beside.setY(at.y) : beside.setX(at.x));
       g.add(this.machine.clamp(this.machineKind.clamps, at, e.axis === 'mains' ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0), this.bedOf(e.axis).z, beside));
     }
@@ -562,7 +566,7 @@ export class GuideScene implements Overlay {
     // On the machine the string runs from its hole to the tension head.
     const pulled = this.machine && tensionEnd(b);
     if (pulled && this.machine) {
-      const grip = this.fromRoom(this.machine.grip.add(new Vector3(0.02, 0, 0)), turn.to);
+      const grip = this.fromRoom(this.machine.tail, turn.to);
       const curve = new CatmullRomCurve3([this.endPoint(pulled), this.holeOutside(pulled), grip]);
       const g = new TubeGeometry(curve, 16, this.radius(pulled.axis), 6, false);
       shown.grip = this.put(new Mesh(g, this.accent), g, undefined, true);
@@ -847,9 +851,9 @@ export class GuideScene implements Overlay {
       if (by > Math.PI) by -= Math.PI * 2;
       if (by < -Math.PI) by += Math.PI * 2;
       this.pose(at.turn.from + by * MathUtils.smootherstep(part / TURN, 0, 1));
-      const pull = at.grip ? MathUtils.smoothstep((part - PULL_FROM) / PULL_FOR, 0, 1) : 0;
+      const pull = at.grip ? MathUtils.smoothstep((part - PULL_FROM) / PULL_FOR, 0, 1) - MathUtils.smoothstep((part - RELEASE_FROM) / RELEASE_FOR, 0, 1) : 0;
       this.machine.pull(pull);
-      if (at.grip) at.grip.visible = part >= PULL_FROM - 0.04;
+      if (at.grip) at.grip.visible = part >= PULL_FROM - 0.04 && part < RELEASE_FROM;
     }
     if (index !== this.beat) {
       this.beat = index;

@@ -1,3 +1,4 @@
+import { trimAllowance } from './detail';
 import { headOutline } from './outline';
 import type { RacquetSpec } from './spec';
 import { inToM } from './units';
@@ -7,7 +8,7 @@ export interface Layout {
   gripTopY: number; // top of the grip; u = 0
   bridgeY: number; // lowest point of the inner hoop
   headCenterY: number; // centre of the outline
-  tipY: number; // outer tip of the frame; equals totalLength
+  tipY: number; // outer tip of the frame: totalLength, less the bumper's thickness on a fine model
 }
 
 const STANDARD_LENGTH_IN = 27;
@@ -31,7 +32,7 @@ export function computeLayout(spec: RacquetSpec, hoopRadial: number): Layout {
   const loop = headOutline(shape, headSizeSqIn, aspect, 256);
   const innerHalfLength = Math.max(...loop.map((p) => p.y));
 
-  const tipY = totalLength;
+  const tipY = totalLength - trimAllowance(spec);
   const headCenterY = tipY - hoopRadial - innerHalfLength;
   return {
     totalLength,

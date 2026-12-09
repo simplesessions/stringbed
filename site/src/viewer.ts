@@ -517,7 +517,10 @@ export class Viewer {
   private takeOver() {
     this.controls.autoRotate = false;
     this.glide = null;
+    this.onTakeOver?.();
   }
+  /** Told when the visitor takes hold of the view (drag, wheel, pinch or the view keys). */
+  onTakeOver: (() => void) | null = null;
 
   /** Double click: move in on the spot under the pointer; on empty wall, back to the whole racquet. */
   private approach(e: MouseEvent) {

@@ -3,7 +3,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as THREE from 'three';
 import { buildRacquet, triangleCount, type RacquetModel } from '../../src/core/build';
+import { isFine } from '../../src/core/detail';
 import { headOutline } from '../../src/core/outline';
+import { FINE_MAX_TRIANGLES, MAX_TRIANGLES } from '../../scripts/generate';
 import { makeSpec } from '../fixtures';
 import { loadAllSpecs, type RacquetSpec } from '../../src/core/spec';
 import { inToM } from '../../src/core/units';
@@ -19,7 +21,7 @@ function unionBox(m: RacquetModel): THREE.Box3 {
 test.each(specs)('$id builds within budget', (spec) => {
   const m = buildRacquet(spec);
   expect(m.parts.map((p) => p.name)).toEqual(['frame', 'bumper', 'grommets', 'strings_mains', 'strings_crosses', 'grip', 'collar', 'butt_cap']);
-  expect(triangleCount(m)).toBeLessThanOrEqual(15000);
+  expect(triangleCount(m)).toBeLessThanOrEqual(isFine(spec) ? FINE_MAX_TRIANGLES : MAX_TRIANGLES);
   const box = unionBox(m);
   expect(box.min.y).toBeCloseTo(0, 4);
   expect(box.max.y).toBeCloseTo(inToM(spec.specs.lengthIn), 3);

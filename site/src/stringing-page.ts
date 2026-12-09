@@ -127,6 +127,11 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   let timer = 0;
   let left = false;
   let framed = '';
+  /**
+   * The visitor has moved the camera themselves: the guide keeps playing but leaves the camera
+   * where they put it, until they hand it back with the button that shows meanwhile.
+   */
+  let free = false;
   let eye: Eye = 'stringer';
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const back = routeFor(base.id, colourway);
@@ -339,10 +344,28 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     eye = eye === 'stringer' ? 'above' : 'stringer';
     if (scene) scene.eye = eye;
     eyeSaid();
-    framed = '';
+    handBack();
     reframe();
   });
-  const sights = el('div', { class: 'guide-sights' }, el('div', { class: 'guide-segs', role: 'group', 'aria-label': 'What the picture shows' }, wallButton, machineButton), eyeButton);
+  const cameraButton = el('button', { class: 'guide-seg guide-eye guide-handback', type: 'button', hidden: true }, 'Follow the guide');
+  cameraButton.title = 'You moved the camera, so the guide has stopped moving it. Press to let it follow the steps again.';
+  cameraButton.addEventListener('click', () => {
+    handBack();
+    reframe();
+  });
+  /** The guide moves the camera again (from the next time it frames a step). */
+  function handBack() {
+    free = false;
+    cameraButton.hidden = true;
+    framed = '';
+  }
+  if (viewer) {
+    viewer.onTakeOver = () => {
+      free = true;
+      cameraButton.hidden = false;
+    };
+  }
+  const sights = el('div', { class: 'guide-sights' }, el('div', { class: 'guide-segs', role: 'group', 'aria-label': 'What the picture shows' }, wallButton, machineButton), eyeButton, cameraButton);
 
   const panel = el('aside', { class: 'guide-panel', 'aria-label': 'Steps' }, top, modes, phases, body, nav);
   const view = el('div', { class: 'guide-view' }, stage.node, viewer ? sights : null);
@@ -498,6 +521,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     machineButton.setAttribute('aria-pressed', String(on));
     eyeSaid();
     restep();
+    handBack(); // the racquet moves to or from the machine: the camera goes with it
     stand();
     render(false);
     readdress();
@@ -535,7 +559,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   // ---------- drawing ----------
 
   function frame(v: View, index: number) {
-    if (!scene || !viewer) return;
+    if (!scene || !viewer || free) return;
     const said = JSON.stringify([v, onMachine ? index : 0, onMachine, eye]);
     if (said === framed) return;
     framed = said;
@@ -823,6 +847,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     read,
     leave() {
       left = true;
+      if (viewer) viewer.onTakeOver = null;
       pause();
       sleep();
       knot?.stop();

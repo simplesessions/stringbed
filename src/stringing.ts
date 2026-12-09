@@ -179,11 +179,11 @@ export const STOCK_MACHINE: Machine = { tensioner: 'crank', clamps: 'fixed' };
 export const PULL_HOW: Record<Tensioner, { verb: string; says: string }> = {
   'drop-weight': {
     verb: 'lower the bar until it rests level',
-    says: 'Drop weight: lay the string in the gripper and let the bar down; never push it down or hold it up. The string is at tension when the bar floats level. If it stops well above or below level, raise it, load the gripper again with a little more or less slack, and let it down again. Clamp while the bar is still pulling, then raise it.',
+    says: 'Drop weight: with the bar raised, take the string round the drum and into the gripper, then let the bar down; never push it down or hold it up. The string is at tension when the bar floats level. If it stops well above or below level, raise it, load the gripper again with a little more or less slack, and let it down again. Clamp while the bar is still pulling, then raise it.',
   },
   crank: {
     verb: 'turn the crank until it locks',
-    says: 'Crank: lay the string in the gripper and turn the crank steadily until it locks out. A lockout stops pulling the moment it locks and the string goes on stretching, so clamp straight away.',
+    says: 'Crank: lay the string in the gripper and turn the crank steadily until it locks out. A lockout stops pulling the moment it locks and the string goes on stretching, so clamp straight away, then wind the crank back to free the string.',
   },
   electronic: {
     verb: 'press pull and let it settle',
@@ -590,6 +590,8 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     : `Pull it ${tensionTo(p)}.`;
   const clamped = (e: EndRef, beside: string | null) => flying && beside
     ? `Clamp it to ${beside} with a flying clamp, close to the frame at the ${e.axis === 'mains' ? endName(e.end) : e.end === 'from' ? 'left' : 'right'}, then let the tension head go.`
+    : flying
+    ? `There is no string beside it to clamp to yet: put a short offcut of string in the flying clamp’s other slot so it closes squarely, clamp this string with it hard against the last main ${e.axis === 'mains' ? `at the ${endName(e.end)}` : `on the ${e.end === 'from' ? 'left' : 'right'}`}, then let the tension head go gently and see that it holds.`
     : `Clamp it just inside the frame ${e.axis === 'mains' ? `at the ${endName(e.end)}` : `on the ${e.end === 'from' ? 'left' : 'right'}`}, then let the tension head go.`;
 
   // ---------- prepare ----------
@@ -669,7 +671,7 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
         does: [flying
           ? `Pull the loop at the ${endName(from)} snug by hand and put a flying clamp over both centre mains: there is no tensioned string to clamp to yet, so this clamp is the anchor. Your machine’s manual says how it holds the very first pull (often a start pin in the next hole); follow it.`
           : `Clamp the ${sideOfMain(second.index)} centre main just inside the frame at the ${endName(far)}: it holds the loop while you pull the other.`,
-          pulled(mp, { ...first, end: far }), clamped({ ...first, end: far }, null)] },
+          pulled(mp, { ...first, end: far }), clamped({ ...first, end: far }, flying ? 'the other centre main' : null)] },
       { label: `Centre main, ${sideOfMain(second.index)}: pull and clamp`, pulls: [], tensioned: [second], marks: [{ kind: 'clamp', at: { ...second, end: far } }],
         view: { kind: 'lines', lines: centre },
         does: [`Now the ${sideOfMain(second.index)} centre main. ${pulled(mp, { ...second, end: far })}`,

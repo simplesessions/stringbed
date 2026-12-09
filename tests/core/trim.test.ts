@@ -132,8 +132,9 @@ test('dampener is indexed, has no uv, and is centred between the centre mains', 
     expect((b.min.x + b.max.x) / 2).toBeCloseTo(c, 5);
   }
 });
-test('everything except the frame stays under 2,500 triangles on every spec', () => {
-  for (const s of loadAllSpecs()) {
+test('everything except the frame stays under 2,500 triangles on every standard spec', () => {
+  // Fine models have their own budget: tests/core/fine.test.ts.
+  for (const s of loadAllSpecs().filter((s) => s.geometry.detail !== 'fine')) {
     const l = layoutOf(s);
     const total = [buildGrip, buildCollar, buildButtCap, buildMains, buildCrosses, buildBumper, buildGrommets].reduce((a, fn) => a + tris(fn(s, l)), 0);
     expect(total).toBeLessThan(2500);

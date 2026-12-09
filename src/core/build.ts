@@ -2,11 +2,14 @@ import type * as THREE from 'three';
 import { buildFrame } from './frame';
 import { buildButtCap, buildCollar, buildGrip } from './handle';
 import { computeLayout } from './layout';
+import { applyLettering } from './lettering';
 import { applyPaint } from './paint';
 import { HOOP_RADIAL } from './section';
 import type { Finish, HexColor, RacquetSpec } from './spec';
 import { buildCrosses, buildMains } from './strings';
 import { buildBumper, buildDampener, buildGrommets } from './trim';
+import { buildFineBumper, buildFineGrommets } from './trim-fine';
+import { isFine } from './detail';
 
 export type PartName = 'frame' | 'bumper' | 'grommets' | 'strings_mains' | 'strings_crosses' | 'grip' | 'collar' | 'butt_cap' | 'dampener';
 export interface Part {
@@ -38,14 +41,16 @@ export function buildRacquet(spec: RacquetSpec): RacquetModel {
 
   const frame = buildFrame(spec, layout);
   applyPaint(frame, spec.paint);
+  applyLettering(frame, spec, layout);
 
   // The grommets geometry has a `color` attribute when the spec has o-ports or the part follows
   // the frame paint. That attribute already holds the final colour, so the surface colour is white
   // (a style multiplying base colour by vertex colour then gets the right result). Without it, the
   // part colour comes from the surface.
-  const grommets = clean(buildGrommets(spec, layout));
+  const fine = isFine(spec);
+  const grommets = clean((fine ? buildFineGrommets : buildGrommets)(spec, layout));
   const grommetVertexColors = grommets.getAttribute('color') !== undefined;
-  const bumper = clean(buildBumper(spec, layout));
+  const bumper = clean((fine ? buildFineBumper : buildBumper)(spec, layout));
   const bumperVertexColors = bumper.getAttribute('color') !== undefined;
 
   const parts: Part[] = [

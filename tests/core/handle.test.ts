@@ -56,7 +56,7 @@ test('collar is a band about 0.012 tall straddling the grip top', () => {
 test('handle parts are small and fit the real racquets', () => {
   for (const s of loadAllSpecs()) {
     const l = computeLayout(s, HOOP_RADIAL[s.geometry.beam.profile]);
-    expect(tris(buildGrip(s, l)) + tris(buildCollar(s, l)) + tris(buildButtCap(s, l))).toBeLessThan(120);
+    expect(tris(buildGrip(s, l)) + tris(buildCollar(s, l)) + tris(buildButtCap(s, l))).toBeLessThan(s.geometry.detail === 'fine' ? 3000 : 120);
     expect(box(buildGrip(s, l)).max.y).toBeCloseTo(l.gripTopY, 5);
   }
 });

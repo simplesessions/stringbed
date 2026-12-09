@@ -34,16 +34,47 @@
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
-    "base": "#55626a",
-    "finish": "gloss",
+    "base": "#445665",
+    "finish": "matte",
     "zones": [
+      {
+        "from": 0.57,
+        "to": 1,
+        "color": "#2f3c49",
+        "blend": 0.08
+      },
       {
         "from": 0.416,
         "to": 0.521,
         "color": "#d2f53a"
+      },
+      {
+        "from": 0,
+        "to": 0.31,
+        "color": "#222d3b",
+        "blend": 0.07,
+        "faces": [
+          "front",
+          "outer"
+        ],
+        "side": "right",
+        "bridge": false
+      },
+      {
+        "from": 0,
+        "to": 0.31,
+        "color": "#222d3b",
+        "blend": 0.07,
+        "faces": [
+          "back",
+          "outer"
+        ],
+        "side": "left",
+        "bridge": false
       },
       {
         "from": 0.306,
@@ -59,14 +90,20 @@
           "outer"
         ]
       }
-    ]
+    ],
+    "lettering": {
+      "text": "AERO",
+      "color": "#d2f53a",
+      "small": "PURE",
+      "fade": "#6f8190"
+    }
   },
   "parts": {
     "grip": {
       "color": "#1e1e1e"
     },
     "collar": {
-      "color": "#3a4449"
+      "color": "#1c1d1f"
     },
     "buttCap": {
       "color": "#1e1e1e"
@@ -76,11 +113,22 @@
       "gaugeMm": 1.25
     },
     "grommets": {
-      "color": "#3a4449",
-      "channel": 0.45
+      "color": "#1a1b1d",
+      "channel": 0.45,
+      "zones": [
+        {
+          "from": 0.7,
+          "to": 1,
+          "color": "#d2f53a"
+        }
+      ],
+      "bridge": {
+        "mains": 6,
+        "color": "#d2f53a"
+      }
     },
     "bumper": {
-      "color": "#3a4449"
+      "color": "#25282a"
     },
     "dampener": null
   },
@@ -110,13 +158,43 @@
         ]
       },
       "paint": {
-        "base": "#55626a",
-        "finish": "gloss",
+        "base": "#445665",
+        "finish": "matte",
         "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#2f3c49",
+            "blend": 0.08
+          },
           {
             "from": 0.417,
             "to": 0.522,
             "color": "#d2f53a"
+          },
+          {
+            "from": 0,
+            "to": 0.31,
+            "color": "#222d3b",
+            "blend": 0.07,
+            "faces": [
+              "front",
+              "outer"
+            ],
+            "side": "right",
+            "bridge": false
+          },
+          {
+            "from": 0,
+            "to": 0.31,
+            "color": "#222d3b",
+            "blend": 0.07,
+            "faces": [
+              "back",
+              "outer"
+            ],
+            "side": "left",
+            "bridge": false
           },
           {
             "from": 0.31,
@@ -124,7 +202,13 @@
             "color": "#d2f53a",
             "bridge": false
           }
-        ]
+        ],
+        "lettering": {
+          "text": "AERO",
+          "color": "#d2f53a",
+          "small": "PURE",
+          "fade": "#6f8190"
+        }
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Pure_Aero_98_2026/descpageRCBAB-BPA98R.html"
@@ -281,6 +365,37 @@
         ],
         "unstrungWeightG": 165
       },
+      "paint": {
+        "base": "#445665",
+        "finish": "matte",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#2f3c49",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_19_Junior/descpageRCBAB-BCJR19.html"
       ]
@@ -302,6 +417,37 @@
           19
         ],
         "unstrungWeightG": 180
+      },
+      "paint": {
+        "base": "#445665",
+        "finish": "matte",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#2f3c49",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_21_Junior/descpageRCBAB-BCJR21.html"
@@ -325,6 +471,37 @@
         ],
         "unstrungWeightG": 200
       },
+      "paint": {
+        "base": "#445665",
+        "finish": "matte",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#2f3c49",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_23_Junior/descpageRCBAB-BCJR23.html"
       ]
@@ -347,6 +524,37 @@
         ],
         "unstrungWeightG": 230
       },
+      "paint": {
+        "base": "#445665",
+        "finish": "matte",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#2f3c49",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_25_Junior/descpageRCBAB-BCJR25.html"
       ]
@@ -368,6 +576,37 @@
           20
         ],
         "unstrungWeightG": 240
+      },
+      "paint": {
+        "base": "#445665",
+        "finish": "matte",
+        "zones": [
+          {
+            "from": 0.57,
+            "to": 1,
+            "color": "#2f3c49",
+            "blend": 0.08
+          },
+          {
+            "from": 0.416,
+            "to": 0.521,
+            "color": "#d2f53a"
+          },
+          {
+            "from": 0.306,
+            "to": 0.376,
+            "color": "#d2f53a",
+            "bridge": false
+          },
+          {
+            "from": 0.3397,
+            "to": 0.3403,
+            "color": "#d2f53a",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Carlitos_26_Junior/descpageRCBAB-BCJR26.html"

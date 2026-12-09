@@ -58,6 +58,14 @@ export interface TrimPart {
    * whole outer half of the section.
    */
   channel?: number;
+  /**
+   * Grommets only, on a fine model: pieces moulded in another colour, by frame coordinate u (the
+   * bridge is u = 0.34). The strip, the collars and the barrels inside the hoop all take it.
+   * Later zones win. A standard model ignores it.
+   */
+  zones?: Array<{ from: number; to: number; color: HexColor }>;
+  /** Grommets only, on a fine model: the throat piece, the holes of the middle `mains` mains on the bridge, in its own colour. */
+  bridge?: { mains: number; color: HexColor };
 }
 
 export interface RacquetSpec {
@@ -91,6 +99,11 @@ export interface RacquetSpec {
      * has the same girth: grip size is the buyer's choice, not part of the frame.
      */
     handle?: { elongationMm: number }; // 0..8
+    /**
+     * "fine": modelled to be looked at closely (see `core/detail.ts`): every grommet, a bumper guard
+     * with its string channel, a wrapped grip with rounded bevels. Default: the standard model.
+     */
+    detail?: 'fine';
   };
   paint: {
     base: HexColor;
@@ -101,6 +114,19 @@ export interface RacquetSpec {
     // `bridge: false` leaves the bridge out of a zone that runs across the throat junction. Default: in.
     zones: Array<{ from: number; to: number; color: HexColor; blend?: number; faces?: BeamFace[]; side?: RacquetSide; bridge?: false }>;
     pattern?: { type: 'camo'; color: HexColor; scale: number; seed: number };
+    /**
+     * The model name in dotted capitals up the throat arms (`core/lettering.ts`). The owner's one
+     * exception to the no-wordmarks rule: a model name only (never a maker's name or logo), in our
+     * own letterforms, and only the letters that module draws.
+     */
+    lettering?: {
+      text: string;
+      color: HexColor;
+      /** A second, small word on the other arm (the "PURE" of a Pure Aero). */
+      small?: string;
+      /** A dotted fade of this colour up the other arm from the shaft. */
+      fade?: HexColor;
+    };
   };
   parts: {
     grip: { color: HexColor };
@@ -141,7 +167,8 @@ export interface RacquetSpec {
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/, 'expected a #rrggbb colour');
 const color = z.object({ color: hex }).strict();
-const trimPart = z.object({ color: hex, paint: z.literal('frame').optional(), channel: z.number().min(0.2).max(1).optional() }).strict();
+const trimZone = z.object({ from: z.number().min(0).max(1), to: z.number().min(0).max(1), color: hex }).strict().refine((z) => z.from < z.to, { message: 'from must be less than to', path: ['to'] });
+const trimPart = z.object({ color: hex, paint: z.literal('frame').optional(), channel: z.number().min(0.2).max(1).optional(), zones: z.array(trimZone).optional(), bridge: z.object({ mains: z.number().int().min(1).max(22), color: hex }).strict().optional() }).strict();
 const patternCount = z.number().int().min(12).max(22);
 const beam = z.number().min(14).max(32);
 const unit = z.number().min(0).max(1);
@@ -176,6 +203,15 @@ const paintSchema = z
     zones: z.array(zone),
     pattern: z
       .object({ type: z.literal('camo'), color: hex, scale: z.number().positive(), seed: z.number().int() })
+      .strict()
+      .optional(),
+    lettering: z
+      .object({
+        text: z.string().regex(/^[AEOPRU]{1,6}$/, 'lettering is drawn for the letters A, E, O, P, R and U only'),
+        color: hex,
+        small: z.string().regex(/^[AEOPRU]{1,6}$/, 'lettering is drawn for the letters A, E, O, P, R and U only').optional(),
+        fade: hex.optional(),
+      })
       .strict()
       .optional(),
   })
@@ -217,8 +253,10 @@ const baseSpecSchema = z
           .strict(),
         features: z.array(z.enum(['o-ports', 'aero-fins'])),
         handle: z.object({ elongationMm: z.number().min(0).max(8) }).strict().optional(),
+        detail: z.literal('fine').optional(),
       })
-      .strict(),
+      .strict()
+      .refine((g) => !(g.detail === 'fine' && g.features.includes('o-ports')), { message: 'fine detail does not model o-ports yet', path: ['detail'] }),
     paint: paintSchema,
     parts: z
       .object({

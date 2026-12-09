@@ -1472,6 +1472,7 @@ function getFile(a: App, r: Racquet): HTMLElement[] {
         row('Style', a.style.label),
         row('Format', `.${a.style.extension}`),
         row('Triangles', formatCount(asset.triangles)),
+        ...(r.detail === 'fine' ? [row('Detail', 'Fine', 'Every grommet, the bumper and its string channel, a wound grip')] : []),
         row('Size', formatBytes(asset.bytes), `${formatCount(asset.bytes)} bytes`),
       ),
       el('h2', { class: 'sheet-head' }, 'Parts'),

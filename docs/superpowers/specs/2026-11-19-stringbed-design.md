@@ -38,11 +38,23 @@ string pattern, and colourway.
 ## Anti-goals
 
 - **Brand logos, wordmarks and string stencils.** The repo is public. Shapes and colourways
-  are reproduced; trademarks are not. Model names are used only as labels.
+  are reproduced; trademarks are not. Model names are used only as labels. Owner's exception
+  (2026-12-08): `paint.lettering` sets a racquet's model name up the throat arms, in letterforms
+  drawn in `src/core/lettering.ts` (no font, no maker artwork), laid out as on the frame: the word starts on the
+  shaft and runs up the right arm, its letters taller than the beam is wide (so cropped by its
+  edges), solid at the foot and a halftone of shrinking dots towards the tops; optionally a second
+  small word (`small`) on the shaft and a fade of small squares (`fade`) up the other side. All of
+  it again on the back, turned half round the handle. The Pure Aero 2026 frames say "AERO", with "PURE" small. Maker logos and maker
+  names stay out.
 - **Hand-edited meshes.** If a `.glb` cannot be regenerated from its data file, the
   customization and style plans both break.
 - **Intricate detail.** Individual grommet holes, real string weave, paint text and decals
   are out. If a detail is invisible at 256 px it does not belong in v1.
+  (Owner's change, 2026-12-08: a racquet can opt in to **fine detail** with
+  `geometry.detail: "fine"`: every grommet, a bumper guard with its string channel, round
+  strings, a wound grip with rounded bevels, a shaped butt cap. The Pure Aero 2026 family is
+  the first. The standard model is unchanged and stays the default. String weave, paint text
+  and decals are still out. See "Fine detail" below.)
 - **Generic racquets in different colours.** If two frames with different geometry come out
   with the same silhouette, the library has failed at its one job.
 
@@ -53,6 +65,9 @@ string pattern, and colourway.
 - The gallery is designed with the Impeccable skill (installed at
   `.claude/skills/impeccable`).
 - Per-racquet budget: at most 15,000 triangles and 150 KB per `.glb`. No textures in v1. (v1.0.0 files are meshopt-compressed, about 35 KB each; the 150 KB cap now guards the compressed size.)
+- A fine model's budget is 35,000 triangles and 200 KB (the owner raised it from 30,000 and
+  150 KB on 2026-12-09, to make room for dotted lettering; the Pure Aero 2026 files come to about
+  27,000 triangles and 180 KB). Standard models keep 15,000 and 150 KB.
 - Generation is deterministic: the same data file always produces a byte-identical `.glb`.
 
 ## Approaches considered
@@ -185,6 +200,34 @@ project-context setup first, then design the page with it.
 | TypeScript, three.js, Vite, Vitest, glTF-Transform | See plan | Claude's call |
 | Generated files committed to the repo | Yes, with a CI check that regeneration is a no-op | Claude's call |
 | Frame paint as vertex colours, no textures | Yes | Claude's call |
+
+## Fine detail
+
+`geometry.detail: "fine"` on a spec (variants inherit it with the geometry) builds the same nine
+named parts, modelled to be looked at closely (`src/core/detail.ts`, `trim-fine.ts`, `handle.ts`):
+
+- **frame**: about twice the rings and half as many points again round the section.
+- **grommets**: a raised strip round the whole hoop, a flared collar with a dark hole where each
+  string comes out through it, and inside the hoop the barrel each string leaves the frame
+  through (on the bridge too, for the centre mains). Always carries vertex colours.
+  `parts.grommets.zones` and `.bridge` colour the pieces a maker moulds in another colour (the
+  Pure Aero's are yellow over the top and in the middle of the bridge). The strip ends in a
+  square cut at the throat.
+- **bumper**: two rails over the top of the head with the strip running in the channel between
+  them, fading into the frame at 10 and 2 o'clock.
+- **strings**: round (eight sides), still straight and one per line, so the Build page and the
+  stringing guide read them as before. No weave.
+- **grip, collar, butt_cap**: the octagon's eight edges rounded; the grip wound as a spiral whose
+  laps stand proud; a rubber collar; a butt cap with a rounded flare and a trap door. No logo.
+
+The racquet is still exactly its published length, but measured over the bumper as a real one
+is: the frame's own tip stops 1.2 mm short (`trimAllowance`, `Layout.tipY`), so the head and the
+string bed sit 1.2 mm lower than on the standard model. O-ports are not modelled in fine detail
+yet (the spec is rejected); aero fins are.
+
+Not modelled, on purpose or not yet: the string running between holes on the outside of the
+frame, string weave, the makers' own grommet shapes (Woofer pieces and the like), grip
+perforations and paint text.
 
 ## Left to the builder
 

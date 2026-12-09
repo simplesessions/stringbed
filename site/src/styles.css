@@ -1970,6 +1970,8 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-sights .guide-segs, .guide-eye { background: oklch(0.96 0.005 80 / 0.88); backdrop-filter: blur(6px); }
 .guide-eye { border-radius: 999px; color: var(--ink); }
 .guide-eye[hidden] { display: none; }
+.guide-handback { background: var(--signal); color: #1c1206; }
+.guide-handback:hover { color: #1c1206; }
 
 /* ---- the step's film: stop it, drag it, slow it ---- */
 .guide-film { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 0 0 10px; }

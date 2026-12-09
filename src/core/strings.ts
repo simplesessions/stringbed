@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isFine } from './detail';
 import { bridgeRings, findJunction, frameContext } from './frame';
 import type { Layout } from './layout';
 import { outlineHalfWidthAt, type Vec2 } from './outline';
@@ -104,20 +105,6 @@ function prism(m: RawMesh, a: Vec2, b: Vec2, width: number, zc: number): void {
   }
 }
 
-/** Main strings: vertical, from the bridge's upper edge to the inner outline over the top. */
-export function buildMains(spec: RacquetSpec, layout: Layout): THREE.BufferGeometry {
-  const bed = stringBed(spec, layout);
-  const g = spec.parts.strings.gaugeMm / 1000;
-  const m = new RawMesh();
-  for (const x of mainPositions(spec.specs.stringPattern[0], bed.width * MAINS_SPAN_FRACTION)) {
-    // Clip against both edges of the string so no corner pokes outside the bed.
-    const lo = Math.max(bed.lowerY(x - g / 2), bed.lowerY(x + g / 2));
-    const hi = Math.min(bed.upperY(x - g / 2), bed.upperY(x + g / 2));
-    prism(m, { x, y: lo }, { x, y: hi }, g, STRING_Z_OFFSET);
-  }
-  return m.build();
-}
-
 /**
  * How far out (|x|) a string whose lower edge is at y can run: out to `limit`, but stopping where
  * the bridge's upper edge rises above it. Marches out from the centre, then bisects the last step.
@@ -137,19 +124,70 @@ function reach(bed: StringBed, y: number, limit: number): number {
   return lo;
 }
 
-/** Cross strings: horizontal, from just above the bridge to just below the tip, clipped to the outline. */
-export function buildCrosses(spec: RacquetSpec, layout: Layout): THREE.BufferGeometry {
-  const bed = stringBed(spec, layout);
+/** Strings are round on a fine model: this many sides, smooth shaded. */
+const ROUND_SIDES = 8;
+
+/** A round string from a to b in the XY plane (open ends, smooth shaded), centred on z = zc. */
+function tube(m: RawMesh, a: Vec2, b: Vec2, width: number, zc: number): void {
+  const len = Math.hypot(b.x - a.x, b.y - a.y);
+  const px = (b.y - a.y) / len;
+  const py = -(b.x - a.x) / len;
+  const r = width / 2;
+  const ring = (o: Vec2) =>
+    Array.from({ length: ROUND_SIDES }, (_, k) => {
+      const phi = (2 * Math.PI * k) / ROUND_SIDES;
+      return m.vertex(o.x + px * r * Math.cos(phi), o.y + py * r * Math.cos(phi), zc + r * Math.sin(phi));
+    });
+  const ra = ring(a);
+  const rb = ring(b);
+  for (let k = 0; k < ROUND_SIDES; k++) {
+    const k1 = (k + 1) % ROUND_SIDES;
+    m.tri(ra[k], rb[k1], ra[k1]);
+    m.tri(ra[k], rb[k], rb[k1]);
+  }
+}
+
+/** One string, metres. Mains: at = x, from/to = y (bottom, top). Crosses: at = y, from/to = x. */
+export interface StringLine { at: number; from: number; to: number }
+/** z of each bed's strings: mains just in front of the crosses. */
+export const MAINS_Z = STRING_Z_OFFSET;
+export const CROSSES_Z = -STRING_Z_OFFSET;
+
+/** Where every string runs: the mains left to right, the crosses from the throat up. */
+export function stringLines(spec: RacquetSpec, layout: Layout, bed = stringBed(spec, layout)): { mains: StringLine[]; crosses: StringLine[] } {
   const g = spec.parts.strings.gaugeMm / 1000;
+  const mains = mainPositions(spec.specs.stringPattern[0], bed.width * MAINS_SPAN_FRACTION).map((x) => ({
+    at: x,
+    // Clip against both edges of the string so no corner pokes outside the bed.
+    from: Math.max(bed.lowerY(x - g / 2), bed.lowerY(x + g / 2)),
+    to: Math.min(bed.upperY(x - g / 2), bed.upperY(x + g / 2)),
+  }));
   const n = spec.specs.stringPattern[1];
   const y0 = bed.lowerY(0) + CROSS_END_MARGIN + g / 2;
   const y1 = bed.innerTipY - CROSS_END_MARGIN - g / 2;
-  const m = new RawMesh();
-  for (let i = 0; i < n; i++) {
+  const crosses = Array.from({ length: n }, (_, i) => {
     const y = n === 1 ? (y0 + y1) / 2 : y0 + ((y1 - y0) * i) / (n - 1);
     const hw = Math.min(bed.halfWidthAt(y - g / 2), bed.halfWidthAt(y + g / 2));
     const half = reach(bed, y - g / 2, hw);
-    prism(m, { x: -half, y }, { x: half, y }, g, -STRING_Z_OFFSET);
-  }
+    return { at: y, from: -half, to: half };
+  });
+  return { mains, crosses };
+}
+
+const strand = (spec: RacquetSpec) => (isFine(spec) ? tube : prism);
+
+/** Main strings: vertical, from the bridge's upper edge to the inner outline over the top. */
+export function buildMains(spec: RacquetSpec, layout: Layout): THREE.BufferGeometry {
+  const g = spec.parts.strings.gaugeMm / 1000;
+  const m = new RawMesh();
+  for (const l of stringLines(spec, layout).mains) strand(spec)(m, { x: l.at, y: l.from }, { x: l.at, y: l.to }, g, MAINS_Z);
+  return m.build();
+}
+
+/** Cross strings: horizontal, from just above the bridge to just below the tip, clipped to the outline. */
+export function buildCrosses(spec: RacquetSpec, layout: Layout): THREE.BufferGeometry {
+  const g = spec.parts.strings.gaugeMm / 1000;
+  const m = new RawMesh();
+  for (const l of stringLines(spec, layout).crosses) strand(spec)(m, { x: l.from, y: l.at }, { x: l.to, y: l.at }, g, CROSSES_Z);
   return m.build();
 }

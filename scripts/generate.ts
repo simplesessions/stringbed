@@ -7,15 +7,21 @@ import { hexToLinear } from '../src/core/color';
 import { partsToGlb } from '../src/export/glb';
 import { loadAllStrings } from '../src/string-spec';
 import { buildRacquet, triangleCount } from '../src/core/build';
+import { isFine } from '../src/core/detail';
 import { lineageOf, loadAllSpecs, withColourway, type RacquetSpec } from '../src/core/spec';
 import { loadPlaceholders } from '../src/placeholders';
 import { styles } from '../src/styles';
 import { ROUGHNESS } from '../src/styles/finish';
 
 export const MAX_BYTES = 150 * 1024;
+/** Standard models stay under MAX_TRIANGLES; a fine one (`geometry.detail: "fine"`) has its own, larger budget. */
+export const MAX_TRIANGLES = 15_000;
+export const FINE_MAX_TRIANGLES = 35_000;
+/** A fine model's size limit (owner's change, 2026-12-09: room for dotted lettering). */
+export const FINE_MAX_BYTES = 200 * 1024;
 export const SPOOL_MAX_BYTES = 40 * 1024;
 /** Size limit by the kind of file: the spool is not a racquet style. */
-const maxBytes = (style: string) => (style === 'models' ? SPOOL_MAX_BYTES : MAX_BYTES);
+const maxBytes = (style: string, fine?: boolean) => (style === 'models' ? SPOOL_MAX_BYTES : fine ? FINE_MAX_BYTES : MAX_BYTES);
 const SPOOL_PATH = 'models/string-spool.glb';
 /** Folders generate owns outright: stale files in them are removed. */
 const OWNED_DIRS = [...styles.map((s) => s.id), 'models'];
@@ -24,7 +30,7 @@ export interface Generated {
   /** Relative path (forward slashes) to file content. */
   files: Map<string, Uint8Array>;
   catalog: Catalog;
-  rows: Array<{ id: string; triangles: number; bytes: number; style: string }>;
+  rows: Array<{ id: string; triangles: number; bytes: number; style: string; fine?: boolean }>;
 }
 
 export async function generateInMemory(): Promise<Generated> {
@@ -48,7 +54,7 @@ export async function generateInMemory(): Promise<Generated> {
       const path = `${style.id}/${stem}.${style.extension}`;
       files.set(path, bytes);
       assets[style.id] = { path, bytes: bytes.byteLength, triangles };
-      rows.push({ id: stem, triangles, bytes: bytes.byteLength, style: style.id });
+      rows.push({ id: stem, triangles, bytes: bytes.byteLength, style: style.id, fine: isFine(spec) });
     }
     return { model, assets };
   };
@@ -77,6 +83,7 @@ export async function generateInMemory(): Promise<Generated> {
       ...(spec.colourway ? { colourway: spec.colourway } : {}),
       ...(colourways.length ? { colourways } : {}),
       ...(spec.stringing ? { stringing: spec.stringing } : {}),
+      ...(isFine(spec) ? { detail: 'fine' as const } : {}),
     });
   }
   for (const r of catalog.racquets) {
@@ -156,11 +163,11 @@ async function main(): Promise<number> {
   }
   const gen = await generateAll(outDir);
   printTable(gen.rows);
-  const over = gen.rows.filter((r) => r.bytes > maxBytes(r.style));
-  if (over.length > 0) {
-    for (const r of over) console.error(`${r.style}/${r.id}: ${r.bytes} bytes exceeds ${maxBytes(r.style)}`);
-    return 1;
-  }
+  const over = gen.rows.filter((r) => r.bytes > maxBytes(r.style, r.fine));
+  const heavy = gen.rows.filter((r) => r.style !== 'models' && r.triangles > (r.fine ? FINE_MAX_TRIANGLES : MAX_TRIANGLES));
+  for (const r of over) console.error(`${r.style}/${r.id}: ${r.bytes} bytes exceeds ${maxBytes(r.style, r.fine)}`);
+  for (const r of heavy) console.error(`${r.style}/${r.id}: ${r.triangles} triangles exceeds ${r.fine ? FINE_MAX_TRIANGLES : MAX_TRIANGLES}`);
+  if (over.length > 0 || heavy.length > 0) return 1;
   return 0;
 }
 
