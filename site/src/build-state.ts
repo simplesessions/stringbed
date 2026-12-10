@@ -20,7 +20,7 @@ export const COLOURS: Array<{ id: string; name: string; hex: HexColor }> = [
   { id: 'pink', name: 'Pink', hex: '#e86a9c' }, { id: 'orange', name: 'Orange', hex: '#ec7a1c' },
 ];
 
-const DEFAULT_TENSION = 52;
+export const DEFAULT_TENSION = 52;
 const DEFAULT_GAUGE = 1.25;
 const MAX_TAPE = 24;
 const TENSION = [30, 75], LENGTH = [10, 300], LAYERS = [1, 4], WEIGHT = [150, 420], BALANCE = [200, 450], SIDE_AT = [0, 700], GAUGE = [1, 1.45];
