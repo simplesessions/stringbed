@@ -101,14 +101,12 @@ export interface SharedWay {
 
 /** Ways through a hole that already holds a string without forcing an awl through the grommet, gentlest first. */
 export const SHARED_WAYS: readonly SharedWay[] = [
-  { title: 'Leave a pull loop in it',
-    says: 'Fold about 30 cm of thin, slick string (an offcut of old polyester or monofilament, or strong fishing line) into a loop. When the first string is through the hole but not yet tensioned, slip the loop through beside it, eye on the side the second string will come from, and leave it there. When the time comes, put the end through the eye and pull the loop’s tails: it draws the string through with nothing sharp near the grommet.' },
-  { title: 'Get there while the hole is loose',
-    says: 'A hole is easiest while the string in it is slack. Where your maker’s diagram has the first cross going into a hole the last main also uses, weave that cross in before you tension the last main.' },
   { title: 'Cut a point on the end',
     says: 'Cut the end at a steep angle with sharp cutters so it ends in a point, and straighten the last few centimetres between your fingers so no kink catches. A multifilament or gut end that frays can be stiffened with a twist of tape, or a drop of glue left to dry.' },
   { title: 'Pull it through, do not push',
     says: 'Once a few millimetres show, take the point in smooth-jawed pliers and pull straight along the line of the hole. Never lever against the frame or the grommet.' },
+  { title: 'Get there while the hole is loose',
+    says: 'A hole is easiest while the string in it is slack. Where your maker’s diagram has the first cross going into a hole the last main also uses, weave that cross in before you tension the last main.' },
   { title: 'If you use an awl, open beside the string',
     says: 'Use a stringing awl with a rounded tip, never a sharp one. Go in from the side the second string will enter, along the string already there, and ease that string aside with a gentle twist: the awl opens the gap between the strings, not the grommet wall. Feed the end in along the awl and draw the awl out. A pointed offcut of string makes a softer awl.' },
   { title: 'Check the grommets first',
@@ -653,12 +651,12 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
       marks: [{ kind: 'mount', where: 'head' }, { kind: 'mount', where: 'throat' }, { kind: 'mount', where: 'left' }, { kind: 'mount', where: 'right' }],
       does: ['Mount the frame face up and snug the supports evenly: firm enough that it cannot rock, never forced.'] },
       ...(byHole.length ? [{ label: sharedLabel, pulls: [], tensioned: [], marks: byHole.map((g) => ({ kind: 'shared' as const, at: g.at })), view: { kind: 'ends' as const, at: byHole.map((g) => g.at) },
-        does: [`Find the ${allTies ? 'tie-off holes' : 'holes that will take two strings'}, ringed on the frame: ${list(byHole.map((g) => `${shortName(g, true)} (${list(g.whats.map((w) => `the ${w}`))})`))}. Each takes two strings; cut a pull loop for each.`] }] : [])],
+        does: [`Find the ${allTies ? 'tie-off holes' : 'holes that will take two strings'}, ringed on the frame: ${list(byHole.map((g) => `${shortName(g, true)} (${list(g.whats.map((w) => `the ${w}`))})`))}. Each takes two strings, so the second is a tight fit: the ways below get it through.`] }] : [])],
     knot: null,
     detail: byHole.map((g) => `${cap(g.name)}: ${list([stringName(g.at, pattern), ...g.whats.map((w) => `the ${w}`)])}.`),
     shared: holes.length ? [
       `${allTies ? `The tie-off ${byHole.length === 1 ? 'hole takes' : 'holes take'} two strings each` : `${byHole.length} ${byHole.length === 1 ? 'hole takes' : 'holes take'} more than one string`}, marked on the frame: ${list(byHole.map((g) => `${g.name} (${list([stringName(g.at, pattern), ...g.whats.map((w) => `the ${w}`)])})`))}.`,
-      `Get ready now: cut ${holes.length} pull loops of thin, slick string, and have sharp cutters and smooth-jawed pliers to hand. The guide says when each loop goes in.${maker ? '' : ' Your maker’s pattern may name other tie-off holes; the ways below work for any of them.'}`,
+      `Get ready now: have sharp cutters and smooth-jawed pliers to hand for them. The guide says when each is met.${maker ? '' : ' Your maker’s pattern may name other tie-off holes; the ways below work for any of them.'}`,
     ] : [],
     checks: ['No cracks in the frame, and no split or flattened grommets.', tensionSet, 'The frame cannot rock in the supports.'],
     source: maker ? { brand: maker.brand, url: maker.pattern.source.url, by: maker.pattern.source.by, name: sourceName(maker) } : null,
@@ -1015,19 +1013,19 @@ export function stringingSteps(pattern: readonly [number, number], { lengths = n
     const pull = steps[si].beats[bi];
     pull.marks.push({ kind: 'shared', at: h.at });
     if (si < ev) {
-      if (!pull.label.endsWith(' · pull loop in')) pull.label += ' · pull loop in';
-      const loop = `${cap(h.name)} takes ${own} and later the ${h.what}: once ${own} is through, before you tension it, slip a pull loop in beside it.`;
+      if (!pull.label.endsWith(' · a tie-off hole')) pull.label += ' · a tie-off hole';
+      const loop = `${cap(h.name)} takes ${own} now and the ${h.what} later: keep ${own} straight through it, with no twist, so there is room beside it.`;
       steps[si].shared.push(loop);
-      const through = `${cap(h.name)} already holds ${own}${h.at.axis === 'mains' && h.what === 'crosses tie-off' ? ' at full tension, so it is tight' : ''}. Put the end through the pull loop’s eye and draw the loop out; without one, cut a point on the end and see the ways below.`;
+      const through = `${cap(h.name)} already holds ${own}${h.at.axis === 'mains' && h.what === 'crosses tie-off' ? ' at full tension, so it is tight' : ''}. Cut a point on the end, feed it in beside ${own} and draw it through with pliers; the ways below say more.`;
       steps[ev].shared.push(through);
       if (single) {
         pull.does = [...(pull.does ?? []), loop];
         tieBeat.does = [...(tieBeat.does ?? []), through];
       }
     } else {
-      if (!pull.label.endsWith(' · through the pull loop')) pull.label += ' · through the pull loop';
-      steps[ev].shared.push(`${cap(h.name)} will take ${own} later as well: before you pull the knot tight, slip a pull loop into the hole beside it.`);
-      steps[si].shared.push(`${cap(h.name)} already holds the ${h.what}: feed ${own} through the pull loop’s eye and draw the loop out.`);
+      if (!pull.label.endsWith(' · a shared hole')) pull.label += ' · a shared hole';
+      steps[ev].shared.push(`${cap(h.name)} will take ${own} later as well: keep the ${h.what} close to one side of the hole.`);
+      steps[si].shared.push(`${cap(h.name)} already holds the ${h.what}: cut a point on the end of ${own}, feed it in beside it and draw it through with pliers.`);
     }
   }
   return steps;

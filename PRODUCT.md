@@ -68,8 +68,8 @@ can be swapped or restyled later.
   strings in a few beats, with a string-by-string list for those who want it), arrow keys, swipe
   and dots to move between them. Opened from a build, it uses that build's strings: names them,
   strings them in their colours and gauges, gives their tensions and cutting lengths, and handles
-  hybrids. It shows from the start which holes will take two strings (the tie-off holes), has you
-  leave a pull loop in each as its first string goes in, and lists gentler ways through than an awl.
+  hybrids. It shows from the start which holes will take two strings (the tie-off holes) and lists
+  gentler ways through than an awl, a cut point on the string first.
   Where we have the maker's own stringing instructions (53 frames so far, Wilson and Yonex, and
   5 Babolat and Head frames from a stringing-machine maker's pattern chart, `docs/stringing-roster.md`), the guide follows them: the end the mains start at, the holes they
   skip, the tie-off holes and where the crosses start, linked to the source and saying whose it is. Elsewhere it is a
