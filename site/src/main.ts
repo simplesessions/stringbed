@@ -43,7 +43,7 @@ import {
   brandNamed,
 } from './catalog-view';
 import { buildRoute, findRoute, isStringsRoute, parseHash, stringRoute, stringingRoute, type Route } from './routes';
-import { chooseString, emptyBuild, formatBuild } from './build-state';
+import { chooseString, emptyBuild, formatBuild, parseBuild } from './build-state';
 import type { BuildHost, BuildPage } from './build-page';
 import type { GuideHost, GuidePage } from './stringing-page';
 import { searchAll, type Hit } from './string-view';
@@ -55,7 +55,9 @@ import {
   isEmptyFind, orderNote, parseRacquetFind, patternChoices, spotOf, spotWords, type RacquetFind, type RacquetHit, type Spot,
 } from './find';
 import { topRatings } from './ratings-view';
-import { compareOn, type Row } from './compare';
+import { compareOn, type Comparer, type Pick as Held, type Row } from './compare';
+import { stand, type Stand } from './stand';
+import { buildWords, type BuildWords } from './stand-store';
 import { el, faultPage, icon, silhouette } from './dom';
 import { fetchModelBytes } from './prefetch';
 import { RATING_KEYS, RATING_LABEL, loadProfiles, type Profile } from './profiles';
@@ -117,6 +119,10 @@ interface App {
   thumbs: Thumbnails | null;
   viewer: Viewer | null | undefined; // undefined: not tried yet
   lastOpened: string | null;
+  /** Two racquets side by side, over the floor. */
+  compare?: Comparer;
+  /** The racquets put aside on this device, with their builds. */
+  stand?: Stand;
 }
 let app: App | null = null;
 /** False until the 3D code has settled; routing waits so a detail view never misreports WebGL. */
@@ -185,7 +191,9 @@ async function boot() {
   a.brand = first.kind === 'brand' ? brandNamed(first.slug, brandsOf(a)) : null;
   if (first.kind === 'find') a.find = parseRacquetFind(first.query);
   buildHeader(a);
-  wallCompare(a);
+  a.compare = wallCompare(a);
+  a.stand = racquetStand(a);
+  searchOpen.before(a.stand.button);
   if (isStringsRoute(first)) rooms(a).route(first);
   else {
     enterRoom('racquets');
@@ -205,35 +213,77 @@ async function boot() {
 // ---------- holding one racquet up against another ----------
 
 /** Drag one racquet on the wall onto another (or hold one, then tap another) to see the two side by side. */
-function wallCompare(a: App) {
+/** The stand along the foot of the window: what you put aside, built as you left it. */
+function racquetStand(a: App): Stand {
   const byId = new Map(a.catalog.racquets.map((r) => [r.id, r] as const));
-  const drawnOf = (id: string) => {
-    const on = wall.querySelector<HTMLElement>(`[data-racquet="${CSS.escape(id)}"]`);
-    const canvas = on?.querySelector<HTMLCanvasElement>('.slot:not(.is-out) .bay-canvas, .bay-stage .bay-canvas');
-    const shown = canvas?.closest<HTMLElement>('[data-state]')?.dataset.state;
-    return canvas && (shown === 'ready' || shown === undefined) ? canvas : null;
-  };
+  let store: Storage | null = null;
+  try {
+    store = localStorage;
+  } catch {
+    /* turned off: the stand lasts for this visit */
+  }
+  return stand({
+    store,
+    racquet(id, colourway) {
+      const r = byId.get(id);
+      if (!r) return null;
+      const { shown } = inColourway(r, colourway);
+      return {
+        name: wallName(r),
+        meta: [r.brand, generationLabel(r), shown.colourway].filter(Boolean).join(' · '),
+        swatch: shown.swatch,
+        href: (slot) => (slot.query ? buildRoute(id, slot.colourway, slot.query) : routeFor(id, slot.colourway)),
+      };
+    },
+    draw(stage, slot) {
+      const r = byId.get(slot.racquet);
+      if (!r) return;
+      const { shown } = inColourway(r, slot.colourway);
+      a.thumbs?.prune();
+      const canvas = el('canvas', { class: 'stand-canvas', 'aria-hidden': 'true' });
+      stage.replaceChildren(silhouette(r.specs.headSizeSqIn), canvas);
+      thumbnail(a, shown, stage, canvas, stage.closest<HTMLElement>('.stand-link') ?? stage);
+    },
+    strings: () => loadStrings().then((c) => c.strings),
+    say: (text) => (announce.textContent = text),
+    pickUp: (p, from) => a.compare?.pickUp(p, from),
+  });
+}
+
+function wallCompare(a: App): Comparer {
+  const byId = new Map(a.catalog.racquets.map((r) => [r.id, r] as const));
   const dash = '–';
-  compareOn(wall, {
+  const built = (p: Held) => p.build !== '';
+  return compareOn(document.body, {
     sides(x, y) {
-      const l = byId.get(x);
-      const r = byId.get(y);
+      const l = byId.get(x.id);
+      const r = byId.get(y.id);
       if (!l || !r) return null;
-      const side = (q: Racquet) => ({
-        name: wallName(q), meta: `${q.brand} · ${generationLabel(q)}`, href: routeFor(q.id), swatch: q.swatch,
-        drawn: drawnOf(q.id), flat: silhouette(q.specs.headSizeSqIn),
+      // Two builds of one racquet: the names say which is which.
+      const twins = l.id === r.id;
+      const side = (q: Racquet, p: Held, n: number) => ({
+        name: twins ? `${wallName(q)}, build ${n}` : wallName(q),
+        meta: [`${q.brand} · ${generationLabel(q)}`, built(p) ? 'your build' : null].filter(Boolean).join(' · '),
+        href: built(p) ? buildRoute(q.id, null, p.build) : routeFor(q.id),
+        swatch: q.swatch,
+        draw(stage: HTMLElement) {
+          a.thumbs?.prune(); // the last comparison's canvases
+          const canvas = el('canvas', { class: 'compare-canvas', 'aria-hidden': 'true' });
+          stage.replaceChildren(silhouette(q.specs.headSizeSqIn), canvas);
+          thumbnail(a, q, stage, canvas, stage);
+        },
       });
-      return [side(l), side(r)];
+      return [side(l, x, 1), side(r, y, 2)];
     },
     rows(x, y, later) {
-      const l = byId.get(x)!;
-      const r = byId.get(y)!;
+      const l = byId.get(x.id)!;
+      const r = byId.get(y.id)!;
       const both = (label: string, of: (q: Racquet) => string | null): Row[] => {
         const [lv, rv] = [of(l), of(r)];
         return lv === null && rv === null ? [] : [{ label, left: lv ?? dash, right: rv ?? dash }];
       };
       const n = (v: number | undefined, unit: string) => (v ? `${formatCount(v)} ${unit}` : null);
-      const rows = [
+      const rows = l.id === r.id ? [] : [
         ...both('Head size', (q) => formatHeadSize(q.specs.headSizeSqIn).primary),
         ...both('Length', (q) => formatLength(q.specs.lengthIn).primary),
         ...both('String pattern', (q) => formatPattern(q.specs.stringPattern)),
@@ -243,20 +293,38 @@ function wallCompare(a: App) {
         ...both('Swingweight', (q) => (q.specs.swingweight ? String(q.specs.swingweight) : null)),
         ...both('Stiffness', (q) => (q.specs.stiffnessRa ? `${q.specs.stiffnessRa} RA` : null)),
       ];
+      // A build is put in words once the string list is in, to name its strings.
+      if (built(x) || built(y)) {
+        void loadStrings().then((c) => c.strings, () => null).then((list) => {
+          const [lw, rw] = [x, y].map((p) => buildWords(parseBuild(p.build, list).build, list));
+          const row = (label: string, of: (w: BuildWords) => string | null, none: string): Row[] => {
+            const [lv, rv] = [of(lw), of(rw)];
+            return lv === null && rv === null ? [] : [{ label, left: lv ?? none, right: rv ?? none, order: 1 }];
+          };
+          later([
+            ...row('Strings', (w) => w.strings, 'Stock'),
+            ...row('Tension', (w) => w.tension, 'Stock'),
+            ...row('Lead tape', (w) => w.tape, 'None'),
+            ...row('Grip and dampener', (w) => w.finish, 'None'),
+          ]);
+        });
+      }
+      if (l.id === r.id) return rows;
       // The ratings describe a family's adult frame: a junior size goes without.
       const ratingsOf = (profiles: Map<string, Profile>, q: Racquet) => (isJunior(q) ? null : profiles.get(q.variantOf ?? q.id)?.ratings ?? null);
       void loadProfiles().then((profiles) => {
         const [lr, rr] = [ratingsOf(profiles, l), ratingsOf(profiles, r)];
         if (!lr && !rr) return;
-        later(RATING_KEYS.map((k) => ({ label: RATING_LABEL[k], left: lr ? `${lr[k]} / 5` : dash, right: rr ? `${rr[k]} / 5` : dash })));
+        later(RATING_KEYS.map((k) => ({ label: RATING_LABEL[k], left: lr ? `${lr[k]} / 5` : dash, right: rr ? `${rr[k]} / 5` : dash, order: 2 })));
       }, () => {}); // the specs stand alone
       return rows;
     },
     say: (text) => (announce.textContent = text),
-    nameOf: (id) => {
-      const q = byId.get(id);
-      return q ? `${q.brand} ${wallName(q)}` : id;
+    nameOf: (p) => {
+      const q = byId.get(p.id);
+      return q ? `${q.brand} ${wallName(q)}${built(p) ? ', your build' : ''}` : p.id;
     },
+    under: () => (a.brand ? brandRoute(a.brand) : findRoute(formatRacquetFind(a.find))),
   });
 }
 
@@ -685,6 +753,7 @@ function brandFloor(a: App, brand: string): HTMLElement[] {
     x
       ? el('p', { class: 'floor-tally' }, `${x.lines} ${x.lines === 1 ? 'line' : 'lines'} · ${x.racquets} racquets${x.colourways ? ` · ${x.colourways} colourways` : ''}`)
       : null,
+    shelves.length > 1 ? el('p', { class: 'floor-tip' }, COMPARE_TIP()) : null,
   );
   // Outside the header, so it can stay pinned for the whole floor, not just the header's height.
   const index = shelves.length > 1
@@ -920,6 +989,14 @@ function route() {
     routed = true;
     return;
   }
+  // A comparison opens over whatever floor is showing, or over the home floor.
+  const pair = parsed.kind === 'compare' ? parsed : null;
+  if (!pair) a.compare?.dismiss();
+  else if (!wall.hidden && wall.dataset.floor && document.body.dataset.view === 'wall') {
+    if (!a.compare?.open({ id: pair.a, build: pair.builds[0] }, { id: pair.b, build: pair.builds[1] })) note(noPair(a, pair));
+    routed = true;
+    return;
+  }
   const brand = parsed.kind === 'brand' ? brandNamed(parsed.slug, brandsOf(a)) : null;
   // An unknown brand slug has always read as a racquet called "b" (the notice names it).
   const { racquetId, colourway } =
@@ -950,6 +1027,7 @@ function route() {
     }
     markSigns(a.brand);
     scrollToShelf(shelfId, true);
+    if (pair && !a.compare?.open({ id: pair.a, build: pair.builds[0] }, { id: pair.b, build: pair.builds[1] })) note(noPair(a, pair));
     routed = true;
     return;
   }
@@ -970,9 +1048,16 @@ function route() {
       document.title = brand ? `${brand} · ${baseTitle.split(':')[0]}` : homeTitle(a);
     }
     markSigns(a.brand);
+    if (pair && !a.compare?.open({ id: pair.a, build: pair.builds[0] }, { id: pair.b, build: pair.builds[1] })) note(noPair(a, pair));
   };
   // Moving within a line changes the page in place, so there is nothing to transition between.
   present(change, !!r && page?.lineage === r.lineage);
+}
+
+/** Why a comparison's link opened nothing. */
+function noPair(a: App, pair: { a: string; b: string }): string {
+  const gone = [pair.a, pair.b].filter((id) => !a.catalog.racquets.some((r) => r.id === id));
+  return gone.length ? `There is no racquet with the id “${gone[0]}”, so there is nothing to compare.` : '';
 }
 
 function homeTitle(a: App): string {
@@ -1060,6 +1145,7 @@ function buildHost(a: App): BuildHost {
       signal.addEventListener('abort', () => soundFaces.delete(changed));
     },
     pickRacquet: openSearch,
+    keep: (r, at) => a.stand?.saver(r.id, at) ?? null,
   };
 }
 
@@ -1530,7 +1616,8 @@ function fileArea(a: App, base: Racquet, r: Racquet, colourway: string | null): 
   for (const reach of ['pointerenter', 'focus']) build.addEventListener(reach, () => void loadBuildCode().catch(() => {}), { once: true });
   const guide = el('a', { class: 'build-open guide-open', href: stringingRoute(base.id, colourway) }, 'Stringing', el('span', { class: 'build-what' }, ' guide'));
   for (const reach of ['pointerenter', 'focus']) guide.addEventListener(reach, () => void loadGuideCode().catch(() => {}), { once: true });
-  return [build, guide, ...getFile(a, r)];
+  const keep = a.stand?.saver(base.id, () => ({ colourway, query: '' }));
+  return [build, guide, ...(keep ? [keep] : []), ...getFile(a, r)];
 }
 
 /** The nav's one button and the dialog it opens: the download, loading it in code, file facts and part names. */

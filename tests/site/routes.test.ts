@@ -2,7 +2,7 @@ import { test, expect } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Catalog, StringCatalog } from '../../src/catalog';
-import { parseHash, routeFor, brandRoute, brandSlug, stringsRoute, stringRoute, buildRoute, stringingRoute, type Route, findRoute, stringFindRoute } from '../../site/src/routes';
+import { parseHash, routeFor, brandRoute, brandSlug, stringsRoute, stringRoute, buildRoute, compareRoute, stringingRoute, type Route, findRoute, stringFindRoute } from '../../site/src/routes';
 import { brandNamed } from '../../site/src/catalog-view';
 
 const asset = (name: string) => JSON.parse(readFileSync(join(__dirname, '../../assets', name), 'utf8'));
@@ -92,9 +92,9 @@ test('unknown brand slugs name no brand', () => {
   expect(brandNamed('nope', ['Babolat', 'Head'])).toBeNull();
 });
 
-test('no racquet or placeholder is called b, build, find, strings or stringing', () => {
+test('no racquet or placeholder is called b, build, find, strings, stringing or compare', () => {
   const ids = [...catalog.racquets.map((r) => r.id), ...(catalog.placeholders ?? []).map((p) => p.id)];
-  for (const reserved of ['b', 'build', 'find', 'strings', 'stringing']) expect(ids).not.toContain(reserved);
+  for (const reserved of ['b', 'build', 'find', 'strings', 'stringing', 'compare']) expect(ids).not.toContain(reserved);
 });
 
 test('no string is called b: #/strings/b/<brand> is a brand floor', () => {
@@ -109,4 +109,24 @@ test('a filtered floor has its own address, and nothing picked is the floor itse
   expect(findRoute('play=spin')).toBe('#/find?play=spin');
   expect(stringFindRoute('')).toBe('#/strings');
   expect(stringFindRoute('value=1')).toBe('#/strings/find?value=1');
+});
+
+test('a comparison has its own address, in the order the two were picked', () => {
+  const none: [string, string] = ['', ''];
+  expect(compareRoute('babolat-pure-aero-100', 'head-speed-mp')).toBe('#/compare/babolat-pure-aero-100/head-speed-mp');
+  expect(parseHash('#/compare/babolat-pure-aero-100/head-speed-mp')).toEqual({ kind: 'compare', a: 'babolat-pure-aero-100', b: 'head-speed-mp', builds: none });
+  expect(parseHash('#/compare/babolat-pure-aero-100/head-speed-mp/')).toEqual({ kind: 'compare', a: 'babolat-pure-aero-100', b: 'head-speed-mp', builds: none });
+  // One racquet against itself, or only one, is no comparison and never a racquet page.
+  expect(parseHash('#/compare/head-speed-mp/head-speed-mp')).toEqual({ kind: 'home' });
+  expect(parseHash('#/compare/head-speed-mp')).toEqual({ kind: 'home' });
+  expect(parseHash('#/compare')).toEqual({ kind: 'home' });
+});
+
+test("a comparison carries each side's build, so one racquet can stand against itself built another way", () => {
+  const builds: [string, string] = ['v=1&s=luxilon-alu-power.silver.125&t=50', 'v=1&t=55~53'];
+  const link = compareRoute('head-speed-mp', 'head-speed-mp', builds);
+  expect(link).toBe('#/compare/head-speed-mp/head-speed-mp?a=v%3D1%26s%3Dluxilon-alu-power.silver.125%26t%3D50&b=v%3D1%26t%3D55~53');
+  expect(parseHash(link)).toEqual({ kind: 'compare', a: 'head-speed-mp', b: 'head-speed-mp', builds });
+  expect(parseHash(compareRoute('head-speed-mp', 'wilson-blade-98', ['', builds[1]]))).toEqual({ kind: 'compare', a: 'head-speed-mp', b: 'wilson-blade-98', builds: ['', builds[1]] });
+  expect(parseHash('#/compare/head-speed-mp/wilson-blade-98?a=%E0%A4%A')).toEqual({ kind: 'compare', a: 'head-speed-mp', b: 'wilson-blade-98', builds: ['', ''] });
 });

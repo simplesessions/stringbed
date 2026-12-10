@@ -10,6 +10,8 @@ export type Route =
   | { kind: 'string-brand'; slug: string }
   | { kind: 'string'; id: string; colour: string | null }
   | { kind: 'build'; id: string; colourway: string | null; query: string } // query '' when none
+  // two racquets side by side, in the order they were picked, each with its build (a build page's query, '' for none)
+  | { kind: 'compare'; a: string; b: string; builds: [string, string] }
   // step and beat count from 1; a beat means following along, one string at a time; query: a build's, '' when none
   | { kind: 'stringing'; id: string; colourway: string | null; step: number | null; beat: number | null; view: GuideView | null; how: GuideHow | null; query: string };
 
@@ -35,10 +37,11 @@ const STRING = new RegExp(`^#/strings/(${SLUG})(?:/(${SLUG}))?/?$`);
 const FIND = /^#\/find\/?(?:\?(.*))?$/;
 const STRING_FIND = /^#\/strings\/find\/?(?:\?(.*))?$/;
 const BUILD = new RegExp(`^#/build/(${SLUG})(?:/(${SLUG}))?/?(?:\\?(.*))?$`);
+const COMPARE = new RegExp(`^#/compare/(${SLUG})/(${SLUG})/?(?:\\?(.*))?$`);
 const STRINGING = new RegExp(`^#/stringing/(${SLUG})(?:/(${SLUG}))?/?(?:\\?(.*))?$`);
 
 /** Whole first segments that are never racquet ids. */
-const RESERVED = /^#\/(strings|build|find|stringing)(\/|\?|$)/;
+const RESERVED = /^#\/(strings|build|find|stringing|compare)(\/|\?|$)/;
 
 const GUIDE_KEYS = ['step', 'beat', 'view', 'how'];
 const count = (said: string | undefined): number | null => {
@@ -64,7 +67,7 @@ function guideOf(query: string | undefined): { step: number | null; beat: number
   };
 }
 
-/** Reserved first segments (b, find, strings, build, stringing) are tried before the racquet pattern; anything unreadable is home. */
+/** Reserved first segments (b, find, strings, build, stringing, compare) are tried before the racquet pattern; anything unreadable is home. */
 export function parseHash(hash: string): Route {
   let m: RegExpExecArray | null;
   if ((m = FIND.exec(hash))) return { kind: 'find', query: m[1] ?? '' };
@@ -72,6 +75,10 @@ export function parseHash(hash: string): Route {
   if ((m = BRAND.exec(hash))) return { kind: 'brand', slug: m[1], lineage: m[2] ?? null };
   if ((m = STRING_BRAND.exec(hash))) return { kind: 'string-brand', slug: m[1] };
   if (/^#\/strings\/b\/?$/.test(hash) || /^#\/strings\/?$/.test(hash)) return { kind: 'strings' };
+  if ((m = COMPARE.exec(hash))) {
+    const builds = buildsOf(m[3]);
+    if (m[1] !== m[2] || builds[0] !== builds[1]) return { kind: 'compare', a: m[1], b: m[2], builds };
+  }
   if ((m = BUILD.exec(hash))) return { kind: 'build', id: m[1], colourway: m[2] ?? null, query: m[3] ?? '' };
   if ((m = STRINGING.exec(hash))) return { kind: 'stringing', id: m[1], colourway: m[2] ?? null, ...guideOf(m[3]) };
   if ((m = STRING.exec(hash)) && m[1] !== 'b') return { kind: 'string', id: m[1], colour: m[2] ?? null };
@@ -108,6 +115,28 @@ export function findRoute(query: string): string {
 
 export function stringFindRoute(query: string): string {
   return query ? `#/strings/find?${query}` : '#/strings';
+}
+
+/**
+ * Two racquets held up against each other: a link that opens the comparison. A build (a build page's
+ * query) goes in `a=` or `b=`, escaped, so a racquet can be held up against itself built another way.
+ */
+export function compareRoute(a: string, b: string, builds: readonly [string, string] = ['', '']): string {
+  const query = [builds[0] && `a=${encodeURIComponent(builds[0])}`, builds[1] && `b=${encodeURIComponent(builds[1])}`].filter(Boolean).join('&');
+  return `#/compare/${a}/${b}${query ? `?${query}` : ''}`;
+}
+
+function buildsOf(query: string | undefined): [string, string] {
+  const parts = (query ?? '').split('&');
+  const own = (key: string) => {
+    const said = parts.find((p) => p.startsWith(`${key}=`))?.slice(key.length + 1) ?? '';
+    try {
+      return decodeURIComponent(said);
+    } catch {
+      return '';
+    }
+  };
+  return [own('a'), own('b')];
 }
 
 export function buildRoute(id: string, colourway?: string | null, query = ''): string {

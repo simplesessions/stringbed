@@ -397,6 +397,7 @@ main { flex: 1; padding: 6px var(--pad) 72px; overflow-x: clip; }
   text-transform: uppercase;
 }
 .floor-tally { margin: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.floor-tip { margin: 4px 0 0; color: var(--ink-2); font-size: 0.875rem; }
 .floor-index {
   position: sticky;
   top: 0;
@@ -1422,6 +1423,7 @@ a.gen-tab { display: inline-flex; align-items: center; text-decoration: none; }
 .measure + .measure { margin-inline-start: 6px; }
 
 .build-nav { flex-wrap: wrap; }
+.build-nav-end { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .build-actions { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .button:disabled { border-color: var(--line); background: transparent; color: var(--ink-2); cursor: default; }
 .copy-field { flex: 1 1 100%; }
@@ -2194,9 +2196,13 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .compare-side { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 /* One height for both, so the two stand at one scale, as on the wall. */
 .compare-stage { position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; width: 100%; height: min(42dvh, 340px); border-radius: 12px; background: color-mix(in oklch, var(--swatch, var(--rail)) 13%, var(--wall)); }
-.compare-canvas { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-.compare-stage .compare-canvas { position: static; inset: auto; opacity: 1; }
-.compare-stage .silhouette { height: 92%; width: auto; color: var(--swatch); }
+.compare-canvas, .compare-stage .silhouette { position: absolute; inset: 0; width: 100%; height: 100%; }
+.compare-canvas { opacity: 0; transition: opacity 0.5s var(--ease-out); }
+.compare-stage[data-state='ready'] .compare-canvas { opacity: 1; }
+.compare-stage[data-state='ready'] .silhouette { visibility: hidden; }
+.compare-stage[data-state='loading'] .silhouette { animation: breathe 1.4s ease-in-out infinite alternate; }
+.compare-stage .bay-fault { position: absolute; inset: auto 0 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink-2); font-size: 0.8125rem; }
+.compare-stage .bay-fault[hidden] { display: none; }
 .compare-side figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
 .compare-name { color: var(--ink); font: 760 1.0625rem/1.15 var(--sans); font-stretch: 84%; text-underline-offset: 3px; }
 .compare-meta { color: var(--ink-2); font-size: 0.8125rem; }
@@ -2206,5 +2212,99 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .compare-rows td { width: 38%; padding: 8px 6px; text-align: center; font-weight: 640; }
 .compare-rows tbody tr { border-top: 1px solid var(--line); }
 .compare-rows tr.is-same td { color: var(--ink-2); font-weight: 450; }
-.compare-note { margin: 12px 0 0; color: var(--ink-2); font-size: 0.8125rem; }
-@media (prefers-reduced-motion: reduce) { .compare[open] { animation: none; } }
+.compare-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.compare-note { margin: 0; color: var(--ink-2); font-size: 0.8125rem; }
+.compare-share { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 640; cursor: pointer; }
+.compare-share:hover { background: var(--ink); color: var(--wall); border-color: var(--ink); }
+.compare-share .icon { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .compare[open] { animation: none; }
+  .compare-canvas { transition: none; }
+  .compare-stage[data-state='loading'] .silhouette { animation: none; }
+}
+
+/* ---------- the racquet stand ---------- */
+
+.stand-open {
+  appearance: none; position: relative;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 36px; padding: 6px 12px;
+  border: 1.5px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink);
+  font: inherit; font-size: 0.9375rem; font-weight: 620; font-stretch: 86%;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.stand-open:hover, .stand-open[aria-expanded='true'] { background: var(--wall-2); border-color: transparent; }
+.stand-open .icon { width: 18px; height: 18px; }
+.stand-count { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--ink); color: var(--wall); font: 640 0.75rem/1.4 var(--sans); font-variant-numeric: tabular-nums; text-align: center; }
+.stand-count[hidden] { display: none; }
+/* A nod when something goes up, so the eye finds where it went. */
+.stand-open.is-new { animation: stand-nod 0.6s var(--spring); }
+@keyframes stand-nod { 30% { transform: translateY(-3px) scale(1.06); } }
+
+.stand {
+  position: fixed; inset: auto 0 0; z-index: 25;
+  display: flex; flex-direction: column;
+  max-height: min(400px, 62dvh);
+  padding: 14px var(--pad) calc(12px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--ink);
+  background: var(--wall);
+  box-shadow: 0 -18px 40px -24px oklch(0.23 0.01 75 / 0.35);
+  animation: stand-up 0.45s var(--spring);
+}
+.stand[hidden] { display: none; }
+@keyframes stand-up { from { transform: translateY(40%); opacity: 0; } }
+/* The page keeps its foot clear of the stand. */
+body.has-stand { padding-bottom: min(400px, 62dvh); }
+.stand-head { display: flex; align-items: center; gap: 16px; }
+.stand-title { margin: 0; font: 800 1.25rem/1 var(--sans); font-stretch: 72%; text-transform: uppercase; letter-spacing: 0.02em; }
+.stand-tip { flex: 1; margin: 0; color: var(--ink-2); font-size: 0.875rem; }
+.stand-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-inline-start: auto; border-radius: 999px; border: 1.5px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+.stand-close:hover { background: var(--ink); color: var(--wall); }
+.stand-close .icon { width: 17px; height: 17px; }
+.stand-empty { margin: 18px 0 8px; max-width: 52ch; color: var(--ink-2); }
+.stand-empty[hidden] { display: none; }
+
+.stand-rack {
+  display: flex; gap: 18px; margin: 10px calc(-1 * var(--pad)) 0; padding: 4px var(--pad) 6px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin;
+}
+.stand-slot { position: relative; flex: none; width: 128px; scroll-snap-align: start; }
+.stand-link { display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; -webkit-touch-callout: none; }
+/* The rack's rail runs under every stage, as on the wall. */
+.stand-stage { position: relative; display: block; height: clamp(120px, 22dvh, 200px); margin-bottom: 8px; border-bottom: 3px solid var(--rail); }
+.stand-canvas, .stand-stage .silhouette { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stand-canvas { opacity: 0; transition: opacity 0.5s var(--ease-out); }
+.stand-stage[data-state='ready'] .stand-canvas { opacity: 1; }
+.stand-stage[data-state='ready'] .silhouette { visibility: hidden; }
+.stand-stage .silhouette { color: var(--swatch); }
+.stand-stage .bay-fault { position: absolute; inset: auto 0 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.75rem; }
+.stand-stage .bay-fault[hidden] { display: none; }
+.stand-name { font: 760 1rem/1.15 var(--sans); font-stretch: 84%; }
+.stand-link:hover .stand-name { text-decoration: underline; text-underline-offset: 3px; }
+.stand-meta { color: var(--ink-2); font-size: 0.75rem; }
+.stand-build { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--ink); font-size: 0.75rem; line-height: 1.3; }
+.stand-acts { display: flex; gap: 6px; margin-top: 8px; }
+.stand-act { min-height: 32px; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 0.8125rem; font-weight: 640; cursor: pointer; }
+.stand-act:hover { background: var(--ink); color: var(--wall); border-color: var(--ink); }
+.stand-down { display: grid; place-items: center; width: 32px; padding: 0; margin-inline-start: auto; }
+.stand-down .icon { width: 14px; height: 14px; }
+.stand-slot.is-held { opacity: 0.45; }
+.stand-slot.is-drop { outline: 2px dashed var(--ink); outline-offset: 6px; border-radius: 10px; }
+
+/* The racquet page's and the Build page's button. */
+.stand-save { gap: 8px; background: none; cursor: pointer; }
+.stand-save .icon { width: 18px; height: 18px; }
+.stand-save.is-on { background: var(--ink); color: var(--wall); }
+
+@media (max-width: 720px) {
+  .stand-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stand-open { padding-inline: 9px; }
+  .stand-tip { display: none; }
+  .stand-slot { width: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stand, .stand-open.is-new { animation: none; }
+  .stand-canvas { transition: none; }
+}

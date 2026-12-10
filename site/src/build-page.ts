@@ -46,6 +46,8 @@ export interface BuildHost {
   onSound(changed: () => void, signal: AbortSignal): void;
   /** Ask which racquet, and go where it leads. */
   pickRacquet(leadsTo: (id: string) => string, chosen: (href: string) => void): void;
+  /** A button that puts the racquet on the stand with the build as it is when pressed; null with no stand. */
+  keep(r: Racquet, at: () => { colourway: string | null; query: string }): HTMLElement | null;
 }
 interface To {
   colourway: string | null;
@@ -327,7 +329,11 @@ function onePage(host: BuildHost, base: Racquet, first: To, word: string, sendOf
     play(did === 'back' ? 'press' : 'peel');
   });
   host.onSound(tension.sync, signal);
-  const nav = el('nav', { class: 'detail-nav build-nav', 'aria-label': 'Build' }, back, copy, copyField);
+  const keep = host.keep(base, () => {
+    address.flush();
+    return { colourway, query: formatBuild(life.build) };
+  });
+  const nav = el('nav', { class: 'detail-nav build-nav', 'aria-label': 'Build' }, back, el('div', { class: 'build-nav-end' }, keep, copy), copyField);
 
   const title = el('div', { class: 'build-title' },
     el('h1', { class: 'sheet-title', tabindex: '-1' }, `Build my ${base.model}`),
