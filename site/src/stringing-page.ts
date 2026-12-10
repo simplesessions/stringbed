@@ -268,8 +268,8 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   const ways = el('details', { class: 'guide-ways' },
     el('summary', {}, 'Ways through without forcing an awl'),
     el('ol', { class: 'guide-ways-list' }, ...SHARED_WAYS.map((w) => el('li', {}, el('strong', {}, w.title), ' ', w.says))));
-  const shared = el('aside', { class: 'guide-shared', 'aria-label': 'Two strings, one hole' },
-    el('p', { class: 'guide-shared-head' }, el('span', { class: 'guide-shared-mark', 'aria-hidden': 'true' }), 'Two strings, one hole'), sharedSays, ways);
+  const shared = el('aside', { class: 'guide-shared', 'aria-label': 'Tie-off holes: two strings, one hole' },
+    el('p', { class: 'guide-shared-head' }, el('span', { class: 'guide-shared-mark', 'aria-hidden': 'true' }), 'Tie-off holes · two strings, one hole'), sharedSays, ways);
   // A job left part done on this device: pick it up, or start again.
   const resume = el('div', { class: 'guide-resume', hidden: true });
   const card = el('section', { class: 'guide-card', 'aria-live': 'polite', 'aria-atomic': 'true' }, counter, title, beatLine, says, shared, knotSlot, checks, detail);
@@ -589,6 +589,9 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     return out;
   }
   let using = new Set<string>();
+  /** The tie-off holes of the method in use: their names on the frame say so. */
+  const tieHoles = (): Set<string> => new Set(planOf(pattern, maker, method()).shared
+    .filter((s) => s.what !== 'crosses start').map((s) => `${s.at.axis}${s.at.index}${s.at.end}`));
 
   /** A frame was drawn: the hole names follow the frame, and the scrubber the film. */
   function frameDrawn() {
@@ -598,16 +601,18 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     const w = viewer.canvas.clientWidth;
     const h = viewer.canvas.clientHeight;
     const at2 = spots.map((s) => viewer.project(s.at));
-    const said = `${prefs.labels}|${[...using].join()}|${w}x${h}|${at2.map((p) => (p ? `${Math.round(p[0])},${Math.round(p[1])}` : '')).join(';')}`;
+    const said = `${prefs.labels}|${method()}|${[...using].join()}|${w}x${h}|${at2.map((p) => (p ? `${Math.round(p[0])},${Math.round(p[1])}` : '')).join(';')}`;
     if (said === labelled) return;
     labelled = said;
     const now = spots.map((s) => using.has(`${s.hole.at.axis}${s.hole.at.index}${s.hole.at.end}`));
     const fits = fitLabels(at2.map((p, i) => ({ x: p?.[0] ?? NaN, y: p?.[1] ?? NaN, now: now[i] })), LABEL_GAP, { width: w, height: h });
+    const ties = tieHoles();
     tags.forEach((tag, i) => {
       const show = fits[i] && (now[i] || prefs.labels);
       tag.hidden = !show;
       if (!show) return;
       tag.classList.toggle('is-now', now[i]);
+      tag.classList.toggle('is-tie', ties.has(`${spots[i].hole.at.axis}${spots[i].hole.at.index}${spots[i].hole.at.end}`));
       tag.style.transform = `translate(${at2[i]![0].toFixed(1)}px, ${at2[i]![1].toFixed(1)}px) translate(-50%, -50%)`;
     });
   }
