@@ -112,10 +112,10 @@ test.each(patterns)('%i × %i: the holes that take two strings are known from th
   const marked = (s: (typeof steps)[number]) => s.beats.flatMap((b) => b.marks.flatMap((m) => m.kind === 'shared' ? [hk(m.at)] : []));
   // Shown when you get ready, and again when each loop goes in.
   expect(marked(steps[0]).sort()).toEqual(holes.map((h) => hk(h.at)).sort());
-  expect(steps[0].shared.join(' ')).toContain('pull loops');
+  expect(steps[0].shared.join(' ')).toContain('pliers');
   const outward = steps.find((s) => s.title === 'Work the mains outwards')!;
   expect(marked(outward).sort()).toEqual(holes.map((h) => hk(h.at)).sort());
-  // The pull loop goes in on the beat its main is pulled through, before it is tensioned.
+  // Each is marked again on the beat its own main is pulled through.
   for (const b of outward.beats) for (const m of b.marks) if (m.kind === 'shared') expect(b.pulls.some((p) => p.line.index === m.at.index)).toBe(true);
   // Every tie-off goes into a shared hole, through a main already in.
   const ties = steps.flatMap((s) => s.beats.flatMap((b) => b.marks.flatMap((m) => m.kind === 'tie' ? [m] : [])));
@@ -133,7 +133,8 @@ test.each(patterns)('%i × %i: the holes that take two strings are known from th
 });
 
 test('ways through a shared hole start gentle and keep the awl off the grommet', () => {
-  expect(SHARED_WAYS[0].title).toContain('pull loop');
+  expect(SHARED_WAYS[0].title).toContain('point');
+  expect(SHARED_WAYS.some((w) => /pull loop/i.test(w.title + w.says))).toBe(false);
   const awl = SHARED_WAYS.find((w) => w.title.includes('awl'))!;
   expect(awl.says).toContain('rounded tip');
   expect(awl.says).toContain('not the grommet wall');
