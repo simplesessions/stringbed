@@ -2013,6 +2013,8 @@ html.is-guided, html.is-guided body { overflow: hidden; }
   color: var(--ink-2); font: 680 0.625rem/1.2 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; will-change: transform;
 }
 .guide-hole[hidden] { display: none; }
+/* A tie-off hole says so on the frame, wherever its name is shown. */
+.guide-hole.is-tie::after { content: ' · tie-off'; font-weight: 700; }
 .guide-hole.is-skipped { color: var(--ink-2); outline: 1px dashed var(--ink-2); outline-offset: -1px; }
 .guide-hole.is-now { z-index: 1; padding: 2px 6px; background: var(--signal); color: #1c1206; font-size: 0.75rem; font-weight: 800; }
 .guide-sights { position: absolute; z-index: 2; top: 28px; left: 28px; display: flex; gap: 8px; flex-wrap: wrap; }
