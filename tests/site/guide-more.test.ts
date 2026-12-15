@@ -1,7 +1,7 @@
 // The stringing guide's scene beyond the wall film: the other methods, the racquet on a machine,
 // one move held, the scrubber, the knots tied in 3D, the hole names; and the printed card's facts.
-import { test, expect } from 'bun:test';
-import { Box3, Vector3, type Mesh, type Object3D } from 'three';
+import { test, expect, spyOn } from 'bun:test';
+import { Box3, Raycaster, Vector3, type Mesh, type Object3D } from 'three';
 import { bedLines } from '../../src/restring';
 import { KNOTS, TENSIONERS, benchBefore, holesOf, lengthsOf, methodsOf, planOf, stringingSteps, STOCK_SETUP, type KnotId, type Setup } from '../../src/stringing';
 import { GuideScene } from '../../site/src/guide-scene';
@@ -187,5 +187,23 @@ test('the card: the facts of a job, by method', async () => {
     const rows = Object.fromEntries(cardRows({ name: 'B', pattern: p, method: 'two-piece', plan: planOf(p, maker), holes: holesOf(p, planOf(p, maker).skips), lengths: null, setup: STOCK_SETUP, beds: null }));
     for (const hole of made.stringing!.mainsSkip) expect(rows['Mains skip']).toContain(hole);
     expect(rows.Cut).toBeUndefined();
+  }
+});
+
+test('remounting the same frame reuses hole intersections without moving the labels', async () => {
+  const root = await load('realistic/yonex-ezone-100-2022.glb');
+  const scene = new GuideScene(root, bedLines(root)!);
+  const rays = spyOn(Raycaster.prototype, 'intersectObjects');
+  try {
+    const holes = holesOf([16, 19]);
+    const wall = scene.place(holes);
+    expect(rays.mock.calls.length).toBeGreaterThan(0);
+    scene.stand({ tensioner: 'crank', clamps: 'fixed' });
+    const mounted = rays.mock.calls.length;
+    expect(scene.place(holes)).toEqual(wall);
+    expect(rays.mock.calls.length).toBe(mounted);
+  } finally {
+    rays.mockRestore();
+    scene.dispose();
   }
 });
