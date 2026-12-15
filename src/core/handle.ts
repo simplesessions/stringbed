@@ -80,17 +80,17 @@ const FINE_BUTT_CAP_RINGS: [number, number][] = [[0, 0.0158], [0.0005, 0.0172], 
 const FINE_COLLAR_RINGS: [number, number][] = [[-0.0085, 0.0181], [-0.0075, 0.0189], [-0.0055, 0.0192], [-0.001, 0.0192], [0.001, 0.0189], [0.002, 0.0181], [0.005, 0.0166], [COLLAR_ABOVE, COLLAR_APOTHEM_TOP]];
 
 /** One ring of the rounded octagon at apothem `a`, counter-clockwise from +X toward +Z: (x, z) pairs. */
-function roundedOctagon(a: number, stretch: number): [number, number][] {
+function roundedOctagon(a: number, stretch: number, segments = EDGE_SEGMENTS, radius = EDGE_RADIUS): [number, number][] {
   const out: [number, number][] = [];
   const half = Math.PI / SIDES;
   // The rounding's centre sits on the corner's bisector, so that its arc is tangent to both flats.
-  const R = (a - EDGE_RADIUS) / Math.cos(half);
+  const R = (a - radius) / Math.cos(half);
   for (let k = 0; k < SIDES; k++) {
     const phi = (k + 0.5) * 2 * half;
     const cx = R * Math.cos(phi), cz = R * Math.sin(phi);
-    for (let j = 0; j <= EDGE_SEGMENTS; j++) {
-      const th = phi - half + (2 * half * j) / EDGE_SEGMENTS;
-      const x = cx + EDGE_RADIUS * Math.cos(th), z = cz + EDGE_RADIUS * Math.sin(th);
+    for (let j = 0; j <= segments; j++) {
+      const th = phi - half + (2 * half * j) / segments;
+      const x = cx + radius * Math.cos(th), z = cz + radius * Math.sin(th);
       out.push([x + Math.sign(Math.round(x * 1e9)) * stretch, z - Math.sign(Math.round(z * 1e9)) * stretch]);
     }
   }
@@ -98,10 +98,12 @@ function roundedOctagon(a: number, stretch: number): [number, number][] {
 }
 
 /** Rounded octagonal prism through `rings` (y, apothem), smooth along its length; an optional flat top. */
-function roundedPrism(m: RawMesh, rings: [number, number][], stretch: number, capTop: boolean): void {
+function roundedPrism(m: RawMesh, rings: [number, number][], stretch: number, capTop: boolean, collar = false): void {
+  // Softer rubber corners. Keep the grip and heel at their original density.
+  const contour = (a: number) => collar ? roundedOctagon(a, stretch, 4, 0.0036) : roundedOctagon(a, stretch);
   let prev: number[] | null = null;
   for (const [y, a] of rings) {
-    const row = roundedOctagon(a, stretch).map(([x, z]) => m.vertex(x, y, z));
+    const row = contour(a).map(([x, z]) => m.vertex(x, y, z));
     if (prev) {
       for (let k = 0; k < row.length; k++) {
         const k1 = (k + 1) % row.length;
@@ -114,7 +116,7 @@ function roundedPrism(m: RawMesh, rings: [number, number][], stretch: number, ca
   if (capTop) {
     const [y, a] = rings[rings.length - 1];
     const c = m.vertex(0, y, 0);
-    const vs = roundedOctagon(a, stretch).map(([x, z]) => m.vertex(x, y, z));
+    const vs = contour(a).map(([x, z]) => m.vertex(x, y, z));
     for (let k = 0; k < vs.length; k++) m.tri(c, vs[(k + 1) % vs.length], vs[k]);
   }
 }
@@ -214,7 +216,7 @@ export function buildCollar(spec: RacquetSpec, layout: Layout): THREE.BufferGeom
   const y = layout.gripTopY;
   if (isFine(spec)) {
     const m = new RawMesh();
-    roundedPrism(m, FINE_COLLAR_RINGS.map(([dy, a]) => [y + dy, a]), stretchOf(spec), true);
+    roundedPrism(m, FINE_COLLAR_RINGS.map(([dy, a]) => [y + dy, a]), stretchOf(spec), true, true);
     return m.build();
   }
   return octagon(

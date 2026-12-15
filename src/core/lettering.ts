@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { hexToLinear } from './color';
-import { tessellationOf } from './detail';
-import { armRings, findJunction, frameContext, hoopRings, shaftRings, SHAFT_CLEARANCE, type Ring } from './frame';
+import { isFine, tessellationOf } from './detail';
+import { armRings, findJunction, forkSection, frameContext, hoopRings, shaftRings, SHAFT_CLEARANCE, type Ring } from './frame';
+import { projectWord, solidWord } from './solid-lettering';
 import type { Layout } from './layout';
 import type { Vec2 } from './outline';
 import { beamSectionLoop } from './section';
@@ -117,6 +118,7 @@ const GLYPHS: Record<string, Glyph> = {
 export const LETTERS = Object.keys(GLYPHS).join('');
 
 interface Station {
+  u: number;
   s: number; // metres up the arm's centreline from the fork; negative down the shaft
   c: Vec2;
   n: Vec2; // in-plane unit normal, away from the throat opening
@@ -132,14 +134,16 @@ interface Throat {
   floor: number; // lowest s the collar leaves showing
 }
 
-function stations(spec: RacquetSpec, rings: Ring[]): Station[] {
+function stations(spec: RacquetSpec, rings: Ring[], ctx?: ReturnType<typeof frameContext>): Station[] {
   const detail = tessellationOf(spec);
   const profile = spec.geometry.beam.profile;
   let s = 0;
   return rings.map((r, i) => {
     if (i > 0) s += Math.hypot(r.c.x - rings[i - 1].c.x, r.c.y - rings[i - 1].c.y);
-    const top = beamSectionLoop(profile, r.thickness, r.radial, detail).points.filter((p) => p.y >= 0).sort((a, b) => a.x - b.x);
-    return { s, c: r.c, n: { x: -r.t.y, y: r.t.x }, half: r.radial / 2, top };
+    const loop = ctx ? forkSection(ctx, r) : beamSectionLoop(profile, r.thickness, r.radial, detail);
+    const top = loop.points.filter(p => p.y >= 0).sort((a, b) => a.x - b.x || b.y - a.y)
+      .filter((p, i, all) => !i || p.x - all[i - 1].x > 1e-9);
+    return { u: r.u, s, c: r.c, n: { x: -r.t.y, y: r.t.x }, half: r.radial / 2, top };
   });
 }
 
@@ -148,7 +152,7 @@ function throatOf(spec: RacquetSpec, layout: Layout, ctx = frameContext(spec, la
   const rings: Ring[] = [junction, ...armRings(ctx, junction)].reverse();
   const detail = tessellationOf(spec);
   const profile = spec.geometry.beam.profile;
-  const arm = stations(spec, rings);
+  const arm = stations(spec, rings, ctx);
   const s = arm[arm.length - 1].s;
   // The shaft is one section stretched to hold both arms: flat across the middle, then the
   // section's own outer half. Seen from the right arm's centre line, the flat runs in to the
@@ -156,8 +160,9 @@ function throatOf(spec: RacquetSpec, layout: Layout, ctx = frameContext(spec, la
   const half = ctx.armR / 2;
   const shaft = shaftRings(ctx).map((r) => {
     const outer = beamSectionLoop(profile, r.thickness, ctx.armR, detail).points.filter((p) => p.y >= 0 && p.x > 0).sort((a, b) => a.x - b.x);
-    const top = [{ x: -half, y: r.thickness / 2 }, { x: SHAFT_CLEARANCE, y: r.thickness / 2 }, ...outer.map((p) => ({ x: p.x + SHAFT_CLEARANCE, y: p.y }))];
-    return { s: r.c.y - ctx.apex.y, c: { x: half, y: r.c.y }, n: { x: 1, y: 0 }, half, top };
+    const clearance = isFine(spec) ? 0 : SHAFT_CLEARANCE;
+    const top = [{ x: -half, y: r.thickness / 2 }, { x: clearance, y: r.thickness / 2 }, ...outer.map((p) => ({ x: p.x + clearance, y: p.y }))];
+    return { u: r.u, s: r.c.y - ctx.apex.y, c: { x: half, y: r.c.y }, n: { x: 1, y: 0 }, half, top };
   });
   return { arm, shaft, length: s, floor: layout.gripTopY + COLLAR_COVER - ctx.apex.y };
 }
@@ -302,17 +307,10 @@ function smallBox(t: Throat, text: string) {
 }
 
 function layOut(t: Throat, l: NonNullable<RacquetSpec['paint']['lettering']>): Lettering {
-  // Solid names use the same conforming stripes as the Aero. Keep the more
-  // condensed EZONE entirely above the fork. DRIVE runs down onto the shaft.
   if (l.text === 'DRIVE' || l.text === 'EZONE') {
-    const drive = l.text === 'DRIVE';
-    const from = drive ? t.floor + 0.005 : t.length * 0.075;
-    const to = t.length * (drive ? 0.64 : 0.48);
-    const half = drive ? 0.00495 : 0.0034;
-    const face = drive ? { stem: 0.53, bar: 0.245, gap: 0.34, lean: 0.55 }
-      : { stem: 0.22, bar: 0.18, gap: 0.28, lean: 0.12 };
-    const letters = word(l.text, face, from, to, 2 * half, () => half, () => -half, t);
-    const main = stripes((s, w) => letters(s, w).ink, 0.0003, -half, half, from - half, to + half);
+    const main = l.text === 'DRIVE'
+      ? solidWord(l.text, t.floor + .005, t.length * .64, .00495)
+      : solidWord(l.text, t.length * .075, t.length * .48, .0034);
     return { main, dots: [], small: [], fade: [] };
   }
   const from = t.floor + 0.001;
@@ -342,7 +340,7 @@ function layOut(t: Throat, l: NonNullable<RacquetSpec['paint']['lettering']>): L
       const y = letters(s, w).y;
       if (y < SOLID) continue;
       const r = DOT_PITCH * 0.55 * mix(1, 0.28, clamp01((y - SOLID) / (0.97 - SOLID)));
-      if (Math.abs(s) < r + 1e-4 || !shown(s, w, r).ink) continue; // none across the step at the fork
+      if (Math.abs(s) < r + 1e-4 || !shown(s, w, r).ink) continue; // keep each dot on one sweep
       dots.push({ s, w, r });
     }
   }
@@ -396,11 +394,39 @@ export function applyLettering(frame: THREE.BufferGeometry, spec: RacquetSpec, l
 
   const position: number[] = [], normal: number[] = [], color: number[] = [], index: number[] = [];
   const base = frame.getAttribute('position').count;
+  // The inside of the fork changes shape between rings. Interpolating the
+  // section heights there can bury dots in the diagonal of a mesh quad.
+  // Only gather nearby triangles once, while generating the halftone.
+  const fork: THREE.Triangle[] = [];
+  if (lettering?.text === 'AERO' && isFine(spec)) {
+    const pos = frame.attributes.position, ids = frame.index!.array;
+    const point = (i: number) => new THREE.Vector3().fromBufferAttribute(pos, ids[i]);
+    for (let i = 0; i < ids.length; i += 3) {
+      const a = point(i);
+      if (a.z < 0 || Math.abs(a.y - ctx.apex.y) > .045) continue;
+      fork.push(new THREE.Triangle(a, point(i + 1), point(i + 2)));
+    }
+  }
+  const ray = new THREE.Ray(), hit = new THREE.Vector3();
   /** One flat piece: corners as (s, w), in order round it. `side` is 1 for the right of the racquet, -1 for the left. */
   const piece = (corners: number[][], path: Station[], side: number, turn: number, rgb: [number, number, number]) => {
     const first = base + position.length / 3;
     for (const [s, w] of corners) {
       const { p, n } = surface(path, s, w, LETTER_LIFT);
+      if (fork.length && path === t.arm && s < .032 && w <= 0) {
+        p.x *= side;
+        n.x *= side;
+        ray.origin.copy(p).addScaledVector(n, .002);
+        ray.direction.copy(n).negate();
+        for (const { a, b, c } of fork) {
+          if (ray.intersectTriangle(a, b, c, true, hit)) {
+            p.copy(hit).addScaledVector(n, LETTER_LIFT);
+            break;
+          }
+        }
+        p.x *= side;
+        n.x *= side;
+      }
       position.push(side * turn * p.x, p.y, turn * p.z);
       normal.push(side * turn * n.x, n.y, turn * n.z);
       color.push(...rgb);
@@ -423,7 +449,7 @@ export function applyLettering(frame: THREE.BufferGeometry, spec: RacquetSpec, l
       const da = i === 0 ? x.skew[0] / 2 : 0;
       const db = i === stops.length - 2 ? x.skew[1] / 2 : 0;
       const below = (a + b) / 2 < 0;
-      // Keep arm ink off the shaft cap, which extends just beyond the arm at the fork.
+      // Keep each piece on its own sweep, including on capped standard frames.
       const keep = (s: number) => (below ? Math.min(s, -1e-6) : Math.max(s, 0.00002));
       piece([[keep(a - da), x.w - x.half], [keep(a + da), x.w + x.half], [keep(b + db), x.w + x.half], [keep(b - db), x.w - x.half]], below ? t.shaft : t.arm, side, turn, rgb);
     }
@@ -454,19 +480,21 @@ export function applyLettering(frame: THREE.BufferGeometry, spec: RacquetSpec, l
     const ink = hexToLinear(lettering.color);
     const accent = lettering.accent ? hexToLinear(lettering.accent) : ink;
     const ground = lettering.fade ? hexToLinear(lettering.fade) : ink;
-    for (const turn of [1, -1]) { // -1: half a turn about the handle's axis, onto the back
-      if (lettering.text === 'DRIVE') {
-        for (const x of laid.main) {
-          // A narrow red edge follows the trailing stroke without overprinting the blue.
-          stripe({ ...x, from: x.to, to: x.to + 0.00078, skew: [x.skew[1], x.skew[1]] }, 1, turn, accent);
-          stripe(x, 1, turn, ink);
-        }
-        continue;
-      }
-      if (lettering.text === 'EZONE') {
-        for (const x of laid.main) stripe(x, 1, turn, x.from < t.length * 0.315 ? ink : accent);
-        continue;
-      }
+    if (lettering.text === 'DRIVE' || lettering.text === 'EZONE') {
+      const coords = (p: THREE.Vector3, u: number) => {
+        const x = Math.abs(p.x);
+        if (u <= t.arm[0].u) return { s: p.y - ctx.apex.y, w: x - ctx.apex.x };
+        let k = 1;
+        while (k < t.arm.length - 1 && t.arm[k].u < u) k++;
+        const a = t.arm[k - 1], b = t.arm[k];
+        const f = clamp01((u - a.u) / (b.u - a.u));
+        const w = (x - mix(a.c.x, b.c.x, f)) * mix(a.n.x, b.n.x, f)
+          + (p.y - mix(a.c.y, b.c.y, f)) * mix(a.n.y, b.n.y, f);
+        return { s: mix(a.s, b.s, f), w };
+      };
+      projectWord(frame, { position, normal, color, index }, laid.main, coords, ink, accent,
+        lettering.text === 'DRIVE', t.length * .315, LETTER_LIFT);
+    } else for (const turn of [1, -1]) {
       // Short slivers at the roots of the bridge, tapering towards the hoop.
       for (const side of [-1, 1]) {
         const a = t.length * 0.745, b = t.length * 0.855;

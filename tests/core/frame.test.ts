@@ -163,3 +163,23 @@ test('junction rings carry U_JUNCTION, arms run down to U_SHAFT, the bridge carr
     expect(bridge[0].c.x).toBeCloseTo(hoop[hoop.length - 1].c.x, 3); expect(bridge[bridge.length - 1].c.x).toBeCloseTo(-bridge[0].c.x, 9);
   }
 });
+
+test('fine arms and shaft share the entire fork without a flat cap or unpaired edges', () => {
+  const specs = loadAllSpecs();
+  for (const id of ['babolat-pure-drive-team-2025', 'babolat-pure-aero-100', 'wilson-blade-98-v10']) {
+    const s = specs.find(s => s.id === id)!;
+    const y = frameContext(s, layoutOf(s)).apex.y;
+    const g = frameOf(s), pos = g.attributes.position, ids = g.index!.array;
+    const edges = new Map<string, number>();
+    const key = (i: number) => [pos.getX(i), pos.getZ(i)].map(x => Math.round(x * 1e7)).join();
+    for (let i = 0; i < ids.length; i += 3) {
+      const atFork = [ids[i], ids[i + 1], ids[i + 2]].filter(j => Math.abs(pos.getY(j) - y) < 1e-7);
+      if (atFork.length < 2) continue;
+      expect(atFork.length).toBe(2);
+      const edge = atFork.map(key).sort().join('|');
+      edges.set(edge, (edges.get(edge) ?? 0) + 1);
+    }
+    expect(edges.size).toBeGreaterThan(12);
+    for (const count of edges.values()) expect(count).toBe(2);
+  }
+});
