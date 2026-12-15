@@ -87,6 +87,16 @@ const GLYPHS: Record<string, Glyph> = {
     if (d > half) return false;
     return d > half - f.stem * 1.1 || (y > 0.2 && y < 0.2 + f.bar) || y > 1 - f.bar;
   },
+  D: (x, y, w, f) => {
+    const cap = (inset: number, bar: number) => x < w / 2
+      ? y >= bar && y <= 1 - bar
+      : rounded(x, y, w / 2, 0.5, w / 2 - inset, 0.5 - bar);
+    return cap(0, 0) && (x < f.stem || !cap(f.stem, f.bar));
+  },
+  I: (x, _y, w, f) => Math.abs(x - w / 2) < f.stem * 0.64,
+  N: (x, y, w, f) => x < f.stem || x > w - f.stem || Math.abs(x - (w - f.stem) * (1 - y) - f.stem / 2) < f.stem * 0.74,
+  V: (x, y, w, f) => Math.abs(Math.abs(x - w / 2) - (w - f.stem) * y / 2) <= f.stem * 0.55,
+  Z: (x, y, w, f) => y < f.bar || y > 1 - f.bar || Math.abs(x / w - y) < f.bar * 0.78,
   E: (x, y, w, f) => x < f.stem || y < f.bar || y > 1 - f.bar || (Math.abs(y - 0.5) < f.bar / 2 && x < 0.86 * w),
   O: (x, y, w, f) => rounded(x, y, w / 2, 0.5, w / 2, 0.5) && !rounded(x, y, w / 2, 0.5, w / 2 - f.stem, 0.5 - f.bar),
   P: (x, y, w, f) => x < f.stem || bowl(x, y, w, f, 0.4),
@@ -204,17 +214,21 @@ type Ink = (s: number, w: number) => { ink: boolean; y: number };
  * and tops lie across the beam (metres, for its half width there); `height` is their nominal height.
  */
 function word(text: string, face: Face, from: number, to: number, height: number, foot: (half: number) => number, top: (half: number) => number, t: Throat): Ink {
-  const advance = (to - from) / text.length;
+  // Give the narrow I its own advance so DRIVE reads as a continuous word.
+  const narrow = text.indexOf('I');
+  const advance = (to - from) / (text.length - (narrow < 0 ? 0 : 0.55));
   const width = advance / height - face.gap;
   return (s, w) => {
     const half = halfAt(t, s);
     const y = (w - foot(half)) / (top(half) - foot(half));
     if (y < 0 || y > 1) return { ink: false, y };
     const along = s - from - face.lean * (y - 0.5) * height;
-    const i = Math.floor(along / advance);
+    const after = narrow >= 0 && along >= (narrow + 0.45) * advance;
+    const i = Math.floor(along / advance + (after ? 0.55 : 0));
     if (i < 0 || i >= text.length) return { ink: false, y };
-    const x = (along - i * advance) / height - face.gap / 2;
-    return { ink: x >= 0 && x <= width && GLYPHS[text[i]](x, y, width, face), y };
+    const x = (along - (i - (after ? 0.55 : 0)) * advance) / height - face.gap / 2;
+    const wGlyph = i === narrow ? width - 0.55 * advance / height : width;
+    return { ink: x >= 0 && x <= wGlyph && GLYPHS[text[i]](x, y, wGlyph, face), y };
   };
 }
 
@@ -288,6 +302,19 @@ function smallBox(t: Throat, text: string) {
 }
 
 function layOut(t: Throat, l: NonNullable<RacquetSpec['paint']['lettering']>): Lettering {
+  // Solid names use the same conforming stripes as the Aero. Keep the more
+  // condensed EZONE entirely above the fork. DRIVE runs down onto the shaft.
+  if (l.text === 'DRIVE' || l.text === 'EZONE') {
+    const drive = l.text === 'DRIVE';
+    const from = drive ? t.floor + 0.005 : t.length * 0.075;
+    const to = t.length * (drive ? 0.64 : 0.48);
+    const half = drive ? 0.00495 : 0.0034;
+    const face = drive ? { stem: 0.53, bar: 0.245, gap: 0.34, lean: 0.55 }
+      : { stem: 0.22, bar: 0.18, gap: 0.28, lean: 0.12 };
+    const letters = word(l.text, face, from, to, 2 * half, () => half, () => -half, t);
+    const main = stripes((s, w) => letters(s, w).ink, 0.0003, -half, half, from - half, to + half);
+    return { main, dots: [], small: [], fade: [] };
+  }
   const from = t.floor + 0.001;
   const to = MAIN_TO * t.length;
   const height = t.shaft[0].half * (FOOT + TOP);
@@ -425,8 +452,21 @@ export function applyLettering(frame: THREE.BufferGeometry, spec: RacquetSpec, l
   if (lettering) {
     const laid = layOut(t, lettering);
     const ink = hexToLinear(lettering.color);
+    const accent = lettering.accent ? hexToLinear(lettering.accent) : ink;
     const ground = lettering.fade ? hexToLinear(lettering.fade) : ink;
     for (const turn of [1, -1]) { // -1: half a turn about the handle's axis, onto the back
+      if (lettering.text === 'DRIVE') {
+        for (const x of laid.main) {
+          // A narrow red edge follows the trailing stroke without overprinting the blue.
+          stripe({ ...x, from: x.to, to: x.to + 0.00078, skew: [x.skew[1], x.skew[1]] }, 1, turn, accent);
+          stripe(x, 1, turn, ink);
+        }
+        continue;
+      }
+      if (lettering.text === 'EZONE') {
+        for (const x of laid.main) stripe(x, 1, turn, x.from < t.length * 0.315 ? ink : accent);
+        continue;
+      }
       // Short slivers at the roots of the bridge, tapering towards the hoop.
       for (const side of [-1, 1]) {
         const a = t.length * 0.745, b = t.length * 0.855;

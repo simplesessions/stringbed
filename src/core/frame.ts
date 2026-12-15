@@ -55,6 +55,7 @@ const TAPER_MIN = 0.72;
 const THROAT = {
   'open-v': { apex: 0.3, aim: 0.0, out: 0.45, in: 0.22 },
   'open-u': { apex: 0.3, aim: -0.07, out: 0.5, in: 0.45 },
+  'arched-v': { apex: 0.225, aim: 0.052, out: 0.24, in: 0.29 },
   'swept-v': { apex: 0.25, aim: 0.065, out: 0.19, in: 0.32 },
 } as const;
 /** Flat bridge: its centre is raised by this fraction of the radial, and blends into the hoop. */
