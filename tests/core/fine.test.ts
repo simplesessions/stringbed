@@ -191,3 +191,32 @@ test('fine detail does not model o-ports yet, and says so', () => {
   const withFins = buildRacquet(finned).parts.find((p) => p.name === 'bumper')!.geometry;
   expect(withFins.index!.count).toBeGreaterThan(part(base, 'bumper').geometry.index!.count);
 });
+
+test('the Aero shoulder fades stay on both faces above the bands without extra parts', () => {
+  const clean = { ...base, paint: { ...base.paint, shoulderFade: undefined, lettering: undefined } };
+  const dotted = { ...base, paint: { ...base.paint, lettering: undefined } };
+  const start = part(clean, 'frame').geometry.getAttribute('position').count;
+  const frame = part(dotted, 'frame').geometry;
+  const p = frame.getAttribute('position');
+  const corners = new Set<string>();
+  const { headCenterY } = layoutOf(base);
+  for (let i = start; i < p.count; i++) {
+    expect(p.getY(i)).toBeGreaterThan(headCenterY);
+    corners.add([Math.sign(p.getX(i)), Math.sign(p.getZ(i))].join());
+  }
+  expect(corners.size).toBe(4);
+  expect(buildRacquet(base).parts).toHaveLength(8);
+});
+
+test('the throat strip follows the underside of the bridge under the six centre mains', () => {
+  const g = part(base, 'grommets').geometry;
+  const p = g.getAttribute('position'), c = g.getAttribute('color');
+  const floor = layoutOf(base).bridgeY - 0.003;
+  const xs = new Set<number>();
+  for (let i = 0; i < p.count; i++) {
+    if (p.getY(i) < floor && c.getY(i) > 0.5) xs.add(p.getX(i));
+  }
+  const { mains } = stringLines(base, layoutOf(base));
+  expect(Math.min(...xs)).toBeLessThan(mains[5].at);
+  expect(Math.max(...xs)).toBeGreaterThan(mains[10].at);
+});

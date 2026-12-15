@@ -11,7 +11,7 @@ export const realistic: Style = {
   render: (model) =>
     modelToGlb(model, (part) => ({
       baseColor: hexToLinear(part.surface.color),
-      metallic: 0,
+      metallic: part.name === 'frame' ? model.spec.paint.metallic ?? 0 : 0,
       roughness: ROUGHNESS[part.surface.finish],
     })),
 };

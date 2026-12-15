@@ -39,8 +39,6 @@ export const BRIDGE_U = 0.34;
 // ---------------------------------------------------------------------------------------------
 // Shape parameters.
 // ---------------------------------------------------------------------------------------------
-/** Apex of the throat (where the arms merge into the shaft), as a fraction of gripTopY..bridgeY. */
-const APEX_FRACTION = 0.3;
 /**
  * Throat arms widen in-plane from the hoop's radial at the junction to ARM_WIDEN x that at the
  * apex, capped so the shaft (two arms wide) stays narrower than the grip.
@@ -50,13 +48,14 @@ const SHAFT_MAX_WIDTH = 0.025;
 /** tapered-box: radial extent at the shaft as a fraction of the hoop's. */
 const TAPER_MIN = 0.72;
 /**
- * Throat arms. The junction is where the hoop's tangent aims at `apex + (0, aim)`; a lower aim
+ * Throat arms. Apex is the fraction from grip top to bridge where the arms split. The junction is where the hoop's tangent aims at `apex + (0, aim)`; a lower aim
  * point raises the junction and steepens the arm, which with longer handles bows it outward (U).
  * `out` and `in` are cubic Bezier handle lengths as fractions of the junction-apex distance.
  */
 const THROAT = {
-  'open-v': { aim: 0.0, out: 0.45, in: 0.22 },
-  'open-u': { aim: -0.07, out: 0.5, in: 0.45 },
+  'open-v': { apex: 0.3, aim: 0.0, out: 0.45, in: 0.22 },
+  'open-u': { apex: 0.3, aim: -0.07, out: 0.5, in: 0.45 },
+  'swept-v': { apex: 0.25, aim: 0.065, out: 0.19, in: 0.32 },
 } as const;
 /** Flat bridge: its centre is raised by this fraction of the radial, and blends into the hoop. */
 const FLAT_BRIDGE_RAISE = 0.7;
@@ -381,7 +380,7 @@ export function frameContext(spec: RacquetSpec, layout: Layout): FrameContext {
   const arc = [0];
   for (let i = 1; i < inner.length; i++) arc.push(arc[i - 1] + Math.hypot(inner[i].x - inner[i - 1].x, inner[i].y - inner[i - 1].y));
   const armR = Math.min(ARM_WIDEN * beamRadialAt(spec, U_SHAFT), SHAFT_MAX_WIDTH / 2);
-  const apex: Vec2 = { x: armR / 2, y: lerp(layout.gripTopY, layout.bridgeY, APEX_FRACTION) };
+  const apex: Vec2 = { x: armR / 2, y: lerp(layout.gripTopY, layout.bridgeY, THROAT[spec.geometry.throat.style].apex) };
   return { spec, layout, inner, tangents, arc, armR, apex };
 }
 

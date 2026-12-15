@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
 import { hexToLinear } from './color';
 import { FINE, FINE_BUMPER_OUT } from './detail';
-import { beamRadialAt, beamThicknessAt, BRIDGE_U, paintSeams, U_JUNCTION } from './frame';
+import { beamRadialAt, beamThicknessAt, bridgeRings, BRIDGE_U, paintSeams, U_JUNCTION } from './frame';
 import type { Layout } from './layout';
 import type { Vec2 } from './outline';
 import { RawMesh } from './raw';
@@ -121,8 +121,7 @@ function shell(spec: RacquetSpec, u: number, ex: number, ez: number): Vec2[] {
 }
 
 /** The strip's section, `out` proud of the frame: a wall up from the frame, the band, a wall back down. */
-function stripRuns(spec: RacquetSpec, u: number, out: number): Vec2[][] {
-  const cz = channelHalf(spec, u);
+function stripRuns(spec: RacquetSpec, u: number, out: number, cz = channelHalf(spec, u)): Vec2[][] {
   const frame = shell(spec, u, 0, 0);
   const top = shell(spec, u, out, 0);
   const band = resample(between(top, -cz, cz), STRIP_POINTS);
@@ -342,6 +341,33 @@ export function buildFineGrommets(spec: RacquetSpec, layout: Layout): THREE.Buff
 
   const throat = spec.parts.grommets.bridge;
   const throatTint = throat && hexToLinear(throat.color);
+  // The centre mains share a short throat strip. Follow the inset bridge itself,
+  // including its bevel, so the strip stays seated on narrower beams too.
+  if (throat && throatTint) {
+    const centre = mains.filter((_, i) => Math.abs(i - (mains.length - 1) / 2) < throat.mains / 2);
+    const halfWidth = Math.max(0, ...centre.map((l) => Math.abs(l.at))) + 0.01;
+    const bridge = bridgeRings(tc.ctx, tc.fJ);
+    const run = (r: typeof bridge[number], out: number): RunRing => {
+      const nx = -r.t.y, ny = r.t.x;
+      const p = { x: r.c.x - nx * r.radial / 2, y: r.c.y - ny * r.radial / 2, nx, ny, u: BRIDGE_U };
+      const runs = stripRuns(spec, BRIDGE_U, out, r.thickness * 0.28);
+      const scale = r.radial / beamRadialAt(spec, BRIDGE_U);
+      for (const q of new Set(runs.flat())) q.x *= scale;
+      return { p, runs, colour: throatTint };
+    };
+    const strip = bridge.filter((r) => Math.abs(r.c.x) <= halfWidth);
+    const path = strip.map((r) => run(r, STRIP_OUT));
+    sweepRuns(m, [run(strip[0], -SINK), ...path, run(strip[strip.length - 1], -SINK)]);
+    for (const l of centre) {
+      const i = path.findIndex(({ p }) => p.x <= l.at);
+      if (i <= 0) continue;
+      const a = path[i - 1].p, b = path[i].p;
+      const f = (l.at - a.x) / (b.x - a.x);
+      const nx = a.nx + f * (b.nx - a.nx), ny = a.ny + f * (b.ny - a.ny);
+      const d = strip[i].radial + STRIP_OUT;
+      collar(m, [l.at + nx * d, a.y + f * (b.y - a.y) + ny * d, 0], [nx, ny, 0], 1, throatTint);
+    }
+  }
   mains.forEach((l, i) => {
     const side = l.at < 0 ? -1 : 1;
     const ax = Math.abs(l.at);

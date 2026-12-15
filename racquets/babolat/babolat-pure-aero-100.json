@@ -28,7 +28,7 @@
       "profile": "aero"
     },
     "throat": {
-      "style": "open-v",
+      "style": "swept-v",
       "bridge": "curved"
     },
     "features": [],
@@ -38,25 +38,25 @@
     "detail": "fine"
   },
   "paint": {
-    "base": "#445665",
-    "finish": "matte",
+    "base": "#526671",
+    "finish": "satin",
     "zones": [
       {
         "from": 0.57,
         "to": 1,
-        "color": "#2f3c49",
-        "blend": 0.08
+        "color": "#21323d",
+        "blend": 0.135
       },
       {
-        "from": 0.416,
-        "to": 0.521,
-        "color": "#d2f53a"
+        "from": 0.466,
+        "to": 0.566,
+        "color": "#aff519"
       },
       {
         "from": 0,
         "to": 0.31,
-        "color": "#222d3b",
-        "blend": 0.07,
+        "color": "#152631",
+        "blend": 0.035,
         "faces": [
           "front",
           "outer"
@@ -67,8 +67,8 @@
       {
         "from": 0,
         "to": 0.31,
-        "color": "#222d3b",
-        "blend": 0.07,
+        "color": "#152631",
+        "blend": 0.035,
         "faces": [
           "back",
           "outer"
@@ -77,26 +77,20 @@
         "bridge": false
       },
       {
-        "from": 0.306,
-        "to": 0.376,
-        "color": "#d2f53a",
+        "from": 0.351,
+        "to": 0.432,
+        "color": "#aff519",
         "bridge": false
-      },
-      {
-        "from": 0.3397,
-        "to": 0.3403,
-        "color": "#d2f53a",
-        "faces": [
-          "outer"
-        ]
       }
     ],
     "lettering": {
       "text": "AERO",
-      "color": "#d2f53a",
+      "color": "#aff519",
       "small": "PURE",
-      "fade": "#6f8190"
-    }
+      "fade": "#8497a2"
+    },
+    "metallic": 0.42,
+    "shoulderFade": "#96adb6"
   },
   "parts": {
     "grip": {
@@ -114,28 +108,29 @@
     },
     "grommets": {
       "color": "#1a1b1d",
-      "channel": 0.45,
+      "channel": 0.34,
       "zones": [
         {
           "from": 0.7,
           "to": 1,
-          "color": "#d2f53a"
+          "color": "#aff519"
         }
       ],
       "bridge": {
         "mains": 6,
-        "color": "#d2f53a"
+        "color": "#aff519"
       }
     },
     "bumper": {
-      "color": "#25282a"
+      "color": "#171a1e"
     },
     "dampener": null
   },
   "sources": [
     "https://www.tennis-warehouse.com/Babolat_Pure_Aero_2026/descpageRCBAB-BPAR26D.html",
     "https://tennisexpress.com/blogs/news/babolat-pure-aero-2026-tennis-racquet-review",
-    "https://www.tennis-warehouse.com/Babolat_Pure_Aero_2026/descpageRCBAB-BPAR26.html"
+    "https://www.tennis-warehouse.com/Babolat_Pure_Aero_2026/descpageRCBAB-BPAR26.html",
+    "https://www.babolat.com/us/pure-aero-gen9-unstrung/101569.html?dwvar_101569_COLOR_DESCRIPTION_ERP=100"
   ],
   "verified": true,
   "variantLabel": "100",
@@ -158,25 +153,25 @@
         ]
       },
       "paint": {
-        "base": "#445665",
-        "finish": "matte",
+        "base": "#526671",
+        "finish": "satin",
         "zones": [
           {
             "from": 0.57,
             "to": 1,
-            "color": "#2f3c49",
-            "blend": 0.08
+            "color": "#21323d",
+            "blend": 0.135
           },
           {
-            "from": 0.417,
-            "to": 0.522,
-            "color": "#d2f53a"
+            "from": 0.466,
+            "to": 0.566,
+            "color": "#aff519"
           },
           {
             "from": 0,
             "to": 0.31,
-            "color": "#222d3b",
-            "blend": 0.07,
+            "color": "#152631",
+            "blend": 0.035,
             "faces": [
               "front",
               "outer"
@@ -187,8 +182,8 @@
           {
             "from": 0,
             "to": 0.31,
-            "color": "#222d3b",
-            "blend": 0.07,
+            "color": "#152631",
+            "blend": 0.035,
             "faces": [
               "back",
               "outer"
@@ -197,18 +192,20 @@
             "bridge": false
           },
           {
-            "from": 0.31,
-            "to": 0.38,
-            "color": "#d2f53a",
+            "from": 0.351,
+            "to": 0.432,
+            "color": "#aff519",
             "bridge": false
           }
         ],
         "lettering": {
           "text": "AERO",
-          "color": "#d2f53a",
+          "color": "#aff519",
           "small": "PURE",
-          "fade": "#6f8190"
-        }
+          "fade": "#8497a2"
+        },
+        "metallic": 0.42,
+        "shoulderFade": "#96adb6"
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Pure_Aero_98_2026/descpageRCBAB-BPA98R.html"
