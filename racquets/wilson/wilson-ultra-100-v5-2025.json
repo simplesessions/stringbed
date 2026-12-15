@@ -27,24 +27,56 @@
       "profile": "ellipse"
     },
     "throat": {
-      "style": "open-v",
+      "style": "swept-v",
       "bridge": "curved"
     },
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#2f52dc",
-    "finish": "satin",
+    "finish": "gloss",
     "zones": [
       {
         "from": 0.12,
         "to": 0.35,
         "color": "#2d4fd0"
+      },
+      {
+        "from": 0.12,
+        "to": 0.63,
+        "color": "#106cef",
+        "blend": 0.19,
+        "faces": [
+          "outer"
+        ]
+      },
+      {
+        "from": 0.4,
+        "to": 1,
+        "color": "#122981",
+        "blend": 0.29,
+        "faces": [
+          "inner"
+        ]
+      },
+      {
+        "from": 0.65,
+        "to": 1,
+        "color": "#2035aa",
+        "blend": 0.26
+      },
+      {
+        "from": 0,
+        "to": 0.32,
+        "color": "#182fa8",
+        "blend": 0.17
       }
-    ]
+    ],
+    "metallic": 0.39
   },
   "parts": {
     "grip": {
@@ -102,13 +134,14 @@
           "profile": "ellipse"
         },
         "throat": {
-          "style": "open-v",
+          "style": "swept-v",
           "bridge": "curved"
         },
         "features": [],
         "handle": {
           "elongationMm": 3.9
-        }
+        },
+        "detail": "fine"
       },
       "paint": {
         "base": "#2b4fd8",
@@ -118,8 +151,39 @@
             "from": 0.12,
             "to": 0.35,
             "color": "#2a4acc"
+          },
+          {
+            "from": 0.12,
+            "to": 0.63,
+            "color": "#106cef",
+            "blend": 0.19,
+            "faces": [
+              "outer"
+            ]
+          },
+          {
+            "from": 0.4,
+            "to": 1,
+            "color": "#122981",
+            "blend": 0.29,
+            "faces": [
+              "inner"
+            ]
+          },
+          {
+            "from": 0.65,
+            "to": 1,
+            "color": "#2035aa",
+            "blend": 0.26
+          },
+          {
+            "from": 0,
+            "to": 0.32,
+            "color": "#182fa8",
+            "blend": 0.17
           }
-        ]
+        ],
+        "metallic": 0.39
       },
       "parts": {
         "grip": {

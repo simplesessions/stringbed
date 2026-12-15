@@ -180,6 +180,70 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Pure_Drive_Team_2025/descpageRCBAB-BRPTR.html"
+      ],
+      "colourway": "Blue",
+      "colourways": [
+        {
+          "id": "spectra",
+          "name": "Spectra Edition",
+          "year": 2026,
+          "paint": {
+            "base": "#171523",
+            "finish": "gloss",
+            "metallic": 0.54,
+            "zones": [
+              {
+                "from": 0.04,
+                "to": 0.36,
+                "color": "#533881",
+                "blend": 0.11
+              },
+              {
+                "from": 0.33,
+                "to": 0.76,
+                "color": "#22538d",
+                "blend": 0.17
+              },
+              {
+                "from": 0.56,
+                "to": 0.94,
+                "color": "#773568",
+                "blend": 0.16,
+                "faces": [
+                  "front",
+                  "back"
+                ]
+              },
+              {
+                "from": 0.73,
+                "to": 1,
+                "color": "#c28757",
+                "blend": 0.17,
+                "faces": [
+                  "inner"
+                ]
+              },
+              {
+                "from": 0.325,
+                "to": 0.409,
+                "color": "#16171b"
+              },
+              {
+                "from": 0.44,
+                "to": 0.545,
+                "color": "#16171b"
+              }
+            ],
+            "lettering": {
+              "text": "DRIVE",
+              "color": "#c8cdf6",
+              "accent": "#d07189"
+            }
+          },
+          "sources": [
+            "https://www.babolat.com/gb/pure-drive-team-gen11-spectra-edition-unstrung/101585.html"
+          ]
+        }
       ]
     },
     {
@@ -601,5 +665,127 @@
       ],
       "colourway": "Light Blue"
     }
-  ]
+  ],
+  "colourways": [
+    {
+      "id": "wimbledon-2026",
+      "name": "Wimbledon 2026",
+      "year": 2026,
+      "paint": {
+        "base": "#eeeae2",
+        "finish": "satin",
+        "metallic": 0.16,
+        "zones": [
+          {
+            "from": 0,
+            "to": 0.112,
+            "color": "#16171b"
+          },
+          {
+            "from": 0.31,
+            "to": 0.367,
+            "color": "#b4a174"
+          },
+          {
+            "from": 0.412,
+            "to": 0.515,
+            "color": "#16171b"
+          },
+          {
+            "from": 0.35,
+            "to": 0.405,
+            "color": "#16171b"
+          },
+          {
+            "from": 0.76,
+            "to": 1,
+            "color": "#f9f9f4",
+            "faces": [
+              "inner"
+            ]
+          }
+        ],
+        "lettering": {
+          "text": "DRIVE",
+          "color": "#16171b",
+          "accent": "#af9959"
+        }
+      },
+      "sources": [
+        "https://www.babolat.com/gb/pure-drive-wimbledon-2026-unstrung/101566.html",
+        "https://www.babolat.com/gb/tennis/racquets/adults.html"
+      ],
+      "parts": {
+        "grip": {
+          "color": "#f0f1ee"
+        },
+        "buttCap": {
+          "color": "#f0f1ee"
+        }
+      }
+    },
+    {
+      "id": "spectra",
+      "name": "Spectra Edition",
+      "year": 2026,
+      "paint": {
+        "base": "#171523",
+        "finish": "gloss",
+        "metallic": 0.54,
+        "zones": [
+          {
+            "from": 0.04,
+            "to": 0.36,
+            "color": "#533881",
+            "blend": 0.11
+          },
+          {
+            "from": 0.33,
+            "to": 0.76,
+            "color": "#22538d",
+            "blend": 0.17
+          },
+          {
+            "from": 0.56,
+            "to": 0.94,
+            "color": "#773568",
+            "blend": 0.16,
+            "faces": [
+              "front",
+              "back"
+            ]
+          },
+          {
+            "from": 0.73,
+            "to": 1,
+            "color": "#c28757",
+            "blend": 0.17,
+            "faces": [
+              "inner"
+            ]
+          },
+          {
+            "from": 0.325,
+            "to": 0.409,
+            "color": "#16171b"
+          },
+          {
+            "from": 0.44,
+            "to": 0.545,
+            "color": "#16171b"
+          }
+        ],
+        "lettering": {
+          "text": "DRIVE",
+          "color": "#c8cdf6",
+          "accent": "#d07189"
+        }
+      },
+      "sources": [
+        "https://www.babolat.com/us/pure-drive-gen11-spectra-edition-unstrung/101584.html",
+        "https://www.babolat.com/us/tennis/racquets/adults.html"
+      ]
+    }
+  ],
+  "colourway": "Blue"
 }

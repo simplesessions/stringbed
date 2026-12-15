@@ -139,7 +139,7 @@ test('only the letters that are drawn can be asked for, and standard models take
 test('Drive and EZONE names and accent ink are confined to their families', () => {
   for (const s of specs) {
     const family = s.variantOf ?? s.id;
-    const word = family === 'yonex-ezone-100' ? 'EZONE' : family === 'babolat-pure-drive-100' ? 'DRIVE' : undefined;
+    const word = family === 'yonex-ezone-100' || family === 'yonex-ezone-100-2022' ? 'EZONE' : family === 'babolat-pure-drive-100' ? 'DRIVE' : undefined;
     if (!word) {
       expect(['DRIVE', 'EZONE']).not.toContain(s.paint.lettering?.text);
       continue;

@@ -357,7 +357,8 @@
         "unstrungWeightG": 270
       },
       "sources": [
-        "https://www.tennisnuts.com/shop/tennis/tennis-rackets/yonex/percept.html"
+        "https://www.tennisnuts.com/shop/tennis/tennis-rackets/yonex/percept.html",
+        "https://www.yonexmall.com/m2/goods/view.php?category=002&goodsno=7719"
       ],
       "stringing": {
         "mainsStart": "head",
@@ -381,6 +382,54 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
+      },
+      "year": 2025,
+      "geometry": {
+        "head": {
+          "shape": "isometric",
+          "aspect": 1.4
+        },
+        "beam": {
+          "profile": "box"
+        },
+        "throat": {
+          "style": "open-v",
+          "bridge": "flat"
+        },
+        "features": [],
+        "handle": {
+          "elongationMm": 3.8
+        },
+        "detail": "fine"
+      },
+      "colourway": "Navy",
+      "paint": {
+        "base": "#192a40",
+        "finish": "satin",
+        "metallic": 0.2,
+        "zones": [
+          {
+            "from": 0.13,
+            "to": 0.55,
+            "color": "#356567",
+            "blend": 0.16,
+            "faces": [
+              "inner"
+            ]
+          },
+          {
+            "from": 0.5,
+            "to": 0.9,
+            "color": "#344c67",
+            "blend": 0.12
+          },
+          {
+            "from": 0.51,
+            "to": 0.532,
+            "color": "#93c6af",
+            "side": "left"
+          }
+        ]
       }
     }
   ],

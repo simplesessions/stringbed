@@ -132,3 +132,13 @@ tied off (so no starting knot), and the T hole is where the last cross is tied o
 | `head-speed-mp-2024` | SPEED MP & MP L 2024 | 16x19 | 7H, 9H, 7T, 9T | 8H | 7H | 6H, 9T |
 
 The mains start at the end that brings them to the tie-off holes (the chart names no start end).
+
+## 2026-12-15 additions
+
+The [08VC98L](https://www.yonex.com/tennis/08vc98l) and
+[08VC26G](https://www.yonex.com/tennis/racquets/junior/08vc26g) product sheets give a throat start,
+skips at 8H, 7T and 9T, mains tied at 8T and crosses from 8H tied at 6H and 9T.
+[Klipper USA](https://klipperusa.com/pages/yonex-tennis-racquet-patterns) names the 2022 EZONE 110
+explicitly. In our notation it skips 8H and 8T, ties mains at 7T and starts crosses at 8H with
+tie-offs at 6H and 11T. Other new frames without a confirmed generation-specific pattern use the
+guide's general pattern logic.

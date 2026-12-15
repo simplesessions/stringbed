@@ -28,7 +28,7 @@
       "profile": "aero"
     },
     "throat": {
-      "style": "open-v",
+      "style": "swept-v",
       "bridge": "flat"
     },
     "features": [
@@ -36,26 +36,79 @@
     ],
     "handle": {
       "elongationMm": 3.8
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
-    "base": "#c41f3a",
+    "base": "#c61737",
     "finish": "gloss",
+    "metallic": 0.4,
     "zones": [
       {
-        "from": 0.12,
-        "to": 0.35,
-        "color": "#a8152e"
+        "from": 0,
+        "to": 0.32,
+        "color": "#990d32",
+        "blend": 0.16
       },
       {
-        "from": 0.55,
-        "to": 0.8,
-        "color": "#d42b45"
+        "from": 0.25,
+        "to": 0.69,
+        "color": "#f52d46",
+        "blend": 0.14,
+        "faces": [
+          "front",
+          "back"
+        ]
       },
       {
-        "from": 0.93,
+        "from": 0.46,
+        "to": 0.9,
+        "color": "#920d33",
+        "blend": 0.145,
+        "faces": [
+          "outer"
+        ]
+      },
+      {
+        "from": 0.625,
         "to": 1,
-        "color": "#b0182f"
+        "color": "#e60b35",
+        "blend": 0.17
+      },
+      {
+        "from": 0.16,
+        "to": 0.438,
+        "color": "#870d34",
+        "blend": 0.093,
+        "faces": [
+          "inner"
+        ]
+      }
+    ],
+    "ribbons": [
+      {
+        "side": "left",
+        "inner": [
+          0.51,
+          0.525
+        ],
+        "outer": [
+          0.559,
+          0.574
+        ],
+        "color": "#a70e28"
+      },
+      {
+        "side": "right",
+        "inner": [
+          0.51,
+          0.525
+        ],
+        "outer": [
+          0.559,
+          0.574
+        ],
+        "color": "#a70e28"
       }
     ]
   },
@@ -234,7 +287,123 @@
       "sources": [
         "https://www.tennis-warehouse.com/Yonex_VCORE_100D_8th_Gen/descpageRCYONEX-VC1D8G.html"
       ]
+    },
+    {
+      "id": "yonex-vcore-98l-2026",
+      "label": "98L",
+      "model": "VCORE 98L",
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23,
+          23.5,
+          22
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 325
+      },
+      "sources": [
+        "https://www.yonex.com/tennis/08vc98l",
+        "https://www.yonex.co.uk/pages/vcore"
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://www.yonex.com/tennis/08vc98l",
+          "by": "maker"
+        }
+      }
+    },
+    {
+      "id": "yonex-vcore-26-junior-2026",
+      "label": "Junior 26",
+      "model": "VCORE Junior 26",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 26,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24.5,
+          26.5,
+          23
+        ],
+        "unstrungWeightG": 235,
+        "balanceMm": 315
+      },
+      "sources": [
+        "https://www.yonex.com/tennis/racquets/junior/08vc26g",
+        "https://www.yonex.co.uk/pages/vcore"
+      ],
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://www.yonex.com/tennis/racquets/junior/08vc26g",
+          "by": "maker"
+        }
+      }
+    },
+    {
+      "id": "yonex-vcore-25-junior-2026",
+      "model": "VCORE Junior 25",
+      "label": "Junior 25",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 25,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24.5,
+          26.5,
+          23
+        ],
+        "unstrungWeightG": 225,
+        "balanceMm": 305
+      },
+      "sources": [
+        "https://www.yonex.com/tennis/08vc25g"
+      ]
     }
   ],
-  "variantLabel": "100"
+  "variantLabel": "100",
+  "colourway": "Ruby Red"
 }

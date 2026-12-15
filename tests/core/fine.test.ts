@@ -30,11 +30,15 @@ function triangles(g: THREE.BufferGeometry) {
   return { tris: out, degenerate };
 }
 
-test('the three detailed families opt in across their sizes', () => {
+test('each 2025 and 2026 frame from the four brands and both EZONE generations has fine detail', () => {
   const counts = Object.groupBy(fine, (s) => s.variantOf ?? s.id);
   expect(counts['babolat-pure-aero-100']).toHaveLength(15);
   expect(counts['babolat-pure-drive-100']).toHaveLength(14);
-  expect(counts['yonex-ezone-100']).toHaveLength(13);
+  expect(counts['yonex-ezone-100']).toHaveLength(14);
+  expect(counts['yonex-ezone-100-2022']).toHaveLength(15);
+  for (const s of specs) {
+    if (['Babolat', 'Head', 'Wilson', 'Yonex'].includes(s.brand) && [2025, 2026].includes(s.year)) expect(s.geometry.detail, s.id).toBe('fine');
+  }
 });
 
 test('a fine model has the same named parts as a standard one', () => {
@@ -48,17 +52,18 @@ test('every fine model is exactly its published length, measured over the bumper
     expect(trimAllowance(s)).toBe(FINE_BUMPER_OUT);
     expect(l.tipY).toBeCloseTo(l.totalLength - FINE_BUMPER_OUT, 9);
     const box = new THREE.Box3();
-    for (const p of buildRacquet(s).parts) {
+    const model = buildRacquet(s);
+    for (const p of model.parts) {
       p.geometry.computeBoundingBox();
       box.union(p.geometry.boundingBox!);
     }
     expect(Math.abs(box.max.y - l.totalLength)).toBeLessThan(2e-5);
     expect(box.min.y).toBeCloseTo(0, 6);
-    const bumper = part(s, 'bumper').geometry;
+    const bumper = model.parts.find(p => p.name === 'bumper')!.geometry;
     bumper.computeBoundingBox();
     expect(Math.abs(bumper.boundingBox!.max.y - l.totalLength)).toBeLessThan(2e-5);
   }
-});
+}, 30_000);
 
 test('a standard model is untouched: the frame carries the whole length', () => {
   const s = standardOf(base);
@@ -75,7 +80,7 @@ test('fine models fit their own triangle budget and build the same twice', () =>
   }
   const a = buildRacquet(base), b = buildRacquet(base);
   a.parts.forEach((p, i) => expect(Array.from(p.geometry.getAttribute('position').array)).toEqual(Array.from(b.parts[i].geometry.getAttribute('position').array)));
-});
+}, 30_000);
 
 test('there is a grommet barrel at each end of every string, inside the hoop', () => {
   for (const s of [base, fine.find((f) => f.id === 'babolat-carlitos-junior-19')!, fine.find((f) => f.id === 'babolat-pure-aero-98-2026')!]) {

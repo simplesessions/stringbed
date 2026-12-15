@@ -33,16 +33,43 @@
     "features": [],
     "handle": {
       "elongationMm": 3.8
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
-    "base": "#c9d3df",
+    "base": "#c8d4df",
     "finish": "satin",
+    "metallic": 0.47,
     "zones": [
       {
-        "from": 0.12,
-        "to": 0.3,
-        "color": "#b9c4d2"
+        "from": 0,
+        "to": 0.42,
+        "color": "#899fb3",
+        "blend": 0.2
+      },
+      {
+        "from": 0.34,
+        "to": 0.8,
+        "color": "#e3e6e5",
+        "blend": 0.17,
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      {
+        "from": 0.68,
+        "to": 1,
+        "color": "#a4bac9",
+        "blend": 0.21
+      },
+      {
+        "from": 0.195,
+        "to": 0.213,
+        "color": "#7aa4cc",
+        "faces": [
+          "outer"
+        ]
       }
     ]
   },

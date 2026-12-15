@@ -10,9 +10,9 @@ colourway.
 
 ## What's in the library
 
-- 358 modelled racquets from Babolat, Dunlop, Head, Prince, Solinco, Tecnifibre, Wilson and Yonex, as 87 frames
+- 382 modelled racquets from Babolat, Dunlop, Head, Prince, Solinco, Tecnifibre, Wilson and Yonex, as 88 frames
   (one per generation of a line) with their sizes as variants, plus official colourways
-- One binary glTF (`.glb`) per racquet and colourway, about 35 KB each, meshopt-compressed, with no textures
+- One binary glTF (`.glb`) per racquet and colourway, up to 200 KiB each, meshopt-compressed, with no textures
 - Researched racquets without a model yet (`placeholders/`), listed in the gallery
 - 73 strings from 14 brands (`strings.json`), each with its colours, gauges and our own 1-5 ratings,
   and one model of a string spool

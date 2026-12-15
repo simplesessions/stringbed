@@ -27,13 +27,14 @@
       "profile": "ellipse"
     },
     "throat": {
-      "style": "open-v",
+      "style": "swept-v",
       "bridge": "curved"
     },
     "features": [],
     "handle": {
       "elongationMm": 2.8
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#a6e63f",
@@ -49,8 +50,30 @@
         "to": 0.825,
         "color": "#17191b",
         "side": "right"
+      },
+      {
+        "from": 0.375,
+        "to": 0.675,
+        "color": "#85c135",
+        "blend": 0.14,
+        "faces": [
+          "inner"
+        ],
+        "side": "left"
+      },
+      {
+        "from": 0.66,
+        "to": 1,
+        "color": "#b7f04c",
+        "blend": 0.17,
+        "faces": [
+          "front",
+          "back"
+        ],
+        "side": "left"
       }
-    ]
+    ],
+    "metallic": 0.16
   },
   "parts": {
     "grip": {

@@ -1,0 +1,624 @@
+{
+  "brand": "Yonex",
+  "line": "EZONE",
+  "model": "EZONE 100",
+  "geometry": {
+    "head": {
+      "shape": "isometric",
+      "aspect": 1.35
+    },
+    "beam": {
+      "profile": "ellipse"
+    },
+    "throat": {
+      "style": "open-v",
+      "bridge": "flat"
+    },
+    "features": [],
+    "handle": {
+      "elongationMm": 3.8
+    },
+    "detail": "fine"
+  },
+  "parts": {
+    "grip": {
+      "color": "#191c23"
+    },
+    "collar": {
+      "color": "#191c23"
+    },
+    "buttCap": {
+      "color": "#191c23"
+    },
+    "strings": {
+      "color": "#f2f2f2",
+      "gaugeMm": 1.25
+    },
+    "grommets": {
+      "color": "#191c23",
+      "channel": 0.32,
+      "bridge": {
+        "mains": 8,
+        "color": "#9ca7b6"
+      }
+    },
+    "bumper": {
+      "color": "#191c23"
+    },
+    "dampener": null
+  },
+  "verified": true,
+  "id": "yonex-ezone-100-2022",
+  "generation": "7th gen",
+  "year": 2022,
+  "specs": {
+    "headSizeSqIn": 100,
+    "lengthIn": 27,
+    "stringPattern": [
+      16,
+      19
+    ],
+    "beamMm": [
+      23.8,
+      26.5,
+      22.5
+    ],
+    "unstrungWeightG": 300,
+    "balanceMm": 320
+  },
+  "variantLabel": "100",
+  "paint": {
+    "base": "#1b2338",
+    "finish": "satin",
+    "metallic": 0.32,
+    "zones": [
+      {
+        "from": 0.085,
+        "to": 0.61,
+        "color": "#20467b",
+        "blend": 0.16
+      },
+      {
+        "from": 0.12,
+        "to": 0.399,
+        "color": "#15a1c6",
+        "blend": 0.128,
+        "faces": [
+          "outer",
+          "inner"
+        ]
+      },
+      {
+        "from": 0.29,
+        "to": 0.53,
+        "color": "#141e32",
+        "blend": 0.09,
+        "faces": [
+          "front",
+          "back"
+        ]
+      },
+      {
+        "from": 0.51,
+        "to": 0.77,
+        "color": "#20467b",
+        "blend": 0.125,
+        "faces": [
+          "inner"
+        ]
+      },
+      {
+        "from": 0.62,
+        "to": 0.83,
+        "color": "#15a1c6",
+        "side": "right",
+        "faces": [
+          "outer"
+        ],
+        "blend": 0.055,
+        "bridge": false
+      }
+    ],
+    "ribbons": [
+      {
+        "side": "left",
+        "inner": [
+          0.412,
+          0.456
+        ],
+        "outer": [
+          0.367,
+          0.411
+        ],
+        "color": "#15a1c6"
+      },
+      {
+        "side": "left",
+        "inner": [
+          0.477,
+          0.49
+        ],
+        "outer": [
+          0.432,
+          0.445
+        ],
+        "color": "#20467b"
+      },
+      {
+        "side": "right",
+        "inner": [
+          0.672,
+          0.78
+        ],
+        "outer": [
+          0.707,
+          0.815
+        ],
+        "color": "#15a1c6"
+      },
+      {
+        "side": "right",
+        "inner": [
+          0.793,
+          0.805
+        ],
+        "outer": [
+          0.828,
+          0.84
+        ],
+        "color": "#20467b"
+      }
+    ],
+    "lettering": {
+      "text": "EZONE",
+      "color": "#91e6f8",
+      "accent": "#15a1c6"
+    }
+  },
+  "colourway": "Sky Blue",
+  "sources": [
+    "https://yonex-fareast.com/07ezone/",
+    "https://www.tennis-warehouse.com/learning_center/racquet_reviews/EZO10review.html"
+  ],
+  "colourways": [
+    {
+      "id": "aqua-night-black",
+      "name": "Aqua Night Black",
+      "year": 2024,
+      "paint": {
+        "base": "#111519",
+        "finish": "satin",
+        "metallic": 0.32,
+        "zones": [
+          {
+            "from": 0.085,
+            "to": 0.61,
+            "color": "#134450",
+            "blend": 0.16
+          },
+          {
+            "from": 0.12,
+            "to": 0.399,
+            "color": "#18a49c",
+            "blend": 0.128,
+            "faces": [
+              "outer",
+              "inner"
+            ]
+          },
+          {
+            "from": 0.29,
+            "to": 0.53,
+            "color": "#0f141d",
+            "blend": 0.09,
+            "faces": [
+              "front",
+              "back"
+            ]
+          },
+          {
+            "from": 0.51,
+            "to": 0.77,
+            "color": "#134450",
+            "blend": 0.125,
+            "faces": [
+              "inner"
+            ]
+          },
+          {
+            "from": 0.62,
+            "to": 0.83,
+            "color": "#18a49c",
+            "side": "right",
+            "faces": [
+              "outer"
+            ],
+            "blend": 0.055,
+            "bridge": false
+          }
+        ],
+        "ribbons": [
+          {
+            "side": "left",
+            "inner": [
+              0.412,
+              0.456
+            ],
+            "outer": [
+              0.367,
+              0.411
+            ],
+            "color": "#18a49c"
+          },
+          {
+            "side": "left",
+            "inner": [
+              0.477,
+              0.49
+            ],
+            "outer": [
+              0.432,
+              0.445
+            ],
+            "color": "#134450"
+          },
+          {
+            "side": "right",
+            "inner": [
+              0.672,
+              0.78
+            ],
+            "outer": [
+              0.707,
+              0.815
+            ],
+            "color": "#18a49c"
+          },
+          {
+            "side": "right",
+            "inner": [
+              0.793,
+              0.805
+            ],
+            "outer": [
+              0.828,
+              0.84
+            ],
+            "color": "#134450"
+          }
+        ],
+        "lettering": {
+          "text": "EZONE",
+          "color": "#ace7d5",
+          "accent": "#18a49c"
+        }
+      },
+      "sources": [
+        "https://www.yonex.com/news/tennis/ezone-aqua-night-black-new-design-inspired-by-the-night-sea/"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "yonex-ezone-98-2022",
+      "label": "98",
+      "model": "EZONE 98",
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 305,
+        "balanceMm": 315
+      },
+      "inheritColourways": true
+    },
+    {
+      "id": "yonex-ezone-98l-2022",
+      "label": "98L",
+      "model": "EZONE 98L",
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 330
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-98-tour-2022",
+      "label": "98 Tour",
+      "model": "EZONE 98 Tour",
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 315,
+        "balanceMm": 320
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-98-plus-2022",
+      "label": "98+",
+      "model": "EZONE 98+",
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27.5,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 305,
+        "balanceMm": 325
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-100-plus-2022",
+      "label": "100+",
+      "model": "EZONE 100+",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27.5,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.8,
+          26.5,
+          22.5
+        ],
+        "unstrungWeightG": 300,
+        "balanceMm": 330
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-100l-2022",
+      "label": "100L",
+      "model": "EZONE 100L",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.8,
+          26.5,
+          22.5
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 325
+      },
+      "inheritColourways": true
+    },
+    {
+      "id": "yonex-ezone-100sl-2022",
+      "label": "100SL",
+      "model": "EZONE 100SL",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          23.8,
+          26.5,
+          22.5
+        ],
+        "unstrungWeightG": 270,
+        "balanceMm": 330
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-105-2022",
+      "label": "105",
+      "model": "EZONE 105",
+      "specs": {
+        "headSizeSqIn": 105,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          24,
+          26.5,
+          23.5
+        ],
+        "unstrungWeightG": 275,
+        "balanceMm": 330
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-110-2022",
+      "label": "110",
+      "model": "EZONE 110",
+      "specs": {
+        "headSizeSqIn": 110,
+        "lengthIn": 27.25,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          26,
+          29,
+          24
+        ],
+        "unstrungWeightG": 255,
+        "balanceMm": 335
+      },
+      "colourway": "Sky Blue",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "by": "chart",
+          "url": "https://klipperusa.com/pages/yonex-tennis-racquet-patterns"
+        }
+      }
+    },
+    {
+      "id": "yonex-ezone-game-2022",
+      "label": "Game",
+      "model": "EZONE Game",
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          25,
+          21
+        ],
+        "unstrungWeightG": 270,
+        "balanceMm": 330
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-feel-2022",
+      "label": "Feel",
+      "model": "EZONE Feel",
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24,
+          27,
+          24
+        ],
+        "unstrungWeightG": 250,
+        "balanceMm": 350
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-ace-2022",
+      "label": "Ace",
+      "model": "EZONE Ace",
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          24,
+          26.5,
+          23
+        ],
+        "unstrungWeightG": 260,
+        "balanceMm": 345
+      },
+      "colourway": "Sky Blue"
+    },
+    {
+      "id": "yonex-ezone-junior-25-2022",
+      "label": "Junior 25",
+      "model": "EZONE 25\" Junior",
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 25,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24,
+          27,
+          24
+        ],
+        "unstrungWeightG": 240,
+        "balanceMm": 325
+      },
+      "colourway": "Sky Blue",
+      "sources": [
+        "https://www.yonex.co.jp/assets/pdf/catalog/tennis/2024_tennis_catalog.pdf#page=22"
+      ]
+    },
+    {
+      "id": "yonex-ezone-junior-26-2022",
+      "label": "Junior 26",
+      "model": "EZONE 26\" Junior",
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 26,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24,
+          27,
+          24
+        ],
+        "unstrungWeightG": 250,
+        "balanceMm": 330
+      },
+      "colourway": "Sky Blue",
+      "sources": [
+        "https://www.yonex.co.jp/assets/pdf/catalog/tennis/2024_tennis_catalog.pdf#page=22"
+      ]
+    }
+  ]
+}

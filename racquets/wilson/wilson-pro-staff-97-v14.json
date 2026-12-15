@@ -34,7 +34,8 @@
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#3d2419",
@@ -54,8 +55,27 @@
         "from": 0.93,
         "to": 1,
         "color": "#2e1a12"
+      },
+      {
+        "from": 0.28,
+        "to": 0.78,
+        "color": "#995439",
+        "blend": 0.21,
+        "faces": [
+          "outer"
+        ]
+      },
+      {
+        "from": 0.17,
+        "to": 0.62,
+        "color": "#351f20",
+        "blend": 0.17,
+        "faces": [
+          "inner"
+        ]
       }
-    ]
+    ],
+    "metallic": 0.48
   },
   "parts": {
     "grip": {

@@ -33,7 +33,8 @@
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#26304a",
@@ -62,8 +63,18 @@
         "to": 0.422,
         "color": "#f2561f",
         "side": "right"
+      },
+      {
+        "from": 0.595,
+        "to": 1,
+        "color": "#182337",
+        "blend": 0.18,
+        "faces": [
+          "inner"
+        ]
       }
-    ]
+    ],
+    "metallic": 0.14
   },
   "parts": {
     "grip": {
@@ -127,8 +138,18 @@
             "color": "#c0514a",
             "side": "right",
             "bridge": false
+          },
+          {
+            "from": 0.595,
+            "to": 1,
+            "color": "#182337",
+            "blend": 0.18,
+            "faces": [
+              "inner"
+            ]
           }
-        ]
+        ],
+        "metallic": 0.14
       },
       "parts": {
         "grip": {
@@ -150,6 +171,47 @@
       "sources": [
         "https://www.tennis-warehouse.com/Babolat_Boost_Drive_W/descpageRCBAB-BBDWR.html"
       ]
+    },
+    {
+      "id": "wimbledon-2026",
+      "name": "Wimbledon 2026",
+      "year": 2026,
+      "paint": {
+        "base": "#f6f6f2",
+        "finish": "satin",
+        "metallic": 0.14,
+        "zones": [
+          {
+            "from": 0.335,
+            "to": 0.407,
+            "color": "#cbb992"
+          },
+          {
+            "from": 0.45,
+            "to": 0.536,
+            "color": "#cbb992"
+          },
+          {
+            "from": 0.03,
+            "to": 0.26,
+            "color": "#e2d7be",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
+      "sources": [
+        "https://www.babolat.com/us/boost-wimbledon-2026-strung/121270.html"
+      ],
+      "parts": {
+        "grip": {
+          "color": "#f0f1ee"
+        },
+        "buttCap": {
+          "color": "#f0f1ee"
+        }
+      }
     }
   ]
 }

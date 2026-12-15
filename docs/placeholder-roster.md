@@ -87,3 +87,9 @@ The library racquets are not repeated here. Twelve more were promoted on 2026-11
 - **Babolat Pure Strike 98**: Gen4 (January 2024) is still the newest; the 2025 Carbon Grey is a
   cosmetic.
 - Everything else (head, length, pattern, beam, generation) matched where a page gave it.
+
+## 2026-12-15
+
+Eleven records became models or colour choices. Gravity MP XL, IG Speed 25 and 26, VCORE 98L and
+26 are size variants. The six Babolat editions are listed in the racquet roster with their parent
+frames. There are now 45 research-only records, none from Yonex.

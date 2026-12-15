@@ -34,7 +34,8 @@
     "features": [],
     "handle": {
       "elongationMm": 2.8
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#2d3134",
@@ -57,8 +58,30 @@
         "to": 0.828,
         "color": "#f1f1ec",
         "side": "right"
+      },
+      {
+        "from": 0.375,
+        "to": 0.675,
+        "color": "#14181f",
+        "blend": 0.14,
+        "faces": [
+          "inner"
+        ],
+        "side": "left"
+      },
+      {
+        "from": 0.66,
+        "to": 1,
+        "color": "#505461",
+        "blend": 0.17,
+        "faces": [
+          "front",
+          "back"
+        ],
+        "side": "left"
       }
-    ]
+    ],
+    "metallic": 0.35
   },
   "parts": {
     "grip": {
@@ -130,8 +153,30 @@
             "to": 0.836,
             "color": "#ecece8",
             "side": "right"
+          },
+          {
+            "from": 0.375,
+            "to": 0.675,
+            "color": "#14181f",
+            "blend": 0.14,
+            "faces": [
+              "inner"
+            ],
+            "side": "left"
+          },
+          {
+            "from": 0.66,
+            "to": 1,
+            "color": "#505461",
+            "blend": 0.17,
+            "faces": [
+              "front",
+              "back"
+            ],
+            "side": "left"
           }
-        ]
+        ],
+        "metallic": 0.35
       },
       "parts": {
         "grip": {
@@ -193,7 +238,8 @@
         "features": [],
         "handle": {
           "elongationMm": 2.8
-        }
+        },
+        "detail": "fine"
       },
       "paint": {
         "base": "#3b424a",
@@ -216,8 +262,30 @@
             "to": 0.836,
             "color": "#ecece8",
             "side": "right"
+          },
+          {
+            "from": 0.375,
+            "to": 0.675,
+            "color": "#14181f",
+            "blend": 0.14,
+            "faces": [
+              "inner"
+            ],
+            "side": "left"
+          },
+          {
+            "from": 0.66,
+            "to": 1,
+            "color": "#505461",
+            "blend": 0.17,
+            "faces": [
+              "front",
+              "back"
+            ],
+            "side": "left"
           }
-        ]
+        ],
+        "metallic": 0.35
       },
       "parts": {
         "grip": {
@@ -392,7 +460,349 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Head_Speed_Sinner/descpageRCHEAD-HSPSIN.html"
-      ]
+      ],
+      "paint": {
+        "base": "#242427",
+        "finish": "matte",
+        "metallic": 0.26,
+        "zones": [
+          {
+            "from": 0,
+            "to": 0.355,
+            "color": "#131417",
+            "blend": 0.14
+          },
+          {
+            "from": 0.43,
+            "to": 0.81,
+            "color": "#40434a",
+            "blend": 0.13,
+            "faces": [
+              "front",
+              "back"
+            ]
+          },
+          {
+            "from": 0.54,
+            "to": 0.79,
+            "color": "#141519",
+            "side": "right"
+          }
+        ]
+      },
+      "parts": {
+        "grip": {
+          "color": "#16171b"
+        },
+        "collar": {
+          "color": "#16171b"
+        },
+        "buttCap": {
+          "color": "#16171b"
+        },
+        "strings": {
+          "color": "#1d1f21",
+          "gaugeMm": 1.25
+        },
+        "grommets": {
+          "color": "#23272a",
+          "channel": 0.45
+        },
+        "bumper": {
+          "color": "#23272a"
+        },
+        "dampener": null
+      }
+    },
+    {
+      "id": "head-ig-speed-junior-25-2026",
+      "label": "IG Junior 25",
+      "model": "IG Speed Junior 25",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 25,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          22,
+          22,
+          22
+        ],
+        "unstrungWeightG": 240,
+        "balanceMm": 300
+      },
+      "sources": [
+        "https://volkl.sk/img/HEAD-Tennis-2026-EN.pdf#page=32",
+        "https://www.tennis-warehouse.com/Head_IG_Speed_25_Junior_Racquet/descpageRCHEAD-HIGSP25.html"
+      ],
+      "paint": {
+        "base": "#ebece9",
+        "finish": "satin",
+        "zones": [
+          {
+            "from": 0.56,
+            "to": 0.81,
+            "color": "#32373a",
+            "side": "right"
+          },
+          {
+            "from": 0.115,
+            "to": 0.34,
+            "color": "#b5bfc3",
+            "side": "left"
+          },
+          {
+            "from": 0.69,
+            "to": 1,
+            "color": "#555d60",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
+      "parts": {
+        "grip": {
+          "color": "#f1f1ec"
+        },
+        "collar": {
+          "color": "#f1f1ec"
+        },
+        "buttCap": {
+          "color": "#f1f1ec"
+        },
+        "strings": {
+          "color": "#d0df85",
+          "gaugeMm": 1.25
+        },
+        "grommets": {
+          "color": "#23272a",
+          "channel": 0.45
+        },
+        "bumper": {
+          "color": "#23272a"
+        },
+        "dampener": null
+      }
+    },
+    {
+      "id": "head-ig-speed-junior-26-2026",
+      "label": "IG Junior 26",
+      "model": "IG Speed Junior 26",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 26,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          22,
+          22,
+          22
+        ],
+        "unstrungWeightG": 250,
+        "balanceMm": 310
+      },
+      "sources": [
+        "https://volkl.sk/img/HEAD-Tennis-2026-EN.pdf#page=32",
+        "https://www.tennis-warehouse.com/Head_IG_Speed_26_Junior_Racquet/descpageRCHEAD-HIGSP26.html"
+      ],
+      "paint": {
+        "base": "#ebece9",
+        "finish": "satin",
+        "zones": [
+          {
+            "from": 0.56,
+            "to": 0.81,
+            "color": "#32373a",
+            "side": "right"
+          },
+          {
+            "from": 0.115,
+            "to": 0.34,
+            "color": "#b5bfc3",
+            "side": "left"
+          },
+          {
+            "from": 0.69,
+            "to": 1,
+            "color": "#555d60",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
+      "parts": {
+        "grip": {
+          "color": "#f1f1ec"
+        },
+        "collar": {
+          "color": "#f1f1ec"
+        },
+        "buttCap": {
+          "color": "#f1f1ec"
+        },
+        "strings": {
+          "color": "#d0df85",
+          "gaugeMm": 1.25
+        },
+        "grommets": {
+          "color": "#23272a",
+          "channel": 0.45
+        },
+        "bumper": {
+          "color": "#23272a"
+        },
+        "dampener": null
+      }
+    },
+    {
+      "id": "head-ig-speed-junior-21-2026",
+      "label": "IG Junior 21",
+      "model": "IG Speed Junior 21",
+      "sources": [
+        "https://volkl.sk/img/HEAD-Tennis-2026-EN.pdf#page=32"
+      ],
+      "specs": {
+        "headSizeSqIn": 91,
+        "lengthIn": 21,
+        "stringPattern": [
+          16,
+          17
+        ],
+        "beamMm": [
+          20,
+          20,
+          20
+        ],
+        "unstrungWeightG": 200,
+        "balanceMm": 250
+      },
+      "paint": {
+        "base": "#ebece9",
+        "finish": "satin",
+        "zones": [
+          {
+            "from": 0.56,
+            "to": 0.81,
+            "color": "#32373a",
+            "side": "right"
+          },
+          {
+            "from": 0.115,
+            "to": 0.34,
+            "color": "#b5bfc3",
+            "side": "left"
+          },
+          {
+            "from": 0.69,
+            "to": 1,
+            "color": "#555d60",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
+      "parts": {
+        "grip": {
+          "color": "#f1f1ec"
+        },
+        "collar": {
+          "color": "#f1f1ec"
+        },
+        "buttCap": {
+          "color": "#f1f1ec"
+        },
+        "strings": {
+          "color": "#d0df85",
+          "gaugeMm": 1.25
+        },
+        "grommets": {
+          "color": "#23272a",
+          "channel": 0.45
+        },
+        "bumper": {
+          "color": "#23272a"
+        },
+        "dampener": null
+      }
+    },
+    {
+      "id": "head-ig-speed-junior-23-2026",
+      "label": "IG Junior 23",
+      "model": "IG Speed Junior 23",
+      "sources": [
+        "https://volkl.sk/img/HEAD-Tennis-2026-EN.pdf#page=32"
+      ],
+      "specs": {
+        "headSizeSqIn": 95,
+        "lengthIn": 23,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          20,
+          20,
+          20
+        ],
+        "unstrungWeightG": 215,
+        "balanceMm": 275
+      },
+      "paint": {
+        "base": "#ebece9",
+        "finish": "satin",
+        "zones": [
+          {
+            "from": 0.56,
+            "to": 0.81,
+            "color": "#32373a",
+            "side": "right"
+          },
+          {
+            "from": 0.115,
+            "to": 0.34,
+            "color": "#b5bfc3",
+            "side": "left"
+          },
+          {
+            "from": 0.69,
+            "to": 1,
+            "color": "#555d60",
+            "faces": [
+              "outer"
+            ]
+          }
+        ]
+      },
+      "parts": {
+        "grip": {
+          "color": "#f1f1ec"
+        },
+        "collar": {
+          "color": "#f1f1ec"
+        },
+        "buttCap": {
+          "color": "#f1f1ec"
+        },
+        "strings": {
+          "color": "#d0df85",
+          "gaugeMm": 1.25
+        },
+        "grommets": {
+          "color": "#23272a",
+          "channel": 0.45
+        },
+        "bumper": {
+          "color": "#23272a"
+        },
+        "dampener": null
+      }
     }
   ]
 }
