@@ -20,7 +20,7 @@ test('preferences: the stock ones with no store, a broken one or nonsense in it'
 
 test('preferences are kept', () => {
   const store = memory();
-  const mine = { machine: { tensioner: 'drop-weight', clamps: 'flying' }, labels: false, speed: 0.5 } as const;
+  const mine = { machine: { tensioner: 'drop-weight', clamps: 'flying' }, labels: true, speed: 0.5 } as const;
   expect(writePrefs(store, mine)).toBe(true);
   expect(readPrefs(store)).toEqual(mine);
 });

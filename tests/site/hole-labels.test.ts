@@ -1,7 +1,8 @@
 import { test, expect } from 'bun:test';
-import { fitLabels } from '../../site/src/hole-labels';
+import { placeLabels } from '../../site/src/hole-labels';
 
 const bounds = { width: 400, height: 300 };
+const fitLabels = (...args: Parameters<typeof placeLabels>) => placeLabels(...args).map(Boolean);
 
 test('the holes in use are always named; the rest only where there is room', () => {
   const spots = [
@@ -25,4 +26,21 @@ test('zooming in spreads the names out, so more of them show', () => {
   const all = fitLabels(row(36), 30, bounds).filter(Boolean).length;
   expect(few).toBeLessThan(all);
   expect(all).toBe(10);
+});
+
+test('neighbouring tie-offs keep separate labels inside the canvas', () => {
+  const positions = placeLabels([{ x: 384, y: 286, now: true, tie: true }, { x: 366, y: 279, now: true, tie: true }], 36, bounds);
+  const [a, b] = positions.map(p => p!);
+  expect(Math.abs(a.y - b.y)).toBeGreaterThanOrEqual(a.height);
+  for (const p of [a, b]) {
+    expect(p.x + p.width / 2).toBeLessThanOrEqual(bounds.width);
+    expect(p.y + p.height / 2).toBeLessThanOrEqual(bounds.height);
+  }
+});
+
+test('labels leave room to see the string enter the working grommet', () => {
+  const hole = { x: 150, y: 120, now: true };
+  const [active, nearby] = placeLabels([hole, { ...hole, now: false }], 38, bounds);
+  expect(Math.abs(active!.y - hole.y)).toBeGreaterThan(active!.height / 2);
+  expect(nearby).toBeNull();
 });

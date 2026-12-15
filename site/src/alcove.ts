@@ -288,6 +288,13 @@ export class Alcove {
     this.quad.add(plane);
   }
 
+  /** A mid-tone work surface keeps white strings and dark frames legible together. */
+  set stringing(active: boolean) {
+    (this.uniforms.shade.value as Color).setHex(active ? 0x303a3f : 0xc3b5a2);
+    (this.uniforms.pool.value as Color).setHex(active ? 0x68777a : 0xe9dece);
+    (this.uniforms.shadowTint.value as Color).setHex(active ? 0x283237 : 0x8a7460);
+  }
+
   /** 0: only the racquet is drawn, 1: the alcove is fully lit. */
   set reveal(v: number) {
     this.uniforms.reveal.value = v;

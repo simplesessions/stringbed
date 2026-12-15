@@ -432,6 +432,7 @@ export class Viewer {
         if (part) part.visible = true;
       }
       this.overlaid = null;
+      this.alcove.stringing = false;
     }
     this.dirty = true;
     if (!o) return true;
@@ -442,6 +443,7 @@ export class Viewer {
     }
     o.root.add(o.node);
     this.overlaid = o;
+    this.alcove.stringing = true;
     return true;
   }
 
