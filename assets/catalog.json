@@ -766,7 +766,7 @@
         ],
         "unstrungWeightG": 215
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -780,13 +780,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-drive-junior-23-2025.glb",
-          "bytes": 35452,
-          "triangles": 4836
+          "bytes": 172332,
+          "triangles": 25477
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Drive Junior 23",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-drive-junior-24-2025",
@@ -808,7 +809,7 @@
           23
         ]
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -822,13 +823,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-drive-junior-24-2025.glb",
-          "bytes": 35600,
-          "triangles": 4836
+          "bytes": 175148,
+          "triangles": 25497
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Drive Junior 24",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-drive-junior-25-2025",
@@ -851,7 +853,7 @@
         ],
         "unstrungWeightG": 230
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -865,13 +867,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-drive-junior-25-2025.glb",
-          "bytes": 35460,
-          "triangles": 4836
+          "bytes": 172868,
+          "triangles": 25337
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Drive Junior 25",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-evo-aero-2022",
@@ -2939,7 +2942,7 @@
         "balanceMm": 320,
         "stiffnessRa": 72
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -2953,8 +2956,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-100.glb",
-          "bytes": 35748,
-          "triangles": 4852
+          "bytes": 179624,
+          "triangles": 26121
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3016,7 +3019,8 @@
           "id": "babolat-pure-drive-junior-26-light-blue-2025",
           "label": "Junior 26 Light Blue"
         }
-      ]
+      ],
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-100-2020",
@@ -3188,7 +3192,7 @@
         ],
         "unstrungWeightG": 285
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3202,13 +3206,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-107-2025.glb",
-          "bytes": 35704,
-          "triangles": 4852
+          "bytes": 179928,
+          "triangles": 26141
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "107",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-110-2021",
@@ -3315,7 +3320,7 @@
           21
         ]
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3329,14 +3334,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-98-2025.glb",
-          "bytes": 35772,
-          "triangles": 4860
+          "bytes": 178792,
+          "triangles": 26113
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "98",
       "variantOf": "babolat-pure-drive-100",
-      "colourway": "Blue"
+      "colourway": "Blue",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-junior-25-2020",
@@ -3401,7 +3407,7 @@
         ],
         "unstrungWeightG": 240
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3415,13 +3421,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-25-2025.glb",
-          "bytes": 35516,
-          "triangles": 4836
+          "bytes": 174176,
+          "triangles": 25341
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Junior 25",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-junior-25-light-blue-2025",
@@ -3443,7 +3450,7 @@
           23
         ]
       },
-      "swatch": "#3cc4de",
+      "swatch": "#52c8e9",
       "parts": [
         "frame",
         "bumper",
@@ -3457,14 +3464,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-25-light-blue-2025.glb",
-          "bytes": 35544,
-          "triangles": 4836
+          "bytes": 175204,
+          "triangles": 25341
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Junior 25 Light Blue",
       "variantOf": "babolat-pure-drive-100",
-      "colourway": "Light Blue"
+      "colourway": "Light Blue",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-junior-26-2020",
@@ -3529,7 +3537,7 @@
         ],
         "unstrungWeightG": 250
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3543,13 +3551,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-26-2025.glb",
-          "bytes": 35820,
-          "triangles": 4852
+          "bytes": 178808,
+          "triangles": 26021
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Junior 26",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-junior-26-light-blue-2025",
@@ -3571,7 +3580,7 @@
           23
         ]
       },
-      "swatch": "#3cc4de",
+      "swatch": "#52c8e9",
       "parts": [
         "frame",
         "bumper",
@@ -3585,14 +3594,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-26-light-blue-2025.glb",
-          "bytes": 35828,
-          "triangles": 4852
+          "bytes": 179904,
+          "triangles": 26021
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Junior 26 Light Blue",
       "variantOf": "babolat-pure-drive-100",
-      "colourway": "Light Blue"
+      "colourway": "Light Blue",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-lite-2021",
@@ -3657,7 +3667,7 @@
         ],
         "unstrungWeightG": 270
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3671,13 +3681,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-lite-2025.glb",
-          "bytes": 35760,
-          "triangles": 4852
+          "bytes": 179636,
+          "triangles": 26121
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Lite",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-plus-2021",
@@ -3742,7 +3753,7 @@
         ],
         "unstrungWeightG": 300
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3756,13 +3767,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-plus-2025.glb",
-          "bytes": 35764,
-          "triangles": 4852
+          "bytes": 178176,
+          "triangles": 25883
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Plus",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-super-lite-2025",
@@ -3785,7 +3797,7 @@
         ],
         "unstrungWeightG": 255
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3799,13 +3811,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-super-lite-2025.glb",
-          "bytes": 35772,
-          "triangles": 4852
+          "bytes": 179648,
+          "triangles": 26121
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Super Lite",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-team-2021",
@@ -3870,7 +3883,7 @@
         ],
         "unstrungWeightG": 285
       },
-      "swatch": "#4aa3d6",
+      "swatch": "#419fd2",
       "parts": [
         "frame",
         "bumper",
@@ -3884,13 +3897,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-team-2025.glb",
-          "bytes": 35760,
-          "triangles": 4852
+          "bytes": 179636,
+          "triangles": 26121
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Team",
-      "variantOf": "babolat-pure-drive-100"
+      "variantOf": "babolat-pure-drive-100",
+      "detail": "fine"
     },
     {
       "id": "babolat-pure-drive-tour-2021",
@@ -15824,7 +15838,7 @@
         ],
         "unstrungWeightG": 300
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -15838,8 +15852,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100.glb",
-          "bytes": 35392,
-          "triangles": 4852
+          "bytes": 171072,
+          "triangles": 25164
         }
       },
       "lineage": "yonex-ezone",
@@ -15904,12 +15918,12 @@
           "id": "espresso-brown",
           "name": "Espresso Brown",
           "year": 2026,
-          "swatch": "#3e2c25",
+          "swatch": "#594138",
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-100--espresso-brown.glb",
-              "bytes": 35424,
-              "triangles": 4852
+              "bytes": 169848,
+              "triangles": 25164
             }
           }
         }
@@ -15935,7 +15949,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-100-sl-2025",
@@ -15957,7 +15972,7 @@
           23
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -15971,13 +15986,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100-sl-2025.glb",
-          "bytes": 35364,
-          "triangles": 4844
+          "bytes": 169340,
+          "triangles": 24888
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "100 SL",
       "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-100-sl-2025--espresso-brown.glb",
+              "bytes": 168152,
+              "triangles": 24888
+            }
+          }
+        }
+      ],
       "stringing": {
         "mainsStart": "throat",
         "mainsSkip": [
@@ -15999,7 +16030,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-100-plus-2025",
@@ -16021,7 +16053,7 @@
           23
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16035,8 +16067,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100-plus-2025.glb",
-          "bytes": 35388,
-          "triangles": 4852
+          "bytes": 171868,
+          "triangles": 25299
         }
       },
       "lineage": "yonex-ezone",
@@ -16063,7 +16095,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-100l-2025",
@@ -16085,7 +16118,7 @@
           23
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16099,13 +16132,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100l-2025.glb",
-          "bytes": 35404,
-          "triangles": 4852
+          "bytes": 171084,
+          "triangles": 25164
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "100L",
       "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-100l-2025--espresso-brown.glb",
+              "bytes": 169860,
+              "triangles": 25164
+            }
+          }
+        }
+      ],
       "stringing": {
         "mainsStart": "throat",
         "mainsSkip": [
@@ -16127,7 +16176,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-105-2025",
@@ -16149,7 +16199,7 @@
           23
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16163,13 +16213,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-105-2025.glb",
-          "bytes": 35204,
-          "triangles": 4852
+          "bytes": 173180,
+          "triangles": 25525
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "105",
       "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-105-2025--espresso-brown.glb",
+              "bytes": 171948,
+              "triangles": 25525
+            }
+          }
+        }
+      ],
       "stringing": {
         "mainsStart": "throat",
         "mainsSkip": [
@@ -16190,7 +16256,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-110-2025",
@@ -16212,7 +16279,7 @@
           24
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16226,13 +16293,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-110-2025.glb",
-          "bytes": 35008,
-          "triangles": 4844
+          "bytes": 172192,
+          "triangles": 25307
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "110",
       "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-110-2025--espresso-brown.glb",
+              "bytes": 170980,
+              "triangles": 25307
+            }
+          }
+        }
+      ],
       "stringing": {
         "mainsStart": "throat",
         "mainsSkip": [
@@ -16253,7 +16336,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-115-2025",
@@ -16275,7 +16359,7 @@
           25
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16289,13 +16373,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-115-2025.glb",
-          "bytes": 35116,
-          "triangles": 4844
+          "bytes": 172692,
+          "triangles": 25378
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "115",
       "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-115-2025--espresso-brown.glb",
+              "bytes": 171464,
+              "triangles": 25378
+            }
+          }
+        }
+      ],
       "stringing": {
         "mainsStart": "throat",
         "mainsSkip": [
@@ -16316,7 +16416,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-junior-25",
@@ -16338,7 +16439,7 @@
           23
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16352,8 +16453,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-junior-25.glb",
-          "bytes": 35376,
-          "triangles": 4844
+          "bytes": 169724,
+          "triangles": 25089
         }
       },
       "lineage": "yonex-ezone",
@@ -16380,7 +16481,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-junior-26",
@@ -16402,7 +16504,7 @@
           23
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16416,8 +16518,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-junior-26.glb",
-          "bytes": 35376,
-          "triangles": 4844
+          "bytes": 170200,
+          "triangles": 25128
         }
       },
       "lineage": "yonex-ezone",
@@ -16444,7 +16546,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-98-2025",
@@ -16466,7 +16569,7 @@
           19.5
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16480,13 +16583,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-98-2025.glb",
-          "bytes": 35364,
-          "triangles": 4852
+          "bytes": 170508,
+          "triangles": 25157
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "98",
       "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-98-2025--espresso-brown.glb",
+              "bytes": 169264,
+              "triangles": 25157
+            }
+          }
+        }
+      ],
       "stringing": {
         "mainsStart": "head",
         "mainsSkip": [
@@ -16507,7 +16626,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-98-tour-2025",
@@ -16529,7 +16649,7 @@
           19.5
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16543,13 +16663,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-98-tour-2025.glb",
-          "bytes": 35372,
-          "triangles": 4852
+          "bytes": 170520,
+          "triangles": 25157
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "98 Tour",
       "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-98-tour-2025--espresso-brown.glb",
+              "bytes": 169276,
+              "triangles": 25157
+            }
+          }
+        }
+      ],
       "stringing": {
         "mainsStart": "head",
         "mainsSkip": [
@@ -16570,7 +16706,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-98-plus-2025",
@@ -16592,7 +16729,7 @@
           19.5
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16606,8 +16743,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-98-plus-2025.glb",
-          "bytes": 35336,
-          "triangles": 4852
+          "bytes": 170568,
+          "triangles": 25185
         }
       },
       "lineage": "yonex-ezone",
@@ -16633,7 +16770,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-ace",
@@ -16928,7 +17066,7 @@
           23
         ]
       },
-      "swatch": "#3a62bf",
+      "swatch": "#395eb5",
       "parts": [
         "frame",
         "bumper",
@@ -16942,13 +17080,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-jr-25.glb",
-          "bytes": 35368,
-          "triangles": 4844
+          "bytes": 169716,
+          "triangles": 25089
         }
       },
       "lineage": "yonex-ezone",
       "variantLabel": "Junior 25 (JR)",
-      "variantOf": "yonex-ezone-100"
+      "variantOf": "yonex-ezone-100",
+      "detail": "fine"
     },
     {
       "id": "yonex-junior-25",
@@ -18626,7 +18765,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-drive-junior-23-2025.glb",
-      "bytes": 35452
+      "bytes": 172332
     },
     {
       "id": "babolat-drive-junior-24-2025",
@@ -18641,7 +18780,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-drive-junior-24-2025.glb",
-      "bytes": 35600
+      "bytes": 175148
     },
     {
       "id": "babolat-drive-junior-25-2025",
@@ -18656,7 +18795,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-drive-junior-25-2025.glb",
-      "bytes": 35460
+      "bytes": 172868
     },
     {
       "id": "babolat-evo-aero-2022",
@@ -19301,7 +19440,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-100.glb",
-      "bytes": 35748
+      "bytes": 179624
     },
     {
       "id": "babolat-pure-drive-100-2020",
@@ -19346,7 +19485,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-107-2025.glb",
-      "bytes": 35704
+      "bytes": 179928
     },
     {
       "id": "babolat-pure-drive-110-2021",
@@ -19391,7 +19530,7 @@
       "colourwayName": "Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-98-2025.glb",
-      "bytes": 35772
+      "bytes": 178792
     },
     {
       "id": "babolat-pure-drive-junior-25-2020",
@@ -19421,7 +19560,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-25-2025.glb",
-      "bytes": 35516
+      "bytes": 174176
     },
     {
       "id": "babolat-pure-drive-junior-25-light-blue-2025",
@@ -19436,7 +19575,7 @@
       "colourwayName": "Light Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-25-light-blue-2025.glb",
-      "bytes": 35544
+      "bytes": 175204
     },
     {
       "id": "babolat-pure-drive-junior-26-2020",
@@ -19466,7 +19605,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-26-2025.glb",
-      "bytes": 35820
+      "bytes": 178808
     },
     {
       "id": "babolat-pure-drive-junior-26-light-blue-2025",
@@ -19481,7 +19620,7 @@
       "colourwayName": "Light Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-26-light-blue-2025.glb",
-      "bytes": 35828
+      "bytes": 179904
     },
     {
       "id": "babolat-pure-drive-lite-2021",
@@ -19511,7 +19650,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-lite-2025.glb",
-      "bytes": 35760
+      "bytes": 179636
     },
     {
       "id": "babolat-pure-drive-plus-2021",
@@ -19541,7 +19680,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-plus-2025.glb",
-      "bytes": 35764
+      "bytes": 178176
     },
     {
       "id": "babolat-pure-drive-super-lite-2025",
@@ -19556,7 +19695,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-super-lite-2025.glb",
-      "bytes": 35772
+      "bytes": 179648
     },
     {
       "id": "babolat-pure-drive-team-2021",
@@ -19586,7 +19725,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-team-2025.glb",
-      "bytes": 35760
+      "bytes": 179636
     },
     {
       "id": "babolat-pure-drive-tour-2021",
@@ -23141,7 +23280,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100.glb",
-      "bytes": 35392
+      "bytes": 171072
     },
     {
       "id": "yonex-ezone-100",
@@ -23156,7 +23295,7 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100--espresso-brown.glb",
-      "bytes": 35424
+      "bytes": 169848
     },
     {
       "id": "yonex-ezone-100-sl-2025",
@@ -23168,10 +23307,25 @@
       "year": 2025,
       "variant": "100 SL",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100-sl-2025.glb",
-      "bytes": 35364
+      "bytes": 169340
+    },
+    {
+      "id": "yonex-ezone-100-sl-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100 SL",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "100 SL",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100-sl-2025--espresso-brown.glb",
+      "bytes": 168152
     },
     {
       "id": "yonex-ezone-100-plus-2025",
@@ -23186,7 +23340,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-100-plus-2025.glb",
-      "bytes": 35388
+      "bytes": 171868
     },
     {
       "id": "yonex-ezone-100l-2025",
@@ -23198,10 +23352,25 @@
       "year": 2025,
       "variant": "100L",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100l-2025.glb",
-      "bytes": 35404
+      "bytes": 171084
+    },
+    {
+      "id": "yonex-ezone-100l-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100L",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "100L",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100l-2025--espresso-brown.glb",
+      "bytes": 169860
     },
     {
       "id": "yonex-ezone-105-2025",
@@ -23213,10 +23382,25 @@
       "year": 2025,
       "variant": "105",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-105-2025.glb",
-      "bytes": 35204
+      "bytes": 173180
+    },
+    {
+      "id": "yonex-ezone-105-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 105",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "105",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-105-2025--espresso-brown.glb",
+      "bytes": 171948
     },
     {
       "id": "yonex-ezone-110-2025",
@@ -23228,10 +23412,25 @@
       "year": 2025,
       "variant": "110",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-110-2025.glb",
-      "bytes": 35008
+      "bytes": 172192
+    },
+    {
+      "id": "yonex-ezone-110-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 110",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "110",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-110-2025--espresso-brown.glb",
+      "bytes": 170980
     },
     {
       "id": "yonex-ezone-115-2025",
@@ -23243,10 +23442,25 @@
       "year": 2025,
       "variant": "115",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-115-2025.glb",
-      "bytes": 35116
+      "bytes": 172692
+    },
+    {
+      "id": "yonex-ezone-115-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 115",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "115",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-115-2025--espresso-brown.glb",
+      "bytes": 171464
     },
     {
       "id": "yonex-ezone-junior-25",
@@ -23261,7 +23475,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-junior-25.glb",
-      "bytes": 35376
+      "bytes": 169724
     },
     {
       "id": "yonex-ezone-junior-26",
@@ -23276,7 +23490,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-junior-26.glb",
-      "bytes": 35376
+      "bytes": 170200
     },
     {
       "id": "yonex-ezone-98-2025",
@@ -23288,10 +23502,25 @@
       "year": 2025,
       "variant": "98",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-2025.glb",
-      "bytes": 35364
+      "bytes": 170508
+    },
+    {
+      "id": "yonex-ezone-98-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "98",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98-2025--espresso-brown.glb",
+      "bytes": 169264
     },
     {
       "id": "yonex-ezone-98-tour-2025",
@@ -23303,10 +23532,25 @@
       "year": 2025,
       "variant": "98 Tour",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-tour-2025.glb",
-      "bytes": 35372
+      "bytes": 170520
+    },
+    {
+      "id": "yonex-ezone-98-tour-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98 Tour",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "98 Tour",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98-tour-2025--espresso-brown.glb",
+      "bytes": 169276
     },
     {
       "id": "yonex-ezone-98-plus-2025",
@@ -23321,7 +23565,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-plus-2025.glb",
-      "bytes": 35336
+      "bytes": 170568
     },
     {
       "id": "yonex-ezone-ace",
@@ -23396,7 +23640,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-jr-25.glb",
-      "bytes": 35368
+      "bytes": 169716
     },
     {
       "id": "yonex-junior-25",

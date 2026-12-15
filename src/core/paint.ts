@@ -114,4 +114,76 @@ export function applyPaint(frame: THREE.BufferGeometry, paint: Paint): void {
     out[i * 3] = c[0]; out[i * 3 + 1] = c[1]; out[i * 3 + 2] = c[2];
   }
   frame.setAttribute('color', new THREE.BufferAttribute(out, 3));
+  if (paint.ribbons?.length) applyRibbons(frame, paint.ribbons);
+}
+
+/**
+ * Cut diagonal bands into the painted hoop. Each edge is a straight line in
+ * (u, radial offset), so interpolating the existing triangles keeps the exact
+ * surface and shading. Both sides of an edge get their own colour, with no
+ * floating decals, extra draw calls or textures.
+ */
+function applyRibbons(frame: THREE.BufferGeometry, ribbons: NonNullable<Paint['ribbons']>): void {
+  const attributes = Object.entries(frame.attributes).map(([name, attr]) => ({
+    name, size: attr.itemSize, values: Array.from(attr.array),
+  }));
+  const values = (name: string) => attributes.find((a) => a.name === name)!.values;
+  const pos = values('position'), u = values('u'), side = values('side'), colors = values('color');
+  let indices = Array.from(frame.index!.array);
+  const interpolate = (a: number, b: number, t: number) => {
+    const i = u.length;
+    for (const { size, values } of attributes) {
+      for (let k = 0; k < size; k++) values.push(values[a * size + k] * (1 - t) + values[b * size + k] * t);
+    }
+    return i;
+  };
+  for (const band of ribbons) {
+    const rgb = hexToLinear(band.color);
+    const tinted = new Map<number, number>();
+    const paint = (i: number) => {
+      const cached = tinted.get(i);
+      if (cached !== undefined) return cached;
+      const j = interpolate(i, i, 0);
+      colors.splice(j * 3, 3, ...rgb);
+      tinted.set(i, j);
+      return j;
+    };
+    const next: number[] = [];
+    const emit = (poly: number[]) => {
+      for (let j = 2; j < poly.length; j++) next.push(poly[0], poly[j - 1], poly[j]);
+    };
+    const lo = Math.min(band.outer[0], band.inner[0]), hi = Math.max(band.outer[1], band.inner[1]);
+    for (let i = 0; i < indices.length; i += 3) {
+      let poly = indices.slice(i, i + 3);
+      if (poly.every((j) => u[j] < lo) || poly.every((j) => u[j] > hi) ||
+          (pos[3 * poly[0]] < 0) !== (band.side === 'left')) {
+        emit(poly);
+        continue;
+      }
+      for (const edge of [0, 1]) {
+        const distance = (j: number) => {
+          const f = (1 + side[2 * j]) / 2;
+          return (u[j] - (band.inner[edge] * (1 - f) + band.outer[edge] * f)) * (edge ? -1 : 1);
+        };
+        const inside: number[] = [], outside: number[] = [];
+        for (let j = 0; j < poly.length; j++) {
+          const a = poly[j], b = poly[(j + 1) % poly.length];
+          const da = distance(a), db = distance(b);
+          if (da >= 0) inside.push(a);
+          if (da <= 0) outside.push(a);
+          if (da * db < 0) {
+            const cut = interpolate(a, b, da / (da - db));
+            inside.push(cut);
+            outside.push(cut);
+          }
+        }
+        emit(outside);
+        poly = inside;
+      }
+      emit(poly.map(paint));
+    }
+    indices = next;
+  }
+  for (const { name, size, values } of attributes) frame.setAttribute(name, new THREE.Float32BufferAttribute(values, size));
+  frame.setIndex(indices);
 }

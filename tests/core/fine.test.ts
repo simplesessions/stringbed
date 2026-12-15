@@ -30,9 +30,11 @@ function triangles(g: THREE.BufferGeometry) {
   return { tris: out, degenerate };
 }
 
-test('the Pure Aero 2026 family is modelled in fine detail', () => {
-  expect(fine.length).toBe(15);
-  expect(fine.every((s) => s.id === 'babolat-pure-aero-100' || s.variantOf === 'babolat-pure-aero-100')).toBe(true);
+test('the three detailed families opt in across their sizes', () => {
+  const counts = Object.groupBy(fine, (s) => s.variantOf ?? s.id);
+  expect(counts['babolat-pure-aero-100']).toHaveLength(15);
+  expect(counts['babolat-pure-drive-100']).toHaveLength(14);
+  expect(counts['yonex-ezone-100']).toHaveLength(13);
 });
 
 test('a fine model has the same named parts as a standard one', () => {

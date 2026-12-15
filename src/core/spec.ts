@@ -37,6 +37,8 @@ export interface StringingPattern {
 export interface Variant extends Partial<Pick<RacquetSpec, 'model' | 'generation' | 'year' | 'specs' | 'geometry' | 'paint' | 'parts' | 'sources' | 'verified' | 'colourway' | 'colourways' | 'stringing'>> {
   id: string;
   label: string;
+  /** Opt in only when the same finishes are sold for this size. */
+  inheritColourways?: boolean;
 }
 
 export interface Colourway {
@@ -91,7 +93,7 @@ export interface RacquetSpec {
   geometry: {
     head: { shape: HeadShape; aspect: number }; // aspect = inner length / inner width, 1.2..1.45
     beam: { profile: BeamProfile };
-    throat: { style: 'open-v' | 'open-u' | 'swept-v'; bridge: 'curved' | 'flat' };
+    throat: { style: 'open-v' | 'open-u' | 'swept-v' | 'arched-v'; bridge: 'curved' | 'flat' };
     features: Feature[];
     /**
      * Handle cross-section. elongationMm = pallet width in the string plane (bevel 1 to 5) minus
@@ -111,6 +113,8 @@ export interface RacquetSpec {
     metallic?: number;
     /** Colour of the halftone rows above the side bands. */
     shoulderFade?: HexColor;
+    /** Slanted hoop bands. Inner and outer are the u extents at opposite edges of the beam. */
+    ribbons?: Array<{ side: RacquetSide; inner: [number, number]; outer: [number, number]; color: HexColor }>;
     // from/to are frame coordinate u, 0..1. `faces` limits a zone to some faces of the beam:
     // outer (the edge away from the strings), inner (the string side), front, back. Default: all.
     // `side` limits it to one half of the racquet, as seen from the front (left is -X). Default: both.
@@ -118,13 +122,15 @@ export interface RacquetSpec {
     zones: Array<{ from: number; to: number; color: HexColor; blend?: number; faces?: BeamFace[]; side?: RacquetSide; bridge?: false }>;
     pattern?: { type: 'camo'; color: HexColor; scale: number; seed: number };
     /**
-     * The model name in dotted capitals up the throat arms (`core/lettering.ts`). The owner's one
+     * The model name in original capitals up the throat arms (`core/lettering.ts`). The owner's one
      * exception to the no-wordmarks rule: a model name only (never a maker's name or logo), in our
      * own letterforms, and only the letters that module draws.
      */
     lettering?: {
       text: string;
       color: HexColor;
+      /** Edge ink on DRIVE or the second colour of EZONE. */
+      accent?: HexColor;
       /** A second, small word on the other arm (the "PURE" of a Pure Aero). */
       small?: string;
       /** A dotted fade of this colour up the other arm from the shaft. */
@@ -199,12 +205,15 @@ const zone = z
   .strict()
   .refine((z) => z.from < z.to, { message: 'from must be less than to', path: ['to'] });
 
+const bandRange = z.tuple([z.number().min(0.35).max(1), z.number().min(0.35).max(1)]).refine(([a, b]) => a <= b);
+
 const paintSchema = z
   .object({
     base: hex,
     finish: z.enum(['matte', 'satin', 'gloss']),
     metallic: z.number().min(0).max(1).optional(),
     shoulderFade: hex.optional(),
+    ribbons: z.array(z.object({ side: z.enum(['left', 'right']), inner: bandRange, outer: bandRange, color: hex }).strict()).optional(),
     zones: z.array(zone),
     pattern: z
       .object({ type: z.literal('camo'), color: hex, scale: z.number().positive(), seed: z.number().int() })
@@ -212,7 +221,8 @@ const paintSchema = z
       .optional(),
     lettering: z
       .object({
-        text: z.string().regex(/^[AEOPRU]{1,6}$/, 'lettering is drawn for the letters A, E, O, P, R and U only'),
+        text: z.enum(['AERO', 'DRIVE', 'EZONE']),
+        accent: hex.optional(),
         color: hex,
         small: z.string().regex(/^[AEOPRU]{1,6}$/, 'lettering is drawn for the letters A, E, O, P, R and U only').optional(),
         fade: hex.optional(),
@@ -254,7 +264,7 @@ const baseSpecSchema = z
           .strict(),
         beam: z.object({ profile: z.enum(['box', 'ellipse', 'aero', 'tapered-box']) }).strict(),
         throat: z
-          .object({ style: z.enum(['open-v', 'open-u', 'swept-v']), bridge: z.enum(['curved', 'flat']) })
+          .object({ style: z.enum(['open-v', 'open-u', 'swept-v', 'arched-v']), bridge: z.enum(['curved', 'flat']) })
           .strict(),
         features: z.array(z.enum(['o-ports', 'aero-fins'])),
         handle: z.object({ elongationMm: z.number().min(0).max(8) }).strict().optional(),
@@ -310,6 +320,7 @@ const variantSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'expected kebab-case'),
     label: z.string().min(1),
+    inheritColourways: z.literal(true).optional(),
   })
   .extend(
     baseSpecSchema
@@ -333,9 +344,9 @@ export function lineageOf(spec: Pick<RacquetSpec, 'lineage' | 'brand' | 'line'>)
 
 /** A family's variant as a full spec: the base with the variant's fields in place of its own. */
 export function withVariant(base: RacquetSpec, v: Variant): RacquetSpec {
-  const { id, label, ...fields } = v;
+  const { id, label, inheritColourways, ...fields } = v;
   // Stringing instructions are for one frame: a variant has its own or none.
-  return { ...base, colourway: undefined, colourways: undefined, stringing: undefined, ...fields, id, variantLabel: label, variants: undefined, variantOf: base.id };
+  return { ...base, colourway: inheritColourways ? base.colourway : undefined, colourways: inheritColourways ? base.colourways : undefined, stringing: undefined, ...fields, id, variantLabel: label, variants: undefined, variantOf: base.id };
 }
 
 /** The spec as it would read for one of its colourways: that paint, those part colours. */

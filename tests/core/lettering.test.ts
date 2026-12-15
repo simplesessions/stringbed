@@ -14,7 +14,7 @@ const frameOf = (s: RacquetSpec) => buildRacquet(s).parts.find((p) => p.name ===
 const rawOf = (s: RacquetSpec) => JSON.parse(JSON.stringify({ ...s, variantOf: undefined, variantLabel: undefined, variants: undefined }));
 
 test('only the racquets called Aero carry the AERO lettering', () => {
-  const lettered = specs.filter((s) => s.paint.lettering);
+  const lettered = specs.filter((s) => s.paint.lettering?.text === 'AERO');
   expect(lettered.length).toBe(10);
   for (const s of lettered) {
     expect(s.model).toContain('Aero');
@@ -128,10 +128,30 @@ test('the small word stands on the shaft beside the first letter; the fade is on
 test('only the letters that are drawn can be asked for, and standard models take it too', () => {
   const raw = rawOf(base);
   raw.paint.lettering = { text: 'SPEED', color: '#d2f53a' };
-  expect(() => parseSpec(raw, 'x.json')).toThrow(/A, E, O, P, R and U/);
+  expect(() => parseSpec(raw, 'x.json')).toThrow(/AERO/);
   raw.paint.lettering = { text: 'AERO', color: '#d2f53a' };
   delete raw.geometry.detail;
   const standard = parseSpec(raw, 'x.json');
   const bare = frameOf({ ...standard, paint: { ...standard.paint, lettering: undefined } });
   expect(frameOf(standard).getAttribute('position').count).toBeGreaterThan(bare.getAttribute('position').count);
+});
+
+test('Drive and EZONE names and accent ink are confined to their families', () => {
+  for (const s of specs) {
+    const family = s.variantOf ?? s.id;
+    const word = family === 'yonex-ezone-100' ? 'EZONE' : family === 'babolat-pure-drive-100' ? 'DRIVE' : undefined;
+    if (!word) {
+      expect(['DRIVE', 'EZONE']).not.toContain(s.paint.lettering?.text);
+      continue;
+    }
+    expect(s.paint.lettering?.text).toBe(word);
+    const g = frameOf(s);
+    const start = frameOf({ ...s, paint: { ...s.paint, lettering: undefined } }).getAttribute('position').count;
+    const pos = g.getAttribute('position'), col = g.getAttribute('color');
+    const sides = new Set<string>();
+    for (let i = start; i < pos.count; i++) {
+      sides.add([Math.sign(pos.getZ(i)), col.getX(i)].join());
+    }
+    expect(sides.size, s.id).toBe(4);
+  }
 });

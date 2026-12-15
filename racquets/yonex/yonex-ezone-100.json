@@ -28,63 +28,170 @@
       "profile": "ellipse"
     },
     "throat": {
-      "style": "open-v",
+      "style": "arched-v",
       "bridge": "flat"
     },
     "features": [],
     "handle": {
       "elongationMm": 3.8
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
-    "base": "#3a62bf",
-    "finish": "gloss",
+    "base": "#395eb5",
+    "finish": "satin",
+    "metallic": 0.31,
     "zones": [
       {
-        "from": 0.33,
-        "to": 0.45,
-        "color": "#2fc4b2",
+        "from": 0,
+        "to": 0.205,
+        "color": "#192e7b",
+        "blend": 0.065,
+        "faces": [
+          "outer",
+          "inner"
+        ]
+      },
+      {
+        "from": 0.11,
+        "to": 0.34,
+        "color": "#648ed5",
+        "blend": 0.105,
         "faces": [
           "front",
-          "back",
-          "outer"
+          "back"
         ],
-        "side": "left",
         "bridge": false
       },
       {
-        "from": 0.322,
-        "to": 0.339,
-        "color": "#2fc4b2",
-        "side": "right"
+        "from": 0.4,
+        "to": 0.71,
+        "color": "#648ed5",
+        "blend": 0.13,
+        "faces": [
+          "inner"
+        ]
       },
       {
-        "from": 0.7,
+        "from": 0.6,
         "to": 1,
-        "color": "#2c47a8"
+        "color": "#192e7b",
+        "blend": 0.175
+      },
+      {
+        "from": 0.51,
+        "to": 0.66,
+        "color": "#253b9c",
+        "faces": [
+          "outer"
+        ],
+        "blend": 0.07
       }
-    ]
+    ],
+    "ribbons": [
+      {
+        "side": "left",
+        "inner": [
+          0.41,
+          0.586
+        ],
+        "outer": [
+          0.367,
+          0.498
+        ],
+        "color": "#253b9c"
+      },
+      {
+        "side": "left",
+        "inner": [
+          0.392,
+          0.526
+        ],
+        "outer": [
+          0.421,
+          0.442
+        ],
+        "color": "#11ceb9"
+      },
+      {
+        "side": "left",
+        "inner": [
+          0.533,
+          0.553
+        ],
+        "outer": [
+          0.442,
+          0.47
+        ],
+        "color": "#11ceb9"
+      },
+      {
+        "side": "right",
+        "inner": [
+          0.423,
+          0.455
+        ],
+        "outer": [
+          0.397,
+          0.401
+        ],
+        "color": "#11ceb9"
+      },
+      {
+        "side": "right",
+        "inner": [
+          0.475,
+          0.59
+        ],
+        "outer": [
+          0.452,
+          0.47
+        ],
+        "color": "#253b9c"
+      },
+      {
+        "side": "right",
+        "inner": [
+          0.603,
+          0.683
+        ],
+        "outer": [
+          0.575,
+          0.583
+        ],
+        "color": "#192e7b"
+      }
+    ],
+    "lettering": {
+      "text": "EZONE",
+      "color": "#192e7b",
+      "accent": "#11ceb9"
+    }
   },
   "parts": {
     "grip": {
       "color": "#e8eaea"
     },
     "collar": {
-      "color": "#3558b0"
+      "color": "#28489c"
     },
     "buttCap": {
-      "color": "#d9dede"
+      "color": "#efefee"
     },
     "strings": {
       "color": "#f2f2f2",
       "gaugeMm": 1.25
     },
     "grommets": {
-      "color": "#1f2f7a",
-      "channel": 0.45
+      "color": "#203a91",
+      "channel": 0.32,
+      "bridge": {
+        "mains": 8,
+        "color": "#9ca7b6"
+      }
     },
     "bumper": {
-      "color": "#1f2f7a"
+      "color": "#203a91"
     },
     "dampener": null
   },
@@ -92,7 +199,8 @@
     "https://www.tennis-warehouse.com/Best_Racquets_of_2026/catpage-BESTRAC26.html",
     "https://www.dickssportinggoods.com/p/yonex-ezone-100-tennis-racquet-2025-25enpaznxxxxxxxxxtnn/25enpaznxxxxxxxxxtnn",
     "https://merchantoftennis.com/products/yonex-ezone-100-8th-gen-blast-blue",
-    "https://www.tennis-warehouse.com/Yonex_EZONE_100_2025/descpageRCYONEX-EZ10BB.html"
+    "https://www.tennis-warehouse.com/Yonex_EZONE_100_2025/descpageRCYONEX-EZ10BB.html",
+    "https://us.yonex.com/products/ezone-100"
   ],
   "verified": true,
   "colourway": "Blast Blue",
@@ -102,53 +210,161 @@
       "name": "Espresso Brown",
       "year": 2026,
       "paint": {
-        "base": "#3e2c25",
-        "finish": "gloss",
+        "base": "#594138",
+        "finish": "satin",
+        "metallic": 0.31,
         "zones": [
           {
-            "from": 0.325,
-            "to": 0.452,
-            "color": "#c46c36",
+            "from": 0,
+            "to": 0.205,
+            "color": "#241b19",
+            "blend": 0.065,
+            "faces": [
+              "outer",
+              "inner"
+            ]
+          },
+          {
+            "from": 0.11,
+            "to": 0.34,
+            "color": "#977464",
+            "blend": 0.105,
             "faces": [
               "front",
-              "back",
-              "outer"
+              "back"
             ],
-            "side": "left",
             "bridge": false
           },
           {
-            "from": 0.322,
-            "to": 0.339,
-            "color": "#c46c36",
-            "side": "right"
+            "from": 0.4,
+            "to": 0.71,
+            "color": "#977464",
+            "blend": 0.13,
+            "faces": [
+              "inner"
+            ]
           },
           {
-            "from": 0.7,
+            "from": 0.6,
             "to": 1,
-            "color": "#30221d"
+            "color": "#241b19",
+            "blend": 0.175
+          },
+          {
+            "from": 0.51,
+            "to": 0.66,
+            "color": "#743c26",
+            "faces": [
+              "outer"
+            ],
+            "blend": 0.07
           }
-        ]
+        ],
+        "ribbons": [
+          {
+            "side": "left",
+            "inner": [
+              0.41,
+              0.586
+            ],
+            "outer": [
+              0.367,
+              0.498
+            ],
+            "color": "#743c26"
+          },
+          {
+            "side": "left",
+            "inner": [
+              0.392,
+              0.526
+            ],
+            "outer": [
+              0.421,
+              0.442
+            ],
+            "color": "#ee8043"
+          },
+          {
+            "side": "left",
+            "inner": [
+              0.533,
+              0.553
+            ],
+            "outer": [
+              0.442,
+              0.47
+            ],
+            "color": "#ee8043"
+          },
+          {
+            "side": "right",
+            "inner": [
+              0.423,
+              0.455
+            ],
+            "outer": [
+              0.397,
+              0.401
+            ],
+            "color": "#ee8043"
+          },
+          {
+            "side": "right",
+            "inner": [
+              0.475,
+              0.59
+            ],
+            "outer": [
+              0.452,
+              0.47
+            ],
+            "color": "#743c26"
+          },
+          {
+            "side": "right",
+            "inner": [
+              0.603,
+              0.683
+            ],
+            "outer": [
+              0.575,
+              0.583
+            ],
+            "color": "#241b19"
+          }
+        ],
+        "lettering": {
+          "text": "EZONE",
+          "color": "#241b19",
+          "accent": "#ee8043"
+        }
       },
       "parts": {
         "grip": {
           "color": "#1e1e1e"
         },
         "collar": {
-          "color": "#2b1e19"
+          "color": "#252426"
         },
         "buttCap": {
-          "color": "#1e1e1e"
+          "color": "#20241e"
         },
         "grommets": {
-          "color": "#241915"
+          "color": "#231d1a",
+          "channel": 0.32,
+          "bridge": {
+            "mains": 8,
+            "color": "#7c7772"
+          }
         },
         "bumper": {
-          "color": "#241915"
+          "color": "#231d1a"
         }
       },
       "sources": [
-        "https://www.tennis-warehouse.com/Yonex_EZONE_100_Espresso_Brown/descpageRCYONEX-EZ10EB.html"
+        "https://www.tennis-warehouse.com/Yonex_EZONE_100_Espresso_Brown/descpageRCYONEX-EZ10EB.html",
+        "https://us.yonex.com/collections/espresso-brown-capsule"
       ]
     }
   ],
@@ -193,7 +409,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "inheritColourways": true
     },
     {
       "id": "yonex-ezone-98-tour-2025",
@@ -235,7 +452,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "inheritColourways": true
     },
     {
       "id": "yonex-ezone-105-2025",
@@ -277,7 +495,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "inheritColourways": true
     },
     {
       "id": "yonex-ezone-110-2025",
@@ -319,7 +538,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "inheritColourways": true
     },
     {
       "id": "yonex-ezone-115-2025",
@@ -361,7 +581,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "inheritColourways": true
     },
     {
       "id": "yonex-ezone-100-plus-2025",
@@ -489,7 +710,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "inheritColourways": true
     },
     {
       "id": "yonex-ezone-100l-2025",
@@ -532,7 +754,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "inheritColourways": true
     },
     {
       "id": "yonex-ezone-junior-26",

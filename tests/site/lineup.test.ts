@@ -124,3 +124,12 @@ test('a step into another brand says so', () => {
   expect(stepName(pd, 'Head')).toBe('Babolat Pure Drive');
   expect(stepName(get('babolat-pure-aero-rafa-2023'), 'Babolat')).toBe('Pure Aero Rafa');
 });
+
+test('the eight Espresso Brown sizes offer Blast Blue and their own brown model', () => {
+  const sizes = lineupOf(catalog, get('yonex-ezone-100')).adult.filter(v => v.colours.some(c => c.colourway === 'espresso-brown'));
+  expect(labels(sizes).sort()).toEqual(['100', '100 SL', '100L', '105', '110', '115', '98', '98 Tour']);
+  for (const v of sizes) {
+    expect(v.colours.map(c => c.name)).toEqual(['Blast Blue', 'Espresso Brown']);
+    expect(v.racquet.colourways?.[0].assets.realistic.path).toBe(`realistic/${v.racquet.id}--espresso-brown.glb`);
+  }
+});

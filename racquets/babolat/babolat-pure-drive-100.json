@@ -30,46 +30,83 @@
       "profile": "ellipse"
     },
     "throat": {
-      "style": "open-v",
+      "style": "swept-v",
       "bridge": "curved"
     },
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
-    "base": "#4aa3d6",
-    "finish": "gloss",
+    "base": "#419fd2",
+    "finish": "satin",
+    "metallic": 0.37,
     "zones": [
       {
-        "from": 0.428,
-        "to": 0.534,
-        "color": "#2b3446"
-      },
-      {
-        "from": 0.316,
-        "to": 0.391,
-        "color": "#2b3446",
+        "from": 0.0,
+        "to": 0.295,
+        "color": "#83cbed",
+        "faces": [
+          "inner"
+        ],
+        "blend": 0.05,
         "bridge": false
       },
       {
-        "from": 0.75,
-        "to": 1,
-        "color": "#2b3446",
+        "from": 0.55,
+        "to": 0.91,
+        "color": "#83cbed",
+        "blend": 0.13,
         "faces": [
-          "inner",
-          "outer"
+          "inner"
+        ]
+      },
+      {
+        "from": 0.7,
+        "to": 1,
+        "color": "#192a45",
+        "faces": [
+          "outer",
+          "inner"
+        ],
+        "blend": 0.07
+      },
+      {
+        "from": 0.351,
+        "to": 0.434,
+        "color": "#192a45",
+        "bridge": false
+      },
+      {
+        "from": 0.46,
+        "to": 0.557,
+        "color": "#192a45"
+      },
+      {
+        "from": 0.78,
+        "to": 1,
+        "color": "#275c88",
+        "blend": 0.14,
+        "faces": [
+          "front",
+          "back"
         ]
       }
-    ]
+    ],
+    "lettering": {
+      "text": "DRIVE",
+      "color": "#192a45",
+      "accent": "#f64432"
+    }
   },
   "parts": {
     "grip": {
       "color": "#1e1e1e"
     },
     "collar": {
-      "color": "#2b3446"
+      "color": "#171c24"
     },
     "buttCap": {
       "color": "#1e1e1e"
@@ -79,11 +116,15 @@
       "gaugeMm": 1.25
     },
     "grommets": {
-      "color": "#2b3446",
-      "channel": 0.45
+      "color": "#192a45",
+      "channel": 0.33,
+      "bridge": {
+        "mains": 6,
+        "color": "#192a45"
+      }
     },
     "bumper": {
-      "color": "#2b3446"
+      "color": "#192a45"
     },
     "dampener": null
   },
@@ -356,30 +397,66 @@
         ]
       },
       "paint": {
-        "base": "#3cc4de",
+        "base": "#52c8e9",
         "finish": "satin",
+        "metallic": 0.37,
         "zones": [
           {
-            "from": 0.43,
-            "to": 0.54,
-            "color": "#1f7bc2"
-          },
-          {
-            "from": 0.317,
-            "to": 0.395,
-            "color": "#1f7bc2",
+            "from": 0.0,
+            "to": 0.295,
+            "color": "#96e8f7",
+            "faces": [
+              "inner"
+            ],
+            "blend": 0.05,
             "bridge": false
           },
           {
-            "from": 0.75,
-            "to": 1,
-            "color": "#1f7bc2",
+            "from": 0.55,
+            "to": 0.91,
+            "color": "#96e8f7",
+            "blend": 0.13,
             "faces": [
-              "inner",
-              "outer"
+              "inner"
+            ]
+          },
+          {
+            "from": 0.7,
+            "to": 1,
+            "color": "#1a69ae",
+            "faces": [
+              "outer",
+              "inner"
+            ],
+            "blend": 0.07
+          },
+          {
+            "from": 0.351,
+            "to": 0.434,
+            "color": "#1a69ae",
+            "bridge": false
+          },
+          {
+            "from": 0.46,
+            "to": 0.557,
+            "color": "#1a69ae"
+          },
+          {
+            "from": 0.78,
+            "to": 1,
+            "color": "#318bbf",
+            "blend": 0.14,
+            "faces": [
+              "front",
+              "back"
             ]
           }
-        ]
+        ],
+        "lettering": {
+          "text": "DRIVE",
+          "color": "#1a69ae",
+          "accent": "#b2f3ff"
+        }
       },
       "parts": {
         "grip": {
@@ -396,11 +473,15 @@
           "gaugeMm": 1.25
         },
         "grommets": {
-          "color": "#1f7bc2",
-          "channel": 0.45
+          "color": "#1a69ae",
+          "channel": 0.33,
+          "bridge": {
+            "mains": 6,
+            "color": "#1a69ae"
+          }
         },
         "bumper": {
-          "color": "#1f7bc2"
+          "color": "#1a69ae"
         },
         "dampener": null
       },
@@ -427,30 +508,66 @@
         ]
       },
       "paint": {
-        "base": "#3cc4de",
+        "base": "#52c8e9",
         "finish": "satin",
+        "metallic": 0.37,
         "zones": [
           {
-            "from": 0.43,
-            "to": 0.54,
-            "color": "#1f7bc2"
-          },
-          {
-            "from": 0.317,
-            "to": 0.395,
-            "color": "#1f7bc2",
+            "from": 0.0,
+            "to": 0.295,
+            "color": "#96e8f7",
+            "faces": [
+              "inner"
+            ],
+            "blend": 0.05,
             "bridge": false
           },
           {
-            "from": 0.75,
-            "to": 1,
-            "color": "#1f7bc2",
+            "from": 0.55,
+            "to": 0.91,
+            "color": "#96e8f7",
+            "blend": 0.13,
             "faces": [
-              "inner",
-              "outer"
+              "inner"
+            ]
+          },
+          {
+            "from": 0.7,
+            "to": 1,
+            "color": "#1a69ae",
+            "faces": [
+              "outer",
+              "inner"
+            ],
+            "blend": 0.07
+          },
+          {
+            "from": 0.351,
+            "to": 0.434,
+            "color": "#1a69ae",
+            "bridge": false
+          },
+          {
+            "from": 0.46,
+            "to": 0.557,
+            "color": "#1a69ae"
+          },
+          {
+            "from": 0.78,
+            "to": 1,
+            "color": "#318bbf",
+            "blend": 0.14,
+            "faces": [
+              "front",
+              "back"
             ]
           }
-        ]
+        ],
+        "lettering": {
+          "text": "DRIVE",
+          "color": "#1a69ae",
+          "accent": "#b2f3ff"
+        }
       },
       "parts": {
         "grip": {
@@ -467,11 +584,15 @@
           "gaugeMm": 1.25
         },
         "grommets": {
-          "color": "#1f7bc2",
-          "channel": 0.45
+          "color": "#1a69ae",
+          "channel": 0.33,
+          "bridge": {
+            "mains": 6,
+            "color": "#1a69ae"
+          }
         },
         "bumper": {
-          "color": "#1f7bc2"
+          "color": "#1a69ae"
         },
         "dampener": null
       },
