@@ -14,7 +14,7 @@ import { formatPattern, inColourway, type Racquet } from './catalog-view';
 import { el, icon } from './dom';
 import type { Eye, GuideScene, Strands } from './guide-scene';
 import { SPEEDS, addJob, ago, deviceStore, dropJob, readJobs, placeKey, readPlace, readPrefs, writePlace, writePrefs } from './guide-store';
-import { fitLabels } from './hole-labels';
+import { placeLabels } from './hole-labels';
 import { knotFigure } from './knot-figure';
 import { buildRoute, parseHash, routeFor, stringingRoute, type GuideHow, type GuideView } from './routes';
 import { play, pluck } from './sound';
@@ -65,7 +65,7 @@ const STOCK_LB = 52;
 /** A swipe across the step panel: at least this far sideways, px. */
 const SWIPE = 48;
 /** Hole names stand at least this far apart, px. */
-const LABEL_GAP = 30;
+const LABEL_GAP = 38;
 /** A break longer than this is not counted in the time a job took, ms. */
 const LONGEST_MOVE = 10 * 60_000;
 
@@ -167,7 +167,8 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   const { viewer } = stage;
   const labels = el('div', { class: 'guide-labels', 'aria-hidden': 'true' });
   const tags = holes.map((h) => el('span', { class: h.skipped ? 'guide-hole is-skipped' : 'guide-hole', hidden: true }, h.label));
-  labels.append(...tags);
+  const leaders = holes.map(() => el('span', { class: 'guide-leader', hidden: true }));
+  labels.append(...leaders, ...tags);
   let spots: Array<{ hole: Hole; at: import('three').Vector3 }> = [];
   let labelled = '';
 
@@ -209,7 +210,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   const close = el('a', { class: 'guide-close', href: back, 'aria-label': `Leave the guide, back to the ${base.model}`, title: 'Leave the guide (Esc)' }, icon('close'));
   const top = el('div', { class: 'guide-top' },
     el('div', { class: 'guide-who' },
-      el('h1', { class: 'guide-name', tabindex: '-1' }, `String the ${base.model}`),
+      el('h1', { class: 'guide-name', tabindex: '-1' }, base.model),
       sub),
     close);
 
@@ -225,10 +226,12 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     return el('label', { class: 'guide-field' }, el('span', {}, label), s);
   };
   const labelsBox = el('input', { type: 'checkbox', checked: prefs.labels });
+  const allHoles = el('label', { class: 'guide-check guide-all' }, labelsBox, el('span', {}, 'All holes'));
   labelsBox.addEventListener('change', () => {
     prefs.labels = labelsBox.checked;
     writePrefs(store, prefs);
     labelled = '';
+    frameDrawn();
   });
   const machineChanged = () => {
     writePrefs(store, prefs);
@@ -237,7 +240,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     render(true);
   };
   const setupPanel = el('details', { class: 'guide-setup' },
-    el('summary', {}, icon('gear'), el('span', {}, methods.length > 1 ? 'Method and machine' : 'Your machine')),
+    el('summary', {}, icon('gear'), el('span', {}, 'Setup')),
     el('div', { class: 'guide-setup-body' },
       ...(methods.length > 1 ? [select<Method>('Method', methods.map((m) => [m, METHOD_LABEL[m]] as const), method(), setHow)] : []),
       select<Tensioner>('Tension head', TENSIONERS.map((t) => [t, TENSIONER_LABEL[t]] as const), prefs.machine.tensioner, (v) => {
@@ -248,7 +251,6 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
         prefs.machine = { ...prefs.machine, clamps: v };
         machineChanged();
       }),
-      el('label', { class: 'guide-check' }, labelsBox, el('span', {}, 'Name every hole on the frame')),
       el('p', { class: 'guide-setup-note' }, 'Remembered on this device. The pulls and clamps are worded for this machine when you follow along or put the racquet on the machine.')));
   const modes = el('div', { class: 'guide-modes' }, el('div', { class: 'guide-segs', role: 'group', 'aria-label': 'How to use the guide' }, watchButton, followButton), setupPanel);
 
@@ -293,6 +295,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   speedSaid();
   let dragging = false;
   const setPaused = (p: boolean) => {
+    if (p && timer) pause();
     if (scene) scene.paused = p;
     motion.replaceChildren(icon(p ? 'play' : 'pause'));
     motion.setAttribute('aria-label', p ? 'Play the animation' : 'Pause the animation');
@@ -315,22 +318,23 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   const prev = el('button', { class: 'button guide-prev', type: 'button' }, icon('back'), el('span', {}, 'Back'));
   const nextWord = el('span', {}, 'Next');
   const next = el('button', { class: 'button is-main guide-next', type: 'button' }, nextWord, icon('next'));
-  const playButton = el('button', { class: 'button button-quiet guide-play', type: 'button', 'aria-pressed': 'false' }, 'Play');
+  const playButton = el('button', { class: 'button button-quiet guide-play', type: 'button', 'aria-pressed': 'false' }, 'Play all');
   prev.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   playButton.addEventListener('click', () => (timer ? pause() : start()));
   // The steps are knots on one string: pull it to scrub, tap a knot to jump.
   const line = rope((i) => go(i, 0, true));
-  // Watching: Play and Next under the rope (the rope is the way back). Following along: Back and "Done, next".
+  // Step navigation stays under the rope. The animation controls belong to the picture.
   const buttons = el('div', { class: 'guide-buttons' }, prev, playButton, next);
-  const nav = el('div', { class: 'guide-nav' }, film, line.node, buttons);
+  const nav = el('div', { class: 'guide-nav' }, line.node, buttons);
 
   // Over the picture: the racquet alone, or on the machine; and from where it is seen there.
   const wallButton = modeButton('Racquet', !onMachine);
-  const machineButton = modeButton('On a machine', onMachine);
+  const machineButton = modeButton('Machine', onMachine);
   const eyeButton = el('button', { class: 'guide-seg guide-eye', type: 'button' });
   const eyeSaid = () => {
-    eyeButton.textContent = eye === 'stringer' ? 'From above' : 'Stringer’s eye';
+    eyeButton.textContent = eye === 'stringer' ? 'Overhead' : 'Angled';
+    eyeButton.title = eye === 'stringer' ? 'View from above' : 'View from the stringer’s position';
     eyeButton.hidden = !onMachine;
   };
   eyeSaid();
@@ -343,7 +347,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     handBack();
     reframe();
   });
-  const cameraButton = el('button', { class: 'guide-seg guide-eye guide-handback', type: 'button', hidden: true }, 'Follow the guide');
+  const cameraButton = el('button', { class: 'guide-seg guide-eye guide-handback', type: 'button', hidden: true }, 'Recenter');
   cameraButton.title = 'You moved the camera, so the guide has stopped moving it. Press to let it follow the steps again.';
   cameraButton.addEventListener('click', () => {
     handBack();
@@ -361,16 +365,20 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
       cameraButton.hidden = false;
     };
   }
-  const sights = el('div', { class: 'guide-sights' }, el('div', { class: 'guide-segs', role: 'group', 'aria-label': 'What the picture shows' }, wallButton, machineButton), eyeButton, cameraButton);
+  const sights = el('div', { class: 'guide-sights' }, el('div', { class: 'guide-segs', role: 'group', 'aria-label': 'What the picture shows' }, wallButton, machineButton), eyeButton, cameraButton, allHoles);
 
   const panel = el('aside', { class: 'guide-panel', 'aria-label': 'Steps' }, top, modes, body, nav);
-  const view = el('div', { class: 'guide-view' }, stage.node, viewer ? sights : null);
+  const view = el('div', { class: 'guide-view' }, viewer ? sights : null, stage.node, film);
   const root = el('div', { class: 'guide-focus' }, view, panel);
   root.style.setProperty('--swatch', shown.swatch);
 
   // ---------- getting about ----------
 
   // Left and right step from anywhere but the 3D view (its arrows turn the racquet); Escape leaves.
+  document.addEventListener('pointerdown', (e) => {
+    if (setupPanel.open && !setupPanel.contains(e.target as Node)) setupPanel.open = false;
+  }, { signal });
+
   // Following along, space and Enter are "done, next": hands are busy.
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || !root.isConnected) return;
@@ -378,6 +386,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     const t = e.target as HTMLElement;
     if (e.key === 'Escape') {
       e.preventDefault();
+      if (setupPanel.open) { setupPanel.open = false; setupPanel.querySelector('summary')?.focus(); return; }
       location.hash = back;
       return;
     }
@@ -528,7 +537,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     if (follow) return;
     if (at >= steps.length - 1) go(0, 0, false);
     setPaused(false);
-    playButton.textContent = 'Stop';
+    playButton.textContent = 'Stop all';
     playButton.setAttribute('aria-pressed', 'true');
     const wait = () => {
       timer = window.setTimeout(() => {
@@ -542,7 +551,7 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
   function pause() {
     clearTimeout(timer);
     timer = 0;
-    playButton.textContent = 'Play';
+    playButton.textContent = 'Play all';
     playButton.setAttribute('aria-pressed', 'false');
   }
 
@@ -605,15 +614,28 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     if (said === labelled) return;
     labelled = said;
     const now = spots.map((s) => using.has(`${s.hole.at.axis}${s.hole.at.index}${s.hole.at.end}`));
-    const fits = fitLabels(at2.map((p, i) => ({ x: p?.[0] ?? NaN, y: p?.[1] ?? NaN, now: now[i] })), LABEL_GAP, { width: w, height: h });
     const ties = tieHoles();
+    const slots = spots.map(({ hole: { at } }, i) => ({
+      x: now[i] || prefs.labels ? at2[i]?.[0] ?? NaN : NaN,
+      y: at2[i]?.[1] ?? NaN,
+      now: now[i],
+      tie: ties.has(`${at.axis}${at.index}${at.end}`),
+    }));
+    const layout = placeLabels(slots, LABEL_GAP, { width: w, height: h });
     tags.forEach((tag, i) => {
-      const show = fits[i] && (now[i] || prefs.labels);
-      tag.hidden = !show;
-      if (!show) return;
+      const box = layout[i], lead = leaders[i];
+      tag.hidden = !box;
+      lead.hidden = true;
+      if (!box) return;
       tag.classList.toggle('is-now', now[i]);
-      tag.classList.toggle('is-tie', ties.has(`${spots[i].hole.at.axis}${spots[i].hole.at.index}${spots[i].hole.at.end}`));
-      tag.style.transform = `translate(${at2[i]![0].toFixed(1)}px, ${at2[i]![1].toFixed(1)}px) translate(-50%, -50%)`;
+      tag.classList.toggle('is-tie', slots[i].tie);
+      tag.style.transform = `translate(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px) translate(-50%, -50%)`;
+      const { x, y } = slots[i];
+      const dx = box.x - x, dy = box.y - y;
+      if (now[i] && (Math.abs(dx) > box.width / 2 || Math.abs(dy) > box.height / 2)) {
+        lead.hidden = false;
+        lead.style.transform = `translate(${x}px, ${y}px) rotate(${Math.atan2(dy, dx)}rad) scaleX(${Math.hypot(dx, dy)})`;
+      }
     });
   }
 
@@ -689,7 +711,6 @@ function onePage(host: GuideHost, base: Racquet, first: To): Page {
     next.disabled = atEnd;
     nextWord.textContent = follow ? (atEnd ? 'Finished' : 'Done, next') : 'Next';
     playButton.hidden = follow;
-    prev.hidden = !follow;
     line.set(steps.map((s) => ({ title: s.title, stage: PHASE_LABEL[s.phase] })), at, follow ? beat / step.beats.length : 0);
     stringsNote.replaceChildren(...stringsSaid());
     if (place) {

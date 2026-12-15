@@ -1,31 +1,38 @@
-// The holes' names over the racquet: which of them fit on screen without crowding. Pure: the page
-// places the ones this picks.
-
+// Screen-space hole labels. Active holes get first choice, with a short leader
+// if two names compete for the same space. Optional labels never displace them.
 export interface LabelSpot {
   x: number;
   y: number;
-  /** In use on this beat: always shown, and first to claim its room. */
   now: boolean;
+  tie?: boolean;
 }
 
-/**
- * Which labels to show: every one in use, then the rest in order wherever one stands at least
- * `gap` px clear of those already chosen. Zooming in spreads them out, so more appear.
- */
-export function fitLabels(spots: readonly LabelSpot[], gap: number, bounds: { width: number; height: number }): boolean[] {
-  const shown = spots.map(() => false);
-  const taken: LabelSpot[] = [];
-  const inside = (s: LabelSpot) => s.x >= 0 && s.y >= 0 && s.x <= bounds.width && s.y <= bounds.height && Number.isFinite(s.x + s.y);
-  const clear = (s: LabelSpot) => taken.every((t) => Math.abs(t.x - s.x) >= gap || Math.abs(t.y - s.y) >= gap * 0.62);
-  spots.forEach((s, i) => {
-    if (!s.now || !inside(s)) return;
-    shown[i] = true;
-    taken.push(s);
+interface Bounds { width: number; height: number }
+interface Placement { x: number; y: number; width: number; height: number }
+
+export function placeLabels(spots: readonly LabelSpot[], gap: number, bounds: Bounds): (Placement | null)[] {
+  const out: (Placement | null)[] = spots.map(() => null);
+  const taken: Placement[] = [];
+  // Leave the working holes clear so the string entering the grommet stays visible.
+  const targets = spots.filter(s => s.now && s.x >= 0 && s.x <= bounds.width && s.y >= 0 && s.y <= bounds.height);
+  const clamp = (n: number, size: number, span: number) => Math.max(size / 2 + 3, Math.min(n, span - size / 2 - 3));
+  for (const active of [true, false]) spots.forEach((s, i) => {
+    if (s.now !== active || !Number.isFinite(s.x + s.y) || s.x < 0 || s.y < 0 || s.x > bounds.width || s.y > bounds.height) return;
+    const width = s.tie ? (active ? 84 : 68) : (active ? 40 : gap);
+    const height = active ? 22 : 17;
+    const x = clamp(s.x, width, bounds.width);
+    const y = clamp(s.y, height, bounds.height);
+    const direction = y > bounds.height / 2 ? -1 : 1;
+    for (const step of active ? [1, -1, 2, -2, 3, -3, 0] : [0]) {
+      const cy = y + step * direction * (height + 4);
+      if (cy < height / 2 || cy > bounds.height - height / 2) continue;
+      if ((!active || step !== 0) && targets.some(t => Math.abs(t.x - x) < width / 2 + 6 && Math.abs(t.y - cy) < height / 2 + 6)) continue;
+      if (taken.some(t => Math.abs(t.x - x) < (t.width + width) / 2 + 3 && Math.abs(t.y - cy) < (t.height + height) / 2 + 3)) continue;
+      const box = { x, y: cy, width, height };
+      taken.push(box);
+      out[i] = box;
+      return;
+    }
   });
-  spots.forEach((s, i) => {
-    if (s.now || !inside(s) || !clear(s)) return;
-    shown[i] = true;
-    taken.push(s);
-  });
-  return shown;
+  return out;
 }

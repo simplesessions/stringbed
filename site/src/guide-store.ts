@@ -20,7 +20,7 @@ export interface Prefs {
   labels: boolean;
   speed: number;
 }
-export const STOCK_PREFS: Prefs = { machine: STOCK_MACHINE, labels: true, speed: 1 };
+export const STOCK_PREFS: Prefs = { machine: STOCK_MACHINE, labels: false, speed: 1 };
 
 /** Where a job was left: a step and a beat of it, both from 0, and when. */
 export interface Place {

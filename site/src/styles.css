@@ -1887,22 +1887,22 @@ html:has(.is-full) body { background: var(--niche); }
 html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-open { border-style: dashed; }
 .guide-focus {
-  --signal: #ff5a1f; --signal-ink: oklch(0.52 0.17 42); --panel: 420px;
+  --signal: #ff5a1f; --signal-ink: oklch(0.52 0.17 42); --panel: clamp(390px, 34vw, 500px);
   position: fixed; inset: 0; z-index: 30;
   display: grid; grid-template-columns: minmax(0, 1fr) var(--panel);
   background: var(--wall);
 }
-.guide-view { position: relative; min-width: 0; min-height: 0; padding: 16px 0 8px 16px; display: flex; }
+.guide-view { position: relative; min-width: 0; min-height: 0; padding: 12px 0 12px 16px; display: flex; flex-direction: column; gap: 10px; }
 .guide-view .stage { position: relative; top: 0; flex: 1 1 auto; height: auto; min-height: 0; }
 .guide-view .stage-full, .guide-view .stage-hint, .guide-view .hint-open { display: none; }
 .guide-view .stage-controls { gap: 8px; padding: 8px 0 0; }
 .guide-view .stage-controls .reset-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .guide-view .look-menu { margin-inline-start: auto; }
 
-.guide-panel { display: flex; flex-direction: column; min-height: 0; padding: 16px 20px 0; }
+.guide-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 18px 24px 0; }
 .guide-top { display: flex; align-items: flex-start; gap: 12px; }
 .guide-who { flex: 1 1 auto; min-width: 0; }
-.guide-name { margin: 0; font: 800 1.125rem/1.1 var(--sans); font-stretch: 84%; }
+.guide-name { margin: 0; font: 800 1.45rem/1.1 var(--sans); font-stretch: 84%; }
 .guide-name:focus { outline: none; }
 .guide-sub { margin: 2px 0 0; color: var(--ink-2); font-size: 0.875rem; }
 .guide-close {
@@ -1913,11 +1913,11 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-close:hover { background: var(--ink); color: var(--wall); }
 .guide-close .icon { width: 18px; height: 18px; }
 
-.guide-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 12px -20px 0; padding: 0 20px 16px; }
-.guide-card { padding: 16px 18px 18px; border-radius: 12px; background: var(--wall-2); border-left: 4px solid var(--signal); }
-.guide-count { margin: 0; color: var(--ink-2); font: 720 0.75rem/1.2 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; }
-.guide-step-title { margin: 6px 0 4px; font: 800 1.625rem/1.02 var(--sans); font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance; }
-.guide-beat { min-height: 1.4em; margin: 0 0 10px; color: var(--signal-ink); font: 700 0.875rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.guide-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 16px -24px 0; padding: 0 24px 24px; scrollbar-color: var(--rail) transparent; }
+.guide-card { padding: 20px 0 8px; border-top: 1px solid var(--line); }
+.guide-count { margin: 0; color: var(--signal-ink); font: 720 0.75rem/1.2 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; }
+.guide-step-title { margin: 8px 0 10px; font: 800 2rem/1.04 var(--sans); font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance; }
+.guide-beat { min-height: 1.4em; margin: 0 0 14px; color: var(--ink); font: 680 0.98rem/1.38 var(--sans); font-variant-numeric: tabular-nums; }
 .guide-says p { margin: 0 0 8px; line-height: 1.5; text-wrap: pretty; }
 .guide-says p:last-child { margin-bottom: 0; }
 .guide-source { font-size: 0.875rem; }
@@ -1950,14 +1950,17 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-fine { margin: 12px 0 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.45; text-wrap: pretty; }
 
 /* Back and Next never move: always at the foot of the panel, the rope above them. */
-.guide-nav { flex: none; margin: 0 -20px; padding: 10px 20px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--wall); }
+.guide-nav { flex: none; margin: 0 -24px; padding: 6px 24px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--wall); }
 .guide-buttons { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .guide-buttons .button { min-height: 52px; font-size: 1rem; }
-.guide-buttons .guide-play { min-width: 84px; }
+.guide-buttons .guide-play { min-width: 80px; }
+.guide-buttons .guide-next, .guide-buttons .guide-prev { min-width: 30%; justify-content: center; }
+.guide-buttons .guide-next { background: var(--signal); border-color: transparent; color: #211308; }
+.guide-buttons .guide-next:hover:not(:disabled) { background: var(--ink); color: var(--wall); }
 .guide-buttons [hidden] { display: none; }
 
 /* The rope: the steps are knots on one string, the stages named under them. */
-.rope { position: relative; height: 58px; margin: 18px 13px 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.rope { position: relative; height: 56px; margin: 0 13px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .rope:active { cursor: grabbing; }
 .rope:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
 .rope-line { position: absolute; inset: 0 0 auto; width: 100%; height: 40px; overflow: visible; }
@@ -1970,12 +1973,12 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .rope-stage { position: absolute; top: 0; transform: translateX(-50%); color: var(--ink-2); font: 720 0.6875rem/1 var(--sans); font-stretch: 84%; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .rope-stage:first-child { transform: none; }
 .rope-stage:last-child:not(:first-child) { transform: translateX(-100%); }
-.rope-handle { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid var(--ink); background: var(--wall); box-sizing: border-box; box-shadow: 0 0 0 5px color-mix(in oklch, var(--ink) 12%, transparent); pointer-events: none; }
+.rope-handle { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 6px solid var(--ink); background: var(--signal); box-sizing: border-box; pointer-events: none; }
 .rope-tip { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); max-width: 240px; padding: 5px 9px; border-radius: 6px; background: var(--ink); color: var(--wall); font: 640 0.8125rem/1.25 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .rope-tip[hidden] { display: none; }
 
 /* ---- how the guide is used: watch or follow along; the machine it is worded for ---- */
-.guide-modes { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
+.guide-modes { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
 .guide-segs { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--wall-2); }
 .guide-seg {
   min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-2);
@@ -1993,6 +1996,7 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-setup summary:hover, .guide-setup[open] summary { background: var(--wall-2); }
 .guide-setup summary .icon { width: 18px; height: 18px; }
 .guide-setup-body {
+  max-height: min(60dvh, 440px); overflow-y: auto; overscroll-behavior: contain;
   position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 6px); width: min(320px, calc(100vw - 32px));
   display: grid; gap: 10px; padding: 14px; border-radius: 12px; background: var(--wall); border: 1.5px solid var(--line);
   box-shadow: 0 10px 30px oklch(0.23 0.01 75 / 0.18);
@@ -2006,26 +2010,29 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 .guide-check input, .guide-checks-list input { width: 18px; height: 18px; flex: none; }
 .guide-setup-note { margin: 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.45; }
 
-/* ---- over the picture: the hole names, and what the picture shows ---- */
-.guide-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+/* ---- Hole names follow the racquet. View switches have their own row. ---- */
+.guide-leader { position: absolute; left: 0; top: 0; width: 1px; height: 2px; transform-origin: left center; background: var(--signal); }
+.guide-labels { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
 .guide-hole {
-  position: absolute; left: 0; top: 0; padding: 1px 4px; border-radius: 4px; background: oklch(0.96 0.005 80 / 0.86);
-  color: var(--ink-2); font: 680 0.625rem/1.2 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; will-change: transform;
+  position: absolute; left: 0; top: 0; padding: 2px 4px; border-radius: 4px; background: #eef1ed;
+  color: #2e3739; font: 680 0.6875rem/1.15 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; will-change: transform;
 }
 .guide-hole[hidden] { display: none; }
 /* A tie-off hole says so on the frame, wherever its name is shown. */
 .guide-hole.is-tie::after { content: ' · tie-off'; font-weight: 700; }
 .guide-hole.is-skipped { color: var(--ink-2); outline: 1px dashed var(--ink-2); outline-offset: -1px; }
-.guide-hole.is-now { z-index: 1; padding: 2px 6px; background: var(--signal); color: #1c1206; font-size: 0.75rem; font-weight: 800; }
-.guide-sights { position: absolute; z-index: 2; top: 28px; left: 28px; display: flex; gap: 8px; flex-wrap: wrap; }
-.guide-sights .guide-segs, .guide-eye { background: oklch(0.96 0.005 80 / 0.88); backdrop-filter: blur(6px); }
-.guide-eye { border-radius: 999px; color: var(--ink); }
+.guide-hole.is-now { z-index: 1; padding: 3px 6px; outline: 1.5px solid #241c13; background: var(--signal); color: #1c1206; font-size: 0.75rem; font-weight: 800; }
+.guide-sights { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.guide-sights .guide-segs { background: var(--wall-2); }
+.guide-all { margin-left: auto; min-height: 40px; padding: 0 8px; font-weight: 650; }
+.guide-all input { margin: 0; accent-color: var(--ink); }
+.guide-eye { border-radius: 999px; color: var(--ink); background: var(--wall-2); }
 .guide-eye[hidden] { display: none; }
 .guide-handback { background: var(--signal); color: #1c1206; }
 .guide-handback:hover { color: #1c1206; }
 
 /* ---- the step's film: stop it, drag it, slow it ---- */
-.guide-film { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 0 0 10px; }
+.guide-film { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0; }
 .guide-film[hidden] { display: none; }
 .guide-motion, .guide-speed {
   display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
@@ -2033,7 +2040,7 @@ html.is-guided, html.is-guided body { overflow: hidden; }
 }
 .guide-motion:hover, .guide-speed:hover { background: var(--ink); color: var(--wall); }
 .guide-motion .icon { width: 18px; height: 18px; }
-.guide-scrub { width: 100%; height: 40px; margin: 0; accent-color: var(--signal); cursor: pointer; }
+.guide-scrub { min-width: 0; width: 100%; height: 40px; margin: 0; accent-color: var(--signal); cursor: pointer; }
 
 /* ---- before you go on ---- */
 .guide-checks { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -2112,34 +2119,71 @@ html.is-guided, html.is-guided body { overflow: hidden; }
   @page { margin: 14mm; }
 }
 
-@media (max-width: 899px) {
+@media (min-width: 650px) and (orientation: landscape) and (max-height: 540px) {
+  .guide-focus { --panel: 340px; }
+  .guide-panel { padding: 6px 12px 0; }
+  .guide-name { font-size: 1rem; }
+  .guide-sub, .guide-view .stage-controls { display: none; }
+  .guide-modes, .guide-body { margin-top: 4px; }
+  .guide-view { padding: 4px 0 4px 8px; gap: 4px; }
+  .guide-top { align-items: center; }
+  .guide-body, .guide-nav { margin-inline: -12px; padding-inline: 12px; }
+  .guide-buttons .button, .guide-focus.is-following .guide-buttons .button { padding-inline: 10px; min-height: 46px; }
+  .guide-nav { padding-block: 0 6px; }
+  .guide-card { padding-block: 8px; }
+  .guide-step-title, .guide-focus.is-following .guide-step-title { font-size: 1.4rem; margin-block: 4px; }
+  .guide-setup-body { width: 310px; }
+}
+@media (max-width: 899px) and (min-height: 541px), (max-width: 649px) {
   /* A phone: the racquet on top, the step under it, Back and Next under the thumb. */
   .guide-focus { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; }
-  .guide-view { padding: 8px 8px 0; }
+  .guide-view { padding: 6px 10px 0; gap: 5px; }
   /* Every bit of height goes to the racquet and the step: the view's own buttons wait for a wider screen. */
   .guide-view .stage-controls { display: none; }
   /* The whole panel scrolls as one, so the step is never squeezed out by the controls above it:
      its name, modes and phases scroll away under the thumb, and Back and Next stay pinned. */
-  .guide-panel { max-height: 58dvh; padding: 10px 16px 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .guide-panel { max-height: 56dvh; padding: 6px 16px 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .guide-body { flex: none; overflow: visible; min-height: auto; margin-inline: -16px; padding-inline: 16px; }
-  .guide-nav { position: sticky; bottom: 0; z-index: 2; margin-inline: -16px; padding-inline: 16px; }
+  .guide-nav { position: sticky; bottom: 0; z-index: 2; margin-inline: -16px; padding: 2px 16px max(8px, env(safe-area-inset-bottom)); }
+  .guide-buttons { margin-top: 2px; gap: 4px; }
+  .guide-buttons .button { min-height: 44px; padding: 0 12px; font-size: 0.92rem; }
   .guide-sub { display: none; }
   .guide-top { align-items: center; }
   .guide-name { font-size: 1rem; }
   .guide-close { width: 40px; height: 40px; }
-  .guide-step-title { font-size: 1.3rem; }
-  .guide-card { padding: 12px 14px 14px; }
+  .guide-step-title { font-size: 1.48rem; margin: 5px 0; }
+  .guide-card { padding: 12px 0; }
+  .guide-beat { font-size: 0.89rem; margin-bottom: 10px; }
   /* Watch / Follow along and the machine's settings share one row, so the step starts higher up. */
-  .guide-modes { margin-top: 6px; flex-wrap: nowrap; align-items: center; gap: 4px; }
-  .guide-seg { min-height: 40px; padding: 0 12px; }
+  .guide-modes { margin-top: 2px; flex-wrap: nowrap; align-items: center; gap: 4px; }
+  .guide-seg { min-height: 40px; padding: 0 10px; }
   .guide-setup summary { padding: 0 8px; gap: 4px; }
   .guide-body { margin-top: 10px; }
-  .guide-sights { top: 16px; left: 16px; }
-  .guide-film { margin-bottom: 6px; }
+  .guide-film { gap: 8px; }
+  .guide-setup-body { max-height: 33dvh; }
+
   .guide-focus.is-following .guide-panel { max-height: 60dvh; }
   .guide-focus.is-following .guide-step-title { font-size: 1.5rem; }
   .guide-focus.is-following .guide-says p { font-size: 1rem; }
   .guide-focus.is-following .guide-buttons .button { min-height: 64px; }
+}
+
+/* Keep the camera controls in one row while inspecting a hole by hand. */
+@media (max-width: 899px) {
+  .guide-sights:has(.guide-handback:not([hidden])) .guide-eye:not(.guide-handback) { display: none; }
+  .guide-sights .guide-seg { min-height: 36px; padding: 0 7px; font-size: 0.8125rem; }
+  .guide-sights { gap: 4px; }
+  .guide-all { gap: 5px; padding-inline: 2px; font-size: 0.8125rem; }
+}
+
+@media (max-width: 359px), (min-width: 650px) and (max-width: 699px) and (max-height: 540px) {
+  .guide-sights .guide-seg { font-size: 0.75rem; padding-inline: 4px; }
+  .guide-all { font-size: 0.75rem; gap: 3px; }
+  .guide-buttons .button { padding-inline: 6px; }
+}
+@media (max-width: 359px), (max-height: 540px) {
+  .guide-nav .rope-stages { display: none; }
+  .guide-nav .rope { height: 40px; }
 }
 
 /* ---- a knot, drawn ---- */
