@@ -91,7 +91,7 @@ export interface RacquetSpec {
   geometry: {
     head: { shape: HeadShape; aspect: number }; // aspect = inner length / inner width, 1.2..1.45
     beam: { profile: BeamProfile };
-    throat: { style: 'open-v' | 'open-u'; bridge: 'curved' | 'flat' };
+    throat: { style: 'open-v' | 'open-u' | 'swept-v'; bridge: 'curved' | 'flat' };
     features: Feature[];
     /**
      * Handle cross-section. elongationMm = pallet width in the string plane (bevel 1 to 5) minus
@@ -108,6 +108,9 @@ export interface RacquetSpec {
   paint: {
     base: HexColor;
     finish: Finish;
+    metallic?: number;
+    /** Colour of the halftone rows above the side bands. */
+    shoulderFade?: HexColor;
     // from/to are frame coordinate u, 0..1. `faces` limits a zone to some faces of the beam:
     // outer (the edge away from the strings), inner (the string side), front, back. Default: all.
     // `side` limits it to one half of the racquet, as seen from the front (left is -X). Default: both.
@@ -200,6 +203,8 @@ const paintSchema = z
   .object({
     base: hex,
     finish: z.enum(['matte', 'satin', 'gloss']),
+    metallic: z.number().min(0).max(1).optional(),
+    shoulderFade: hex.optional(),
     zones: z.array(zone),
     pattern: z
       .object({ type: z.literal('camo'), color: hex, scale: z.number().positive(), seed: z.number().int() })
@@ -249,7 +254,7 @@ const baseSpecSchema = z
           .strict(),
         beam: z.object({ profile: z.enum(['box', 'ellipse', 'aero', 'tapered-box']) }).strict(),
         throat: z
-          .object({ style: z.enum(['open-v', 'open-u']), bridge: z.enum(['curved', 'flat']) })
+          .object({ style: z.enum(['open-v', 'open-u', 'swept-v']), bridge: z.enum(['curved', 'flat']) })
           .strict(),
         features: z.array(z.enum(['o-ports', 'aero-fins'])),
         handle: z.object({ elongationMm: z.number().min(0).max(8) }).strict().optional(),

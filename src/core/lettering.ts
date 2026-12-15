@@ -27,7 +27,7 @@ export const LETTER_LIFT = 0.0002;
 /** The collar hides this much of the shaft above the grip. */
 const COLLAR_COVER = 0.0095;
 /** The main word ends this share of the way up the arm. */
-const MAIN_TO = 0.62;
+const MAIN_TO = 0.69;
 /** Where its letters' feet and tops would lie, in beam half widths from the centre line: outside the beam. */
 const FOOT = 1.12;
 const TOP = 0.96;
@@ -37,17 +37,17 @@ const INNER = 0.86;
 /** Share of the arm's length above which the bridge crowds its inner side. */
 const BRIDGE_FROM = 0.5;
 /** The letters are solid up to this share of their height, a halftone above it. */
-const SOLID = 0.6;
+const SOLID = 0.49;
 /** The solid part is stripes this far apart, edge to edge; the halftone's dots, centre to centre. */
 const STRIPE_PITCH = 0.0005;
-export const DOT_PITCH = 0.00115;
+export const DOT_PITCH = 0.00118;
 
 /** The small word: its height, how far it stands from the shaft's centre line, its stripes' pitch. */
 const SMALL_HEIGHT = 0.0034;
 const SMALL_IN = 0.0008;
 const SMALL_PITCH = 0.0003;
 /** The fade: squares from the shaft up to this share of the arm, shrinking as they go. */
-const FADE_TO = 0.42;
+const FADE_TO = 0.31;
 const FADE_PITCH = 0.0018;
 
 /** A way of drawing letters: stroke weights and spacing, all in letter heights. */
@@ -58,7 +58,7 @@ interface Face {
   lean: number; // how far the top of a letter runs ahead of its foot
 }
 /** Wide and heavy, for a word stretched along an arm. */
-const DISPLAY: Face = { stem: 0.5, bar: 0.27, gap: 0.3, lean: 0.38 };
+const DISPLAY: Face = { stem: 0.5, bar: 0.27, gap: 0.23, lean: 0.46 };
 const SMALL: Face = { stem: 0.24, bar: 0.2, gap: 0.2, lean: 0.25 };
 /** The small word's letters are this wide, in letter heights. */
 const SMALL_WIDTH = 0.78;
@@ -122,19 +122,24 @@ interface Throat {
   floor: number; // lowest s the collar leaves showing
 }
 
-function throatOf(spec: RacquetSpec, layout: Layout): Throat {
-  const ctx = frameContext(spec, layout);
-  const hoop = hoopRings(ctx, findJunction(ctx));
-  const junction = hoop[hoop.length - 1];
-  const rings: Ring[] = [junction, ...armRings(ctx, junction)].reverse();
-  const detail = { roundPoints: tessellationOf(spec).roundPoints, boxCornerSegments: tessellationOf(spec).boxCornerSegments };
+function stations(spec: RacquetSpec, rings: Ring[]): Station[] {
+  const detail = tessellationOf(spec);
   const profile = spec.geometry.beam.profile;
   let s = 0;
-  const arm = rings.map((r, i) => {
+  return rings.map((r, i) => {
     if (i > 0) s += Math.hypot(r.c.x - rings[i - 1].c.x, r.c.y - rings[i - 1].c.y);
     const top = beamSectionLoop(profile, r.thickness, r.radial, detail).points.filter((p) => p.y >= 0).sort((a, b) => a.x - b.x);
     return { s, c: r.c, n: { x: -r.t.y, y: r.t.x }, half: r.radial / 2, top };
   });
+}
+
+function throatOf(spec: RacquetSpec, layout: Layout, ctx = frameContext(spec, layout), hoop = hoopRings(ctx, findJunction(ctx))): Throat {
+  const junction = hoop[hoop.length - 1];
+  const rings: Ring[] = [junction, ...armRings(ctx, junction)].reverse();
+  const detail = tessellationOf(spec);
+  const profile = spec.geometry.beam.profile;
+  const arm = stations(spec, rings);
+  const s = arm[arm.length - 1].s;
   // The shaft is one section stretched to hold both arms: flat across the middle, then the
   // section's own outer half. Seen from the right arm's centre line, the flat runs in to the
   // racquet's centre line.
@@ -161,12 +166,10 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 /**
  * The frame's front surface, as the mesh has it (straight between rings and between section
- * points), `lift` above it: position and normal for a point `s` metres up from the fork and `w`
- * metres across from the arm's centre line (positive away from the throat opening). `below`
- * picks the shaft's surface, which meets the arm's at the fork in a step.
+ * points), `lift` above it. Measure s along the selected path and w across the beam,
+ * positive towards the outside edge.
  */
-function surface(t: Throat, s: number, w: number, lift: number, below: boolean): { p: THREE.Vector3; n: THREE.Vector3 } {
-  const st = below ? t.shaft : t.arm;
+function surface(st: Station[], s: number, w: number, lift: number): { p: THREE.Vector3; n: THREE.Vector3 } {
   let k = 1;
   while (k < st.length - 1 && st[k].s < s) k++;
   const a = st[k - 1], b = st[k];
@@ -345,10 +348,11 @@ export function letteringOf(spec: RacquetSpec, layout: Layout): Lettering | null
   return l ? layOut(throatOf(spec, layout), l) : null;
 }
 
-// Corners of a dot as (across, along). Two of a hexagon's lie on the dot's own line up the arm and
-// the triangles fan out from one of those, so a dot never has an edge across that line.
-const HEXAGON = [0, 1, 2, 3, 4, 5].map((i) => [Math.cos(Math.PI / 2 + (i * Math.PI) / 3), Math.sin(Math.PI / 2 + (i * Math.PI) / 3)]);
+// A four-corner dot costs two triangles. Scale it to match the area of the
+// old inscribed hexagon so the halftone holds its brightness at a distance.
 const SQUARE = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+
+const DOT = SQUARE.map(([x, y]) => [x * 0.806, y * 0.806]);
 
 /**
  * Adds the lettering to a painted frame (after `applyPaint`): the words on the right side, the
@@ -357,16 +361,19 @@ const SQUARE = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
  */
 export function applyLettering(frame: THREE.BufferGeometry, spec: RacquetSpec, layout: Layout): void {
   const lettering = spec.paint.lettering;
-  if (!lettering) return;
-  const t = throatOf(spec, layout);
-  const laid = layOut(t, lettering);
+  const shoulders = spec.paint.shoulderFade;
+  if (!lettering && !shoulders) return;
+  const ctx = frameContext(spec, layout);
+  const hoop = hoopRings(ctx, findJunction(ctx));
+  const t = throatOf(spec, layout, ctx, hoop);
+
   const position: number[] = [], normal: number[] = [], color: number[] = [], index: number[] = [];
   const base = frame.getAttribute('position').count;
   /** One flat piece: corners as (s, w), in order round it. `side` is 1 for the right of the racquet, -1 for the left. */
-  const piece = (corners: number[][], below: boolean, side: number, turn: number, rgb: [number, number, number]) => {
+  const piece = (corners: number[][], path: Station[], side: number, turn: number, rgb: [number, number, number]) => {
     const first = base + position.length / 3;
     for (const [s, w] of corners) {
-      const { p, n } = surface(t, s, w, LETTER_LIFT, below);
+      const { p, n } = surface(path, s, w, LETTER_LIFT);
       position.push(side * turn * p.x, p.y, turn * p.z);
       normal.push(side * turn * n.x, n.y, turn * n.z);
       color.push(...rgb);
@@ -378,7 +385,7 @@ export function applyLettering(frame: THREE.BufferGeometry, spec: RacquetSpec, l
     }
   };
   const dot = (d: Dot, shape: number[][], side: number, turn: number, rgb: [number, number, number]) =>
-    piece(shape.map(([across, along]) => [d.s + d.r * along, d.w + d.r * across]), d.s < 0, side, turn, rgb);
+    piece(shape.map(([across, along]) => [d.s + d.r * along, d.w + d.r * across]), d.s < 0 ? t.shaft : t.arm, side, turn, rgb);
   const stripe = (x: Stripe, side: number, turn: number, rgb: [number, number, number]) => {
     // The frame's surface is straight between its rings, so a stripe only bends where it crosses one.
     const rings = [...t.shaft, ...t.arm].map((r) => r.s).filter((s) => s > x.from + 1e-4 && s < x.to - 1e-4);
@@ -389,18 +396,48 @@ export function applyLettering(frame: THREE.BufferGeometry, spec: RacquetSpec, l
       const da = i === 0 ? x.skew[0] / 2 : 0;
       const db = i === stops.length - 2 ? x.skew[1] / 2 : 0;
       const below = (a + b) / 2 < 0;
-      const keep = (s: number) => (below ? Math.min(s, -1e-6) : Math.max(s, 0));
-      piece([[keep(a - da), x.w - x.half], [keep(a + da), x.w + x.half], [keep(b + db), x.w + x.half], [keep(b - db), x.w - x.half]], below, side, turn, rgb);
+      // Keep arm ink off the shaft cap, which extends just beyond the arm at the fork.
+      const keep = (s: number) => (below ? Math.min(s, -1e-6) : Math.max(s, 0.00002));
+      piece([[keep(a - da), x.w - x.half], [keep(a + da), x.w + x.half], [keep(b + db), x.w + x.half], [keep(b - db), x.w - x.half]], below ? t.shaft : t.arm, side, turn, rgb);
     }
   };
 
-  const ink = hexToLinear(lettering.color);
-  const ground = lettering.fade ? hexToLinear(lettering.fade) : ink;
-  for (const turn of [1, -1]) { // -1: half a turn about the handle's axis, onto the back
-    for (const x of laid.main) stripe(x, 1, turn, ink);
-    for (const d of laid.dots) dot(d, HEXAGON, 1, turn, ink);
-    for (const x of laid.small) stripe(x, 1, turn, ink);
-    for (const d of laid.fade) dot(d, SQUARE, -1, turn, ground);
+  // Tapered rows of silver squares on both shoulders. Follow the actual polygonal
+  // surface and leave the ridge clear. Keep this independent of the model name.
+  if (shoulders) {
+    const path = stations(spec, hoop.reverse());
+    const length = path[path.length - 1].s;
+    const silver = hexToLinear(shoulders);
+    const pitch = 0.0024;
+    for (const turn of [1, -1]) {
+      for (const side of [1, -1]) {
+        for (const row of [-2, -1, 1, 2]) {
+          const w = (row - Math.sign(row) / 2) * pitch;
+          for (let i = 0; i < 25; i++) {
+            const s = length * 0.48 + (i - 12 + row * 0.55) * pitch;
+            const r = 0.00084 * (1 - Math.abs(i - 12) / 15);
+            piece(SQUARE.map(([x, y]) => [s + r * y, w + r * x]), path, side, turn, silver);
+          }
+        }
+      }
+    }
+  }
+  if (lettering) {
+    const laid = layOut(t, lettering);
+    const ink = hexToLinear(lettering.color);
+    const ground = lettering.fade ? hexToLinear(lettering.fade) : ink;
+    for (const turn of [1, -1]) { // -1: half a turn about the handle's axis, onto the back
+      // Short slivers at the roots of the bridge, tapering towards the hoop.
+      for (const side of [-1, 1]) {
+        const a = t.length * 0.745, b = t.length * 0.855;
+        const w = -0.002;
+        piece([[a, w - 0.00055], [a, w + 0.00055], [b, w + 0.0001], [b, w - 0.0001]], t.arm, side, turn, ink);
+      }
+      for (const x of laid.main) stripe(x, 1, turn, ink);
+      for (const d of laid.dots) dot(d, DOT, 1, turn, ink);
+      for (const x of laid.small) stripe(x, 1, turn, ink);
+      for (const d of laid.fade) dot(d, SQUARE, -1, turn, ground);
+    }
   }
   const grow = (name: string, add: number[], size: number) => {
     const old = frame.getAttribute(name);
