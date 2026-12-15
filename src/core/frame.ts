@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { STANDARD, tessellationOf } from './detail';
+import { isFine, STANDARD, tessellationOf } from './detail';
 import type { Layout } from './layout';
 import { headOutline, type Vec2 } from './outline';
 import { beamSectionLoop, HOOP_RADIAL, stretchSection, type BeamSectionLoop, type SectionDetail } from './section';
@@ -328,13 +328,32 @@ class MeshBuilder {
     }
   }
 
-  build(): THREE.BufferGeometry {
+  build(forkY?: number): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.positions, 3));
     g.setAttribute('u', new THREE.Float32BufferAttribute(this.us, 1));
     g.setAttribute('side', new THREE.Float32BufferAttribute(this.sides, 2));
     g.setIndex(this.indices);
     g.computeVertexNormals();
+    if (forkY !== undefined) {
+      // Keep the two paint coordinates at the fork, but share the lighting.
+      const groups = new Map<string, number[]>();
+      const pos = g.getAttribute('position'), normals = g.getAttribute('normal');
+      for (let i = 0; i < pos.count; ++i) {
+        if (Math.abs(pos.getY(i) - forkY) > 1e-7) continue;
+        const key = [pos.getX(i), pos.getZ(i)].map(v => Math.round(v * 1e7)).join();
+        const group = groups.get(key) ?? [];
+        group.push(i);
+        groups.set(key, group);
+      }
+      for (const group of groups.values()) {
+        const n = new THREE.Vector3();
+        for (const i of group) n.add(new THREE.Vector3().fromBufferAttribute(normals, i));
+        if (n.lengthSq() < 1e-8) continue;
+        n.normalize();
+        for (const i of group) normals.setXYZ(i, n.x, n.y, n.z);
+      }
+    }
     return g;
   }
 }
@@ -476,6 +495,17 @@ export function armRings(ctx: FrameContext, junction: Ring): Ring[] {
   // The apex ring stops just past U_SHAFT while the shaft's top ring stops just short of it, so a
   // zone edge at the fork changes colour between the two sweeps: a hard edge, not a gradient.
   rings[rings.length - 1].u = U_SHAFT + SEAM_EPS;
+  if (isFine(spec)) {
+    // Sample the short transition even on long frames.
+    const last = rings.pop()!;
+    last.c = apex;
+    last.radial = ctx.armR;
+    last.thickness = beamThicknessAt(spec, U_SHAFT);
+    const prev = rings[rings.length - 1];
+    const mid = mixRing(prev, last, 0.5, (prev.u + last.u) / 2);
+    delete mid.seam;
+    rings.push(mid, last);
+  }
   return rings;
 }
 
@@ -520,9 +550,50 @@ export function shaftRings(ctx: FrameContext): Ring[] {
     // zone starting (or ending) at the apex changes colour between the two sweeps: a hard edge at
     // the fork rather than a gradient down the shaft.
     const u = k === gaps ? U_SHAFT - SEAM_EPS : (U_SHAFT * k) / gaps;
-    rings.push({ c: { x: 0, y }, t: { x: 0, y: 1 }, u, thickness: beamThicknessAt(spec, u), radial: armR });
+    rings.push({ c: { x: 0, y }, t: { x: 0, y: 1 }, u, thickness: beamThicknessAt(spec, isFine(spec) && k === gaps ? U_SHAFT : u), radial: armR });
   }
   return rings;
+}
+
+/**
+ * As the arms meet, each section becomes half the shaft. The inner quadrant
+ * runs across the face to x=0, then down the shared centre line. Both arms
+ * use the same edge there. The outside contour stays at its original radius.
+ */
+export function forkSection(ctx: FrameContext, ring: Ring): BeamSectionLoop {
+  const { spec, armR, apex } = ctx;
+  const section = beamSectionLoop(spec.geometry.beam.profile, ring.thickness, ring.radial, tessellationOf(spec));
+  const rise = ring.c.y - apex.y;
+  if (!isFine(spec) || rise >= 0.024 || ring.u > U_JUNCTION) return section;
+  const blend = 1 - smoothstep(rise / 0.024);
+  const n = section.points.length;
+  const q = n / 4;
+  const round = section.points[q].x === 0;
+  // Round profiles have a point at the ridge, box profiles straddle it.
+  const start = round ? q + 1 : q;
+  const end = round ? 2 * q : 2 * q - 1;
+  const edge = 2;
+  for (let i = start; i <= end; i++) {
+    const fraction = (i - start + 1) / (edge + 1);
+    const x = -armR / 2 * Math.min(1, fraction);
+    const depth = (end - i + (round ? 0 : 0.5)) / (end - start - edge + (round ? 0 : 0.5));
+    for (const j of new Set([i, round ? n - i : n - 1 - i])) {
+      const p = section.points[j];
+      p.x = lerp(p.x, x, blend);
+      p.y = lerp(p.y, Math.sign(p.y) * ring.thickness / 2 * Math.min(1, depth), blend);
+    }
+  }
+  return section;
+}
+
+/** Trace the exposed perimeter of two joined half sections, omitting the internal wall. */
+function joinedShaft(ctx: FrameContext, ring: Ring): BeamSectionLoop {
+  const { points } = forkSection(ctx, { ...ring, c: ctx.apex });
+  const half = points.map(p => ({ x: p.x + ctx.armR / 2, y: p.y }))
+    .filter(p => p.x > 1e-9 || Math.abs(p.y) >= ring.thickness / 2 - 1e-9)
+    .sort((a, b) => Math.atan2(a.y, a.x) - Math.atan2(b.y, b.x));
+  const loop = [...half, ...half.slice(1, -1).reverse().map(p => ({ x: -p.x, y: p.y }))];
+  return { points: loop, creases: loop.map(() => false) };
 }
 
 // One merged BufferGeometry: hoop + two throat arms + bridge + shaft down to gripTopY.
@@ -534,7 +605,7 @@ export function shaftRings(ctx: FrameContext): Ring[] {
 //   inner outline (inner edge on the outline); the arms leave the hoop tangentially.
 // - bridge: a second sweep across the bottom of the head between the two junctions.
 // - shaft: a third sweep from gripTopY up to the apex, wide enough to hold both arms, capped at
-//   both ends (the top cap is the floor of the V the arms stand on).
+//   the grip. Only standard frames need a top cap.
 // Only the right half is computed; the left half is its exact mirror.
 export function buildFrame(spec: RacquetSpec, layout: Layout): THREE.BufferGeometry {
   const profile = spec.geometry.beam.profile;
@@ -550,19 +621,18 @@ export function buildFrame(spec: RacquetSpec, layout: Layout): THREE.BufferGeome
   // Head centre: the in-plane side of the beam facing away from it is the "outer" face.
   const centre = { x: 0, y: hoop.reduce((sum, r) => sum + r.c.y, 0) / hoop.length };
   const mesh = new MeshBuilder();
-  mesh.sweep(withSeams([...right.slice(1).reverse().map(mirror), ...right], seams), sectionOf, centre);
+  mesh.sweep(withSeams([...right.slice(1).reverse().map(mirror), ...right], seams), isFine(spec) ? r => forkSection(ctx, r) : sectionOf, centre);
   // The bridge is one constant u, so it takes no seam: it paints like the top of the arms it joins.
   mesh.sweep(bridgeRings(ctx, fJ), sectionOf, centre);
 
-  // The shaft holds both arms side by side. The arms stand on its top cap, which closes the
-  // floor of the V; the bottom cap closes it inside the grip.
+  // Fine frames share their perimeter directly with the two arms.
   const { armR } = ctx;
-  const shaftLoop = (r: Ring) => stretchSection(beamSectionLoop(profile, r.thickness, armR, detail), armR / 2 + SHAFT_CLEARANCE);
+  const shaftLoop = (r: Ring) => isFine(spec) ? joinedShaft(ctx, r) : stretchSection(beamSectionLoop(profile, r.thickness, armR, detail), armR / 2 + SHAFT_CLEARANCE);
   const shaft = withSeams(shaftRings(ctx), seams);
   // The shaft has no inside: both in-plane sides count as outer.
   mesh.sweep(shaft, shaftLoop, null);
   mesh.cap(shaft[0], shaftLoop(shaft[0]), -1);
-  mesh.cap(shaft[shaft.length - 1], shaftLoop(shaft[shaft.length - 1]), 1);
+  if (!isFine(spec)) mesh.cap(shaft[shaft.length - 1], shaftLoop(shaft[shaft.length - 1]), 1);
 
-  return mesh.build();
+  return mesh.build(isFine(spec) ? ctx.apex.y : undefined);
 }

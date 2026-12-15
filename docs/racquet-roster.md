@@ -451,3 +451,29 @@ None of its racquet numbers are in the specs, and it is no longer among their so
 **Not reached.** Sites that refused or were left alone: Racquet Guys (.com and .ca), Tennis Express, Merchant of Tennis, Tennis Point, Tecnifibre.com,
 Wilson.com and Yonex.com (HTTP 429); tennis-only.com returned 525; head.com disallows its product pages for robots. Tennis Warehouse was not used for these
 numbers. Babolat lists only Gen 9 of the Pure Aero 100, so it has none.
+
+## 2025–26 detail pass and seventh-generation EZONE
+
+As of 2026-12-15 the library contains 382 racquets in 88 families and 405 GLBs including colourways.
+Every catalogued 2025 and 2026 Wilson, Head, Yonex and Babolat uses fine detail, including geometry
+overrides on individual variants. Family paint uses vertex colours, with additional face-specific
+zones for the inside edges and outer rails. Gravity uses opposite blue panels on the two faces.
+Spectra Edition uses fixed coloured highlights to suggest its changing finish. Paint placement and
+throat curves are visual approximations. No maker artwork or new model words were added.
+
+- [Yonex's seventh generation](https://yonex-fareast.com/07ezone/) supplies 13 adult specifications.
+  [Yonex Japan, pp. 42–43](https://www.yonex.co.jp/assets/pdf/catalog/tennis/2024_tennis_catalog.pdf#page=22)
+  supplies the 25 and 26 inch juniors. The 2022 family has its own Sky Blue finish and black grip,
+  with [Aqua Night Black](https://www.yonex.com/news/tennis/ezone-aqua-night-black-new-design-inspired-by-the-night-sea/)
+  for 98, 100 and 100L. Its 100 uses a 23.8/26.5/22.5 mm beam. Existing eighth-generation IDs stay stable.
+- Added [EZONE 98L](https://www.yonex.com/tennis/racquets/ezone/ez98l) in both eighth-generation colours,
+  [VCORE 25](https://www.yonex.com/tennis/08vc25g), [26](https://www.yonex.com/tennis/racquets/junior/08vc26g)
+  and [98L](https://www.yonex.com/tennis/08vc98l). The [Percept Game](https://www.yonexmall.com/m2/goods/view.php?category=002&goodsno=7719)
+  uses its 2025 release year within its existing family.
+- [Head catalogue, p. 62](https://volkl.sk/img/HEAD-Tennis-2026-EN.pdf#page=32) provides IG Speed 21,
+  23, 25 and 26. The older aluminium Speed 21/23 records are different products. The
+  [Gravity MP XL](https://www.padelwarehouse.com/learning_center/racquet_reviews/HGMPXLreview.html)
+  is the extended 27.5 inch version.
+- Babolat editions are colour choices on the matching size. Pure Drive 100 gets Wimbledon and Spectra,
+  Team gets Spectra, Boost Drive gets Wimbledon, and Evo Aero and Lite get Raspberry Pink.
+  Each colour entry carries its product links.

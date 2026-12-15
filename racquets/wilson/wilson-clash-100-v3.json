@@ -28,13 +28,14 @@
       "profile": "ellipse"
     },
     "throat": {
-      "style": "open-v",
+      "style": "arched-v",
       "bridge": "curved"
     },
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#1e1e20",
@@ -47,6 +48,24 @@
         "faces": [
           "outer"
         ]
+      },
+      {
+        "from": 0.38,
+        "to": 0.87,
+        "color": "#383a41",
+        "blend": 0.2,
+        "faces": [
+          "outer"
+        ]
+      },
+      {
+        "from": 0.22,
+        "to": 0.247,
+        "color": "#f34b20",
+        "faces": [
+          "inner"
+        ],
+        "bridge": false
       }
     ]
   },
@@ -93,6 +112,24 @@
             "from": 0.12,
             "to": 0.3,
             "color": "#ec4b3b"
+          },
+          {
+            "from": 0.38,
+            "to": 0.87,
+            "color": "#ae291c",
+            "blend": 0.2,
+            "faces": [
+              "outer"
+            ]
+          },
+          {
+            "from": 0.22,
+            "to": 0.247,
+            "color": "#16171b",
+            "faces": [
+              "inner"
+            ],
+            "bridge": false
           }
         ]
       },
@@ -146,13 +183,14 @@
           "profile": "ellipse"
         },
         "throat": {
-          "style": "open-v",
+          "style": "arched-v",
           "bridge": "curved"
         },
         "features": [],
         "handle": {
           "elongationMm": 3.9
-        }
+        },
+        "detail": "fine"
       },
       "paint": {
         "base": "#1b1b1e",
@@ -165,6 +203,24 @@
             "faces": [
               "outer"
             ]
+          },
+          {
+            "from": 0.38,
+            "to": 0.87,
+            "color": "#383a41",
+            "blend": 0.2,
+            "faces": [
+              "outer"
+            ]
+          },
+          {
+            "from": 0.22,
+            "to": 0.247,
+            "color": "#f34b20",
+            "faces": [
+              "inner"
+            ],
+            "bridge": false
           }
         ]
       },

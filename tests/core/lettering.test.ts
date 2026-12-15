@@ -139,7 +139,7 @@ test('only the letters that are drawn can be asked for, and standard models take
 test('Drive and EZONE names and accent ink are confined to their families', () => {
   for (const s of specs) {
     const family = s.variantOf ?? s.id;
-    const word = family === 'yonex-ezone-100' ? 'EZONE' : family === 'babolat-pure-drive-100' ? 'DRIVE' : undefined;
+    const word = family === 'yonex-ezone-100' || family === 'yonex-ezone-100-2022' ? 'EZONE' : family === 'babolat-pure-drive-100' ? 'DRIVE' : undefined;
     if (!word) {
       expect(['DRIVE', 'EZONE']).not.toContain(s.paint.lettering?.text);
       continue;
@@ -154,4 +154,23 @@ test('Drive and EZONE names and accent ink are confined to their families', () =
     }
     expect(sides.size, s.id).toBe(4);
   }
+});
+
+test('Drive ink and trim follow the actual triangles across the fork on both faces', () => {
+  const spec = specs.find(s => s.id === 'babolat-pure-drive-team-2025')!;
+  const bare = frameOf({ ...spec, paint: { ...spec.paint, lettering: undefined } });
+  const frame = frameOf(spec), ids = frame.index!.array, pos = frame.attributes.position;
+  const mesh = new THREE.Mesh(bare, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  const ray = new THREE.Raycaster();
+  const faces = new Set<number>();
+  for (let i = bare.index!.count; i < ids.length; i += 3 * 37) {
+    const p = new THREE.Vector3();
+    for (let k = 0; k < 3; k++) p.add(new THREE.Vector3().fromBufferAttribute(pos, ids[i + k]));
+    p.divideScalar(3);
+    const face = Math.sign(p.z);
+    faces.add(face);
+    ray.set(p, new THREE.Vector3(0, 0, -face));
+    expect(ray.intersectObject(mesh)[0].distance).toBeCloseTo(LETTER_LIFT, 5);
+  }
+  expect(faces.size).toBe(2);
 });

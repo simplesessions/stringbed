@@ -44,8 +44,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-aero-junior-25-2026.glb",
-          "bytes": 174484,
-          "triangles": 26349
+          "bytes": 176120,
+          "triangles": 26749
         }
       },
       "lineage": "babolat-pure-aero",
@@ -130,8 +130,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-aero-junior-26-2026.glb",
-          "bytes": 180604,
-          "triangles": 26629
+          "bytes": 182192,
+          "triangles": 27029
         }
       },
       "lineage": "babolat-pure-aero",
@@ -365,8 +365,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-boost-aero-2026.glb",
-          "bytes": 35760,
-          "triangles": 4628
+          "bytes": 133848,
+          "triangles": 22429
         }
       },
       "lineage": "babolat-boost-aero",
@@ -380,12 +380,13 @@
           "assets": {
             "realistic": {
               "path": "realistic/babolat-boost-aero-2026--raspberry-pink.glb",
-              "bytes": 36308,
-              "triangles": 4756
+              "bytes": 137028,
+              "triangles": 22621
             }
           }
         }
-      ]
+      ],
+      "detail": "fine"
     },
     {
       "id": "babolat-boost-aero-rafa",
@@ -462,8 +463,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-boost-drive-2025.glb",
-          "bytes": 34476,
-          "triangles": 4724
+          "bytes": 129528,
+          "triangles": 21649
         }
       },
       "lineage": "babolat-boost-drive",
@@ -477,12 +478,26 @@
           "assets": {
             "realistic": {
               "path": "realistic/babolat-boost-drive-2025--white-coral.glb",
-              "bytes": 34460,
-              "triangles": 4724
+              "bytes": 130136,
+              "triangles": 21649
+            }
+          }
+        },
+        {
+          "id": "wimbledon-2026",
+          "name": "Wimbledon 2026",
+          "year": 2026,
+          "swatch": "#f6f6f2",
+          "assets": {
+            "realistic": {
+              "path": "realistic/babolat-boost-drive-2025--wimbledon-2026.glb",
+              "bytes": 129564,
+              "triangles": 21721
             }
           }
         }
-      ]
+      ],
+      "detail": "fine"
     },
     {
       "id": "babolat-boost-strike-current",
@@ -518,12 +533,13 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-boost-strike-current.glb",
-          "bytes": 39376,
-          "triangles": 4504
+          "bytes": 129400,
+          "triangles": 20235
         }
       },
       "lineage": "babolat-boost-strike",
-      "colourway": "Grey/Red"
+      "colourway": "Grey/Red",
+      "detail": "fine"
     },
     {
       "id": "babolat-carlitos-junior-19",
@@ -560,8 +576,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-carlitos-junior-19.glb",
-          "bytes": 121824,
-          "triangles": 21115
+          "bytes": 123156,
+          "triangles": 21515
         }
       },
       "lineage": "babolat-pure-aero",
@@ -604,8 +620,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-carlitos-junior-21.glb",
-          "bytes": 123340,
-          "triangles": 21165
+          "bytes": 124680,
+          "triangles": 21565
         }
       },
       "lineage": "babolat-pure-aero",
@@ -648,8 +664,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-carlitos-junior-23.glb",
-          "bytes": 129176,
-          "triangles": 22021
+          "bytes": 130508,
+          "triangles": 22421
         }
       },
       "lineage": "babolat-pure-aero",
@@ -692,8 +708,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-carlitos-junior-25.glb",
-          "bytes": 131180,
-          "triangles": 22157
+          "bytes": 132568,
+          "triangles": 22557
         }
       },
       "lineage": "babolat-pure-aero",
@@ -736,8 +752,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-carlitos-junior-26.glb",
-          "bytes": 131248,
-          "triangles": 22209
+          "bytes": 132640,
+          "triangles": 22609
         }
       },
       "lineage": "babolat-pure-aero",
@@ -780,8 +796,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-drive-junior-23-2025.glb",
-          "bytes": 172332,
-          "triangles": 25477
+          "bytes": 158668,
+          "triangles": 24597
         }
       },
       "lineage": "babolat-pure-drive",
@@ -823,8 +839,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-drive-junior-24-2025.glb",
-          "bytes": 175148,
-          "triangles": 25497
+          "bytes": 160752,
+          "triangles": 24585
         }
       },
       "lineage": "babolat-pure-drive",
@@ -867,8 +883,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-drive-junior-25-2025.glb",
-          "bytes": 172868,
-          "triangles": 25337
+          "bytes": 158772,
+          "triangles": 24437
         }
       },
       "lineage": "babolat-pure-drive",
@@ -965,8 +981,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-evo-aero-2026.glb",
-          "bytes": 35752,
-          "triangles": 4628
+          "bytes": 134876,
+          "triangles": 22429
         }
       },
       "lineage": "babolat-evo-aero",
@@ -981,7 +997,23 @@
           "label": "Lite"
         }
       ],
-      "colourway": "Grey/Fluorescent yellow"
+      "colourway": "Grey/Fluorescent yellow",
+      "colourways": [
+        {
+          "id": "raspberry-pink",
+          "name": "Raspberry Pink",
+          "year": 2026,
+          "swatch": "#96999f",
+          "assets": {
+            "realistic": {
+              "path": "realistic/babolat-evo-aero-2026--raspberry-pink.glb",
+              "bytes": 134920,
+              "triangles": 22429
+            }
+          }
+        }
+      ],
+      "detail": "fine"
     },
     {
       "id": "babolat-evo-aero-lite-2023",
@@ -1061,13 +1093,30 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-evo-aero-lite-2026.glb",
-          "bytes": 35764,
-          "triangles": 4628
+          "bytes": 134884,
+          "triangles": 22429
         }
       },
       "lineage": "babolat-evo-aero",
       "variantLabel": "Lite",
-      "variantOf": "babolat-evo-aero-2026"
+      "variantOf": "babolat-evo-aero-2026",
+      "colourway": "Grey/Fluorescent yellow",
+      "colourways": [
+        {
+          "id": "raspberry-pink",
+          "name": "Raspberry Pink",
+          "year": 2026,
+          "swatch": "#96999f",
+          "assets": {
+            "realistic": {
+              "path": "realistic/babolat-evo-aero-lite-2026--raspberry-pink.glb",
+              "bytes": 134928,
+              "triangles": 22429
+            }
+          }
+        }
+      ],
+      "detail": "fine"
     },
     {
       "id": "babolat-evo-drive-2021gen",
@@ -1158,8 +1207,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-evo-drive-2025.glb",
-          "bytes": 35760,
-          "triangles": 4852
+          "bytes": 130852,
+          "triangles": 21841
         }
       },
       "lineage": "babolat-evo-drive",
@@ -1192,12 +1241,13 @@
           "assets": {
             "realistic": {
               "path": "realistic/babolat-evo-drive-2025--white.glb",
-              "bytes": 34540,
-              "triangles": 4724
+              "bytes": 129532,
+              "triangles": 21649
             }
           }
         }
-      ]
+      ],
+      "detail": "fine"
     },
     {
       "id": "babolat-evo-drive-115",
@@ -1233,13 +1283,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-evo-drive-115.glb",
-          "bytes": 35808,
-          "triangles": 4836
+          "bytes": 129488,
+          "triangles": 21621
         }
       },
       "lineage": "babolat-evo-drive",
       "variantLabel": "115",
-      "variantOf": "babolat-evo-drive-2025"
+      "variantOf": "babolat-evo-drive-2025",
+      "detail": "fine"
     },
     {
       "id": "babolat-evo-drive-lite-2021gen",
@@ -1318,13 +1369,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-evo-drive-lite-2025.glb",
-          "bytes": 35512,
-          "triangles": 4836
+          "bytes": 129056,
+          "triangles": 21549
         }
       },
       "lineage": "babolat-evo-drive",
       "variantLabel": "Lite",
-      "variantOf": "babolat-evo-drive-2025"
+      "variantOf": "babolat-evo-drive-2025",
+      "detail": "fine"
     },
     {
       "id": "babolat-evo-drive-tour-2025",
@@ -1361,13 +1413,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-evo-drive-tour-2025.glb",
-          "bytes": 35768,
-          "triangles": 4852
+          "bytes": 130860,
+          "triangles": 21841
         }
       },
       "lineage": "babolat-evo-drive",
       "variantLabel": "Tour",
-      "variantOf": "babolat-evo-drive-2025"
+      "variantOf": "babolat-evo-drive-2025",
+      "detail": "fine"
     },
     {
       "id": "babolat-evo-strike-gen2",
@@ -1406,12 +1459,13 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-evo-strike-gen2.glb",
-          "bytes": 38964,
-          "triangles": 4504
+          "bytes": 134772,
+          "triangles": 20955
         }
       },
       "lineage": "babolat-evo-strike",
-      "colourway": "White/Red/Grey"
+      "colourway": "White/Red/Grey",
+      "detail": "fine"
     },
     {
       "id": "babolat-evoke-102",
@@ -1542,8 +1596,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-100.glb",
-          "bytes": 188324,
-          "triangles": 27625
+          "bytes": 189848,
+          "triangles": 28025
         }
       },
       "lineage": "babolat-pure-aero",
@@ -1880,8 +1934,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-98-2026.glb",
-          "bytes": 187276,
-          "triangles": 27781
+          "bytes": 188872,
+          "triangles": 28181
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2009,8 +2063,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-junior-25-2026.glb",
-          "bytes": 177308,
-          "triangles": 26317
+          "bytes": 178888,
+          "triangles": 26717
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2137,8 +2191,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-junior-26-2026.glb",
-          "bytes": 184292,
-          "triangles": 27181
+          "bytes": 185884,
+          "triangles": 27581
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2266,8 +2320,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-lite-2026.glb",
-          "bytes": 188336,
-          "triangles": 27625
+          "bytes": 189860,
+          "triangles": 28025
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2394,8 +2448,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-plus-2026.glb",
-          "bytes": 188356,
-          "triangles": 27575
+          "bytes": 190000,
+          "triangles": 27975
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2737,8 +2791,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-super-lite-2026.glb",
-          "bytes": 188348,
-          "triangles": 27625
+          "bytes": 189872,
+          "triangles": 28025
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2867,8 +2921,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-aero-team-2026.glb",
-          "bytes": 188336,
-          "triangles": 27625
+          "bytes": 189860,
+          "triangles": 28025
         }
       },
       "lineage": "babolat-pure-aero",
@@ -2956,8 +3010,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-100.glb",
-          "bytes": 179624,
-          "triangles": 26121
+          "bytes": 165624,
+          "triangles": 25221
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3018,6 +3072,35 @@
         {
           "id": "babolat-pure-drive-junior-26-light-blue-2025",
           "label": "Junior 26 Light Blue"
+        }
+      ],
+      "colourway": "Blue",
+      "colourways": [
+        {
+          "id": "wimbledon-2026",
+          "name": "Wimbledon 2026",
+          "year": 2026,
+          "swatch": "#eeeae2",
+          "assets": {
+            "realistic": {
+              "path": "realistic/babolat-pure-drive-100--wimbledon-2026.glb",
+              "bytes": 164108,
+              "triangles": 25089
+            }
+          }
+        },
+        {
+          "id": "spectra",
+          "name": "Spectra Edition",
+          "year": 2026,
+          "swatch": "#171523",
+          "assets": {
+            "realistic": {
+              "path": "realistic/babolat-pure-drive-100--spectra.glb",
+              "bytes": 167180,
+              "triangles": 25609
+            }
+          }
         }
       ],
       "detail": "fine"
@@ -3206,8 +3289,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-107-2025.glb",
-          "bytes": 179928,
-          "triangles": 26141
+          "bytes": 165632,
+          "triangles": 25233
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3334,8 +3417,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-98-2025.glb",
-          "bytes": 178792,
-          "triangles": 26113
+          "bytes": 165268,
+          "triangles": 25237
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3421,8 +3504,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-25-2025.glb",
-          "bytes": 174176,
-          "triangles": 25341
+          "bytes": 159620,
+          "triangles": 24417
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3464,8 +3547,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-25-light-blue-2025.glb",
-          "bytes": 175204,
-          "triangles": 25341
+          "bytes": 160660,
+          "triangles": 24417
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3551,8 +3634,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-26-2025.glb",
-          "bytes": 178808,
-          "triangles": 26021
+          "bytes": 164424,
+          "triangles": 25097
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3594,8 +3677,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-junior-26-light-blue-2025.glb",
-          "bytes": 179904,
-          "triangles": 26021
+          "bytes": 165528,
+          "triangles": 25097
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3681,8 +3764,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-lite-2025.glb",
-          "bytes": 179636,
-          "triangles": 26121
+          "bytes": 165636,
+          "triangles": 25221
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3767,8 +3850,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-plus-2025.glb",
-          "bytes": 178176,
-          "triangles": 25883
+          "bytes": 164536,
+          "triangles": 25015
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3811,8 +3894,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-super-lite-2025.glb",
-          "bytes": 179648,
-          "triangles": 26121
+          "bytes": 165648,
+          "triangles": 25221
         }
       },
       "lineage": "babolat-pure-drive",
@@ -3897,13 +3980,29 @@
       "assets": {
         "realistic": {
           "path": "realistic/babolat-pure-drive-team-2025.glb",
-          "bytes": 179636,
-          "triangles": 26121
+          "bytes": 165636,
+          "triangles": 25221
         }
       },
       "lineage": "babolat-pure-drive",
       "variantLabel": "Team",
       "variantOf": "babolat-pure-drive-100",
+      "colourway": "Blue",
+      "colourways": [
+        {
+          "id": "spectra",
+          "name": "Spectra Edition",
+          "year": 2026,
+          "swatch": "#171523",
+          "assets": {
+            "realistic": {
+              "path": "realistic/babolat-pure-drive-team-2025--spectra.glb",
+              "bytes": 167192,
+              "triangles": 25609
+            }
+          }
+        }
+      ],
       "detail": "fine"
     },
     {
@@ -6544,13 +6643,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-elite-2026.glb",
-          "bytes": 33656,
-          "triangles": 4540
+          "bytes": 134720,
+          "triangles": 22217
         }
       },
       "lineage": "head-boom",
       "variantLabel": "Elite",
-      "variantOf": "head-boom-mp-2026"
+      "variantOf": "head-boom-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-boom-junior-25-2026",
@@ -6586,13 +6686,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-junior-25-2026.glb",
-          "bytes": 33744,
-          "triangles": 4540
+          "bytes": 132564,
+          "triangles": 22073
         }
       },
       "lineage": "head-boom",
       "variantLabel": "Junior 25",
-      "variantOf": "head-boom-mp-2026"
+      "variantOf": "head-boom-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-boom-junior-26-2026",
@@ -6628,13 +6729,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-junior-26-2026.glb",
-          "bytes": 33728,
-          "triangles": 4540
+          "bytes": 133004,
+          "triangles": 22073
         }
       },
       "lineage": "head-boom",
       "variantLabel": "Junior 26",
-      "variantOf": "head-boom-mp-2026"
+      "variantOf": "head-boom-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-boom-mp-2026",
@@ -6670,8 +6772,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-mp-2026.glb",
-          "bytes": 33668,
-          "triangles": 4540
+          "bytes": 134188,
+          "triangles": 22193
         }
       },
       "lineage": "head-boom",
@@ -6710,7 +6812,8 @@
           "label": "Junior 25"
         }
       ],
-      "colourway": "Light blue/Navy"
+      "colourway": "Light blue/Navy",
+      "detail": "fine"
     },
     {
       "id": "head-boom-mp-l-2026",
@@ -6746,13 +6849,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-mp-l-2026.glb",
-          "bytes": 33672,
-          "triangles": 4540
+          "bytes": 134192,
+          "triangles": 22193
         }
       },
       "lineage": "head-boom",
       "variantLabel": "MP L",
-      "variantOf": "head-boom-mp-2026"
+      "variantOf": "head-boom-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-boom-mp-ul-2026",
@@ -6788,13 +6892,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-mp-ul-2026.glb",
-          "bytes": 33676,
-          "triangles": 4540
+          "bytes": 134196,
+          "triangles": 22193
         }
       },
       "lineage": "head-boom",
       "variantLabel": "MP UL",
-      "variantOf": "head-boom-mp-2026"
+      "variantOf": "head-boom-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-boom-pro-2024",
@@ -6882,13 +6987,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-pro-2026.glb",
-          "bytes": 33560,
-          "triangles": 4540
+          "bytes": 132932,
+          "triangles": 22193
         }
       },
       "lineage": "head-boom",
       "variantLabel": "Pro",
-      "variantOf": "head-boom-mp-2026"
+      "variantOf": "head-boom-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-boom-team-2026",
@@ -6924,13 +7030,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-boom-team-2026.glb",
-          "bytes": 33544,
-          "triangles": 4540
+          "bytes": 134084,
+          "triangles": 22241
         }
       },
       "lineage": "head-boom",
       "variantLabel": "Team",
-      "variantOf": "head-boom-mp-2026"
+      "variantOf": "head-boom-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-extreme-elite-2026",
@@ -6966,13 +7073,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-extreme-elite-2026.glb",
-          "bytes": 33700,
-          "triangles": 4540
+          "bytes": 135460,
+          "triangles": 22313
         }
       },
       "lineage": "head-extreme",
       "variantLabel": "Elite",
-      "variantOf": "head-extreme-mp-2026"
+      "variantOf": "head-extreme-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-extreme-mp-2024",
@@ -7068,8 +7176,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-extreme-mp-2026.glb",
-          "bytes": 33688,
-          "triangles": 4540
+          "bytes": 135632,
+          "triangles": 22313
         }
       },
       "lineage": "head-extreme",
@@ -7104,7 +7212,8 @@
           "label": "MP XL"
         }
       ],
-      "colourway": "Lime/Black"
+      "colourway": "Lime/Black",
+      "detail": "fine"
     },
     {
       "id": "head-extreme-mp-l-2024",
@@ -7182,13 +7291,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-extreme-mp-l-2026.glb",
-          "bytes": 33692,
-          "triangles": 4540
+          "bytes": 135636,
+          "triangles": 22313
         }
       },
       "lineage": "head-extreme",
       "variantLabel": "MP L",
-      "variantOf": "head-extreme-mp-2026"
+      "variantOf": "head-extreme-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-extreme-mp-ul-2026",
@@ -7224,13 +7334,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-extreme-mp-ul-2026.glb",
-          "bytes": 33696,
-          "triangles": 4540
+          "bytes": 135636,
+          "triangles": 22313
         }
       },
       "lineage": "head-extreme",
       "variantLabel": "MP UL",
-      "variantOf": "head-extreme-mp-2026"
+      "variantOf": "head-extreme-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-extreme-mp-xl",
@@ -7266,13 +7377,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-extreme-mp-xl.glb",
-          "bytes": 33688,
-          "triangles": 4540
+          "bytes": 135692,
+          "triangles": 22263
         }
       },
       "lineage": "head-extreme",
       "variantLabel": "MP XL",
-      "variantOf": "head-extreme-mp-2026"
+      "variantOf": "head-extreme-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-extreme-pro-2024",
@@ -7350,13 +7462,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-extreme-pro-2026.glb",
-          "bytes": 33652,
-          "triangles": 4540
+          "bytes": 134344,
+          "triangles": 22193
         }
       },
       "lineage": "head-extreme",
       "variantLabel": "Pro",
-      "variantOf": "head-extreme-mp-2026"
+      "variantOf": "head-extreme-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-extreme-team-2024",
@@ -7434,13 +7547,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-extreme-team-2026.glb",
-          "bytes": 33688,
-          "triangles": 4540
+          "bytes": 137320,
+          "triangles": 22573
         }
       },
       "lineage": "head-extreme",
       "variantLabel": "Team",
-      "variantOf": "head-extreme-mp-2026"
+      "variantOf": "head-extreme-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-graphene-360-extreme-mp",
@@ -7517,8 +7631,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-gravity-mp-2025.glb",
-          "bytes": 35360,
-          "triangles": 4732
+          "bytes": 135616,
+          "triangles": 22761
         }
       },
       "lineage": "head-gravity",
@@ -7543,9 +7657,14 @@
         {
           "id": "head-gravity-mp-l-2025",
           "label": "MP L"
+        },
+        {
+          "id": "head-gravity-mp-xl",
+          "label": "MP XL"
         }
       ],
-      "colourway": "Blue/Black"
+      "colourway": "Blue/Black",
+      "detail": "fine"
     },
     {
       "id": "head-gravity-mp-l-2025",
@@ -7581,13 +7700,57 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-gravity-mp-l-2025.glb",
-          "bytes": 35364,
-          "triangles": 4732
+          "bytes": 135620,
+          "triangles": 22761
         }
       },
       "lineage": "head-gravity",
       "variantLabel": "MP L",
-      "variantOf": "head-gravity-mp-2025"
+      "variantOf": "head-gravity-mp-2025",
+      "detail": "fine"
+    },
+    {
+      "id": "head-gravity-mp-xl",
+      "brand": "Head",
+      "line": "Gravity",
+      "model": "Gravity MP XL",
+      "generation": "2025",
+      "year": 2025,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27.5,
+        "stringPattern": [
+          16,
+          20
+        ],
+        "beamMm": [
+          22,
+          22,
+          22
+        ]
+      },
+      "swatch": "#15181c",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/head-gravity-mp-xl.glb",
+          "bytes": 135596,
+          "triangles": 22711
+        }
+      },
+      "lineage": "head-gravity",
+      "variantLabel": "MP XL",
+      "variantOf": "head-gravity-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-gravity-pro-2025",
@@ -7623,13 +7786,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-gravity-pro-2025.glb",
-          "bytes": 35520,
-          "triangles": 4748
+          "bytes": 138100,
+          "triangles": 23173
         }
       },
       "lineage": "head-gravity",
       "variantLabel": "Pro",
-      "variantOf": "head-gravity-mp-2025"
+      "variantOf": "head-gravity-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-gravity-team-2025",
@@ -7666,13 +7830,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-gravity-team-2025.glb",
-          "bytes": 35368,
-          "triangles": 4732
+          "bytes": 136028,
+          "triangles": 22761
         }
       },
       "lineage": "head-gravity",
       "variantLabel": "Team",
-      "variantOf": "head-gravity-mp-2025"
+      "variantOf": "head-gravity-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-gravity-tour-2025",
@@ -7708,14 +7873,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-gravity-tour-2025.glb",
-          "bytes": 35420,
-          "triangles": 4724
+          "bytes": 133500,
+          "triangles": 22365
         }
       },
       "lineage": "head-gravity",
       "variantLabel": "Tour",
       "variantOf": "head-gravity-mp-2025",
-      "colourway": "Black/Blue"
+      "colourway": "Black/Blue",
+      "detail": "fine"
     },
     {
       "id": "head-ig-boom-xceed",
@@ -7758,6 +7924,186 @@
       "lineage": "head-boom",
       "variantLabel": "IG XCeed",
       "variantOf": "head-boom-pro-2024"
+    },
+    {
+      "id": "head-ig-speed-junior-21-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "model": "IG Speed Junior 21",
+      "generation": "2026",
+      "year": 2026,
+      "specs": {
+        "headSizeSqIn": 91,
+        "lengthIn": 21,
+        "stringPattern": [
+          16,
+          17
+        ],
+        "beamMm": [
+          20,
+          20,
+          20
+        ],
+        "unstrungWeightG": 200,
+        "balanceMm": 250
+      },
+      "swatch": "#ebece9",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/head-ig-speed-junior-21-2026.glb",
+          "bytes": 121208,
+          "triangles": 20753
+        }
+      },
+      "lineage": "head-speed",
+      "variantLabel": "IG Junior 21",
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
+    },
+    {
+      "id": "head-ig-speed-junior-23-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "model": "IG Speed Junior 23",
+      "generation": "2026",
+      "year": 2026,
+      "specs": {
+        "headSizeSqIn": 95,
+        "lengthIn": 23,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          20,
+          20,
+          20
+        ],
+        "unstrungWeightG": 215,
+        "balanceMm": 275
+      },
+      "swatch": "#ebece9",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/head-ig-speed-junior-23-2026.glb",
+          "bytes": 124180,
+          "triangles": 21249
+        }
+      },
+      "lineage": "head-speed",
+      "variantLabel": "IG Junior 23",
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
+    },
+    {
+      "id": "head-ig-speed-junior-25-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "model": "IG Speed Junior 25",
+      "generation": "2026",
+      "year": 2026,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 25,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          22,
+          22,
+          22
+        ],
+        "unstrungWeightG": 240,
+        "balanceMm": 300
+      },
+      "swatch": "#ebece9",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/head-ig-speed-junior-25-2026.glb",
+          "bytes": 127524,
+          "triangles": 21621
+        }
+      },
+      "lineage": "head-speed",
+      "variantLabel": "IG Junior 25",
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
+    },
+    {
+      "id": "head-ig-speed-junior-26-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "model": "IG Speed Junior 26",
+      "generation": "2026",
+      "year": 2026,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 26,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          22,
+          22,
+          22
+        ],
+        "unstrungWeightG": 250,
+        "balanceMm": 310
+      },
+      "swatch": "#ebece9",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/head-ig-speed-junior-26-2026.glb",
+          "bytes": 126864,
+          "triangles": 21481
+        }
+      },
+      "lineage": "head-speed",
+      "variantLabel": "IG Junior 26",
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-instinct-junior-21",
@@ -7933,8 +8279,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-pwr-110.glb",
-          "bytes": 32952,
-          "triangles": 4376
+          "bytes": 131852,
+          "triangles": 21721
         }
       },
       "lineage": "head-pwr",
@@ -7949,7 +8295,8 @@
           "label": "115"
         }
       ],
-      "colourway": "White"
+      "colourway": "White",
+      "detail": "fine"
     },
     {
       "id": "head-pwr-115-2026",
@@ -7985,13 +8332,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-pwr-115-2026.glb",
-          "bytes": 33068,
-          "triangles": 4376
+          "bytes": 131928,
+          "triangles": 21811
         }
       },
       "lineage": "head-pwr",
       "variantLabel": "115",
-      "variantOf": "head-pwr-110"
+      "variantOf": "head-pwr-110",
+      "detail": "fine"
     },
     {
       "id": "head-paw-patrol-junior-17",
@@ -8255,12 +8603,13 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-prestige-mp-limited.glb",
-          "bytes": 36336,
-          "triangles": 4312
+          "bytes": 125828,
+          "triangles": 20355
         }
       },
       "lineage": "head-prestige-limited",
-      "colourway": "Silver/Black"
+      "colourway": "Silver/Black",
+      "detail": "fine"
     },
     {
       "id": "head-prestige-pro-2023",
@@ -8394,13 +8743,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-radical-elite-2025.glb",
-          "bytes": 34688,
-          "triangles": 4724
+          "bytes": 136772,
+          "triangles": 22461
         }
       },
       "lineage": "head-radical",
       "variantLabel": "Elite",
-      "variantOf": "head-radical-mp-2025"
+      "variantOf": "head-radical-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-radical-junior-21",
@@ -8436,13 +8786,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-radical-junior-21.glb",
-          "bytes": 34872,
-          "triangles": 4724
+          "bytes": 130524,
+          "triangles": 21765
         }
       },
       "lineage": "head-radical",
       "variantLabel": "Junior 21",
-      "variantOf": "head-radical-mp-2025"
+      "variantOf": "head-radical-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-radical-junior-26-2025",
@@ -8478,13 +8829,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-radical-junior-26-2025.glb",
-          "bytes": 34744,
-          "triangles": 4724
+          "bytes": 135396,
+          "triangles": 22341
         }
       },
       "lineage": "head-radical",
       "variantLabel": "Junior 26",
-      "variantOf": "head-radical-mp-2025"
+      "variantOf": "head-radical-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-radical-mp-2025",
@@ -8520,8 +8872,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-radical-mp-2025.glb",
-          "bytes": 34656,
-          "triangles": 4724
+          "bytes": 136408,
+          "triangles": 22461
         }
       },
       "lineage": "head-radical",
@@ -8556,7 +8908,8 @@
           "label": "Tour"
         }
       ],
-      "colourway": "Orange"
+      "colourway": "Orange",
+      "detail": "fine"
     },
     {
       "id": "head-radical-pro-2025",
@@ -8592,13 +8945,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-radical-pro-2025.glb",
-          "bytes": 34668,
-          "triangles": 4724
+          "bytes": 135908,
+          "triangles": 22461
         }
       },
       "lineage": "head-radical",
       "variantLabel": "Pro",
-      "variantOf": "head-radical-mp-2025"
+      "variantOf": "head-radical-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-radical-team-2025",
@@ -8634,8 +8988,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-radical-team-2025.glb",
-          "bytes": 34684,
-          "triangles": 4724
+          "bytes": 136768,
+          "triangles": 22461
         }
       },
       "lineage": "head-radical",
@@ -8661,7 +9015,8 @@
           "by": "chart",
           "name": "Klipper USA"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "head-radical-tour-2025",
@@ -8697,13 +9052,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-radical-tour-2025.glb",
-          "bytes": 34928,
-          "triangles": 4748
+          "bytes": 139016,
+          "triangles": 22889
         }
       },
       "lineage": "head-radical",
       "variantLabel": "Tour",
-      "variantOf": "head-radical-mp-2025"
+      "variantOf": "head-radical-mp-2025",
+      "detail": "fine"
     },
     {
       "id": "head-ig-radical-xceed",
@@ -8780,13 +9136,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-elite-2026.glb",
-          "bytes": 33736,
-          "triangles": 4576
+          "bytes": 129720,
+          "triangles": 21985
         }
       },
       "lineage": "head-speed",
       "variantLabel": "Elite",
-      "variantOf": "head-speed-mp-2026"
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-speed-junior-25",
@@ -8863,13 +9220,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-junior-25-2026.glb",
-          "bytes": 33764,
-          "triangles": 4576
+          "bytes": 128516,
+          "triangles": 21885
         }
       },
       "lineage": "head-speed",
       "variantLabel": "Junior 25",
-      "variantOf": "head-speed-mp-2026"
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-speed-junior-26-2026",
@@ -8905,13 +9263,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-junior-26-2026.glb",
-          "bytes": 33772,
-          "triangles": 4576
+          "bytes": 127920,
+          "triangles": 21745
         }
       },
       "lineage": "head-speed",
       "variantLabel": "Junior 26",
-      "variantOf": "head-speed-mp-2026"
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-speed-mp-2024",
@@ -9023,8 +9382,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-mp-2026.glb",
-          "bytes": 33704,
-          "triangles": 4576
+          "bytes": 129716,
+          "triangles": 21985
         }
       },
       "lineage": "head-speed",
@@ -9069,8 +9428,25 @@
         {
           "id": "head-speed-sinner",
           "label": "Sinner"
+        },
+        {
+          "id": "head-ig-speed-junior-25-2026",
+          "label": "IG Junior 25"
+        },
+        {
+          "id": "head-ig-speed-junior-26-2026",
+          "label": "IG Junior 26"
+        },
+        {
+          "id": "head-ig-speed-junior-21-2026",
+          "label": "IG Junior 21"
+        },
+        {
+          "id": "head-ig-speed-junior-23-2026",
+          "label": "IG Junior 23"
         }
-      ]
+      ],
+      "detail": "fine"
     },
     {
       "id": "head-speed-mp-l-2026",
@@ -9106,13 +9482,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-mp-l-2026.glb",
-          "bytes": 33708,
-          "triangles": 4576
+          "bytes": 129720,
+          "triangles": 21985
         }
       },
       "lineage": "head-speed",
       "variantLabel": "MP L",
-      "variantOf": "head-speed-mp-2026"
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-speed-mp-ul-2026",
@@ -9148,13 +9525,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-mp-ul-2026.glb",
-          "bytes": 33708,
-          "triangles": 4576
+          "bytes": 129720,
+          "triangles": 21985
         }
       },
       "lineage": "head-speed",
       "variantLabel": "MP UL",
-      "variantOf": "head-speed-mp-2026"
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-speed-pro-2024",
@@ -9232,14 +9610,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-pro-2026.glb",
-          "bytes": 33936,
-          "triangles": 4600
+          "bytes": 133888,
+          "triangles": 22553
         }
       },
       "lineage": "head-speed",
       "variantLabel": "Pro",
       "variantOf": "head-speed-mp-2026",
-      "colourway": "Charcoal/White"
+      "colourway": "Charcoal/White",
+      "detail": "fine"
     },
     {
       "id": "head-speed-sinner",
@@ -9261,7 +9640,7 @@
           22
         ]
       },
-      "swatch": "#2d3134",
+      "swatch": "#242427",
       "parts": [
         "frame",
         "bumper",
@@ -9275,13 +9654,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-sinner.glb",
-          "bytes": 33692,
-          "triangles": 4576
+          "bytes": 128512,
+          "triangles": 21769
         }
       },
       "lineage": "head-speed",
       "variantLabel": "Sinner",
-      "variantOf": "head-speed-mp-2026"
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-speed-team-2026",
@@ -9317,13 +9697,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-team-2026.glb",
-          "bytes": 33632,
-          "triangles": 4576
+          "bytes": 129400,
+          "triangles": 21913
         }
       },
       "lineage": "head-speed",
       "variantLabel": "Team",
-      "variantOf": "head-speed-mp-2026"
+      "variantOf": "head-speed-mp-2026",
+      "detail": "fine"
     },
     {
       "id": "head-speed-tour-2026",
@@ -9359,14 +9740,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-speed-tour-2026.glb",
-          "bytes": 33892,
-          "triangles": 4576
+          "bytes": 129576,
+          "triangles": 21865
         }
       },
       "lineage": "head-speed",
       "variantLabel": "Tour",
       "variantOf": "head-speed-mp-2026",
-      "colourway": "Charcoal/White"
+      "colourway": "Charcoal/White",
+      "detail": "fine"
     },
     {
       "id": "head-squared",
@@ -9402,12 +9784,13 @@
       "assets": {
         "realistic": {
           "path": "realistic/head-squared.glb",
-          "bytes": 33260,
-          "triangles": 4460
+          "bytes": 130136,
+          "triangles": 21373
         }
       },
       "lineage": "head-squared",
-      "colourway": "Silver"
+      "colourway": "Silver",
+      "detail": "fine"
     },
     {
       "id": "head-ti-s6",
@@ -12907,8 +13290,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-100-v10-2026.glb",
-          "bytes": 36396,
-          "triangles": 4312
+          "bytes": 128764,
+          "triangles": 20475
         }
       },
       "lineage": "wilson-blade",
@@ -12943,7 +13326,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_100_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-100l-v10-2026",
@@ -12980,8 +13364,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-100l-v10-2026.glb",
-          "bytes": 36400,
-          "triangles": 4312
+          "bytes": 128764,
+          "triangles": 20475
         }
       },
       "lineage": "wilson-blade",
@@ -13016,7 +13400,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_100L_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-100ul-v10-2026",
@@ -13053,8 +13438,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-100ul-v10-2026.glb",
-          "bytes": 36400,
-          "triangles": 4312
+          "bytes": 128768,
+          "triangles": 20475
         }
       },
       "lineage": "wilson-blade",
@@ -13089,7 +13474,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_100UL_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-104-v10-2026",
@@ -13126,8 +13512,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-104-v10-2026.glb",
-          "bytes": 36336,
-          "triangles": 4312
+          "bytes": 129492,
+          "triangles": 20537
         }
       },
       "lineage": "wilson-blade",
@@ -13163,7 +13549,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_104_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-25-v10-2026",
@@ -13199,13 +13586,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-25-v10-2026.glb",
-          "bytes": 36720,
-          "triangles": 4312
+          "bytes": 129028,
+          "triangles": 20495
         }
       },
       "lineage": "wilson-blade",
       "variantLabel": "Junior 25",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-26-v10-2026",
@@ -13241,13 +13629,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-26-v10-2026.glb",
-          "bytes": 36720,
-          "triangles": 4312
+          "bytes": 128352,
+          "triangles": 20355
         }
       },
       "lineage": "wilson-blade",
       "variantLabel": "Junior 26",
-      "variantOf": "wilson-blade-98-v10"
+      "variantOf": "wilson-blade-98-v10",
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-98-v10",
@@ -13284,8 +13673,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-98-v10.glb",
-          "bytes": 36572,
-          "triangles": 4312
+          "bytes": 129344,
+          "triangles": 20475
         }
       },
       "lineage": "wilson-blade",
@@ -13365,7 +13754,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_98_16x19_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-98-18x20-v10-2026",
@@ -13402,8 +13792,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-98-18x20-v10-2026.glb",
-          "bytes": 36824,
-          "triangles": 4336
+          "bytes": 133600,
+          "triangles": 21163
         }
       },
       "lineage": "wilson-blade",
@@ -13440,7 +13830,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260306_Blade_v10_98_18x20_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-98s-v9",
@@ -13518,8 +13909,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-pro-100-v10.glb",
-          "bytes": 36520,
-          "triangles": 4320
+          "bytes": 130852,
+          "triangles": 20781
         }
       },
       "lineage": "wilson-blade",
@@ -13556,7 +13947,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Blade_v10_Pro_100_StringingInstructions_2026.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-pro-98-16x19-v10-2026",
@@ -13592,8 +13984,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-pro-98-16x19-v10-2026.glb",
-          "bytes": 35760,
-          "triangles": 4248
+          "bytes": 127700,
+          "triangles": 20395
         }
       },
       "lineage": "wilson-blade",
@@ -13631,7 +14023,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260219_Blade_v10_Pro_98_16x19_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-blade-pro-98-18x20-v10-2026",
@@ -13668,8 +14061,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-blade-pro-98-18x20-v10-2026.glb",
-          "bytes": 36512,
-          "triangles": 4336
+          "bytes": 132964,
+          "triangles": 21163
         }
       },
       "lineage": "wilson-blade",
@@ -13705,7 +14098,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/20260219_Blade_v10_Pro_98_18x20_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-burn-100ls-v6-2026",
@@ -13741,13 +14135,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-burn-100ls-v6-2026.glb",
-          "bytes": 32740,
-          "triangles": 4332
+          "bytes": 126748,
+          "triangles": 21301
         }
       },
       "lineage": "wilson-burn",
       "variantLabel": "100LS",
-      "variantOf": "wilson-burn-100s-v6-2026"
+      "variantOf": "wilson-burn-100s-v6-2026",
+      "detail": "fine"
     },
     {
       "id": "wilson-burn-100s-v6-2026",
@@ -13783,8 +14178,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-burn-100s-v6-2026.glb",
-          "bytes": 32740,
-          "triangles": 4332
+          "bytes": 126748,
+          "triangles": 21301
         }
       },
       "lineage": "wilson-burn",
@@ -13803,7 +14198,8 @@
           "label": "105S Pink"
         }
       ],
-      "colourway": "Orange/Black"
+      "colourway": "Orange/Black",
+      "detail": "fine"
     },
     {
       "id": "wilson-burn-pink-105s-v6-2026",
@@ -13839,14 +14235,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-burn-pink-105s-v6-2026.glb",
-          "bytes": 32952,
-          "triangles": 4332
+          "bytes": 127044,
+          "triangles": 21301
         }
       },
       "lineage": "wilson-burn",
       "variantLabel": "105S Pink",
       "variantOf": "wilson-burn-100s-v6-2026",
-      "colourway": "Pink"
+      "colourway": "Pink",
+      "detail": "fine"
     },
     {
       "id": "wilson-clash-100-v3",
@@ -13883,8 +14280,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-clash-100-v3.glb",
-          "bytes": 33616,
-          "triangles": 4468
+          "bytes": 132948,
+          "triangles": 22241
         }
       },
       "lineage": "wilson-clash",
@@ -13917,8 +14314,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/wilson-clash-100-v3--reverse.glb",
-              "bytes": 33088,
-              "triangles": 4440
+              "bytes": 133060,
+              "triangles": 22217
             }
           }
         }
@@ -13954,7 +14351,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-clash-100-pro-v3-2025",
@@ -13990,8 +14388,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-clash-100-pro-v3-2025.glb",
-          "bytes": 33676,
-          "triangles": 4476
+          "bytes": 134816,
+          "triangles": 22517
         }
       },
       "lineage": "wilson-clash",
@@ -14029,7 +14427,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100_Pro_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-clash-100l-v3-2025",
@@ -14065,8 +14464,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-clash-100l-v3-2025.glb",
-          "bytes": 33628,
-          "triangles": 4468
+          "bytes": 132960,
+          "triangles": 22241
         }
       },
       "lineage": "wilson-clash",
@@ -14103,7 +14502,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_100L_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-clash-108-v3-2025",
@@ -14139,8 +14539,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-clash-108-v3-2025.glb",
-          "bytes": 33620,
-          "triangles": 4468
+          "bytes": 132904,
+          "triangles": 22271
         }
       },
       "lineage": "wilson-clash",
@@ -14177,7 +14577,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Clash_v3_108_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-clash-25-v2",
@@ -14254,8 +14655,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-defyer-100.glb",
-          "bytes": 33908,
-          "triangles": 4596
+          "bytes": 131896,
+          "triangles": 21745
         }
       },
       "lineage": "wilson-defyer",
@@ -14308,7 +14709,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-defyer-100l",
@@ -14344,8 +14746,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-defyer-100l.glb",
-          "bytes": 33908,
-          "triangles": 4596
+          "bytes": 131900,
+          "triangles": 21745
         }
       },
       "lineage": "wilson-defyer",
@@ -14380,7 +14782,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100L_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-defyer-100ul",
@@ -14416,8 +14819,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-defyer-100ul.glb",
-          "bytes": 33912,
-          "triangles": 4596
+          "bytes": 131900,
+          "triangles": 21745
         }
       },
       "lineage": "wilson-defyer",
@@ -14452,7 +14855,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_100UL_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-defyer-98-pro",
@@ -14488,8 +14892,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-defyer-98-pro.glb",
-          "bytes": 33440,
-          "triangles": 4476
+          "bytes": 132912,
+          "triangles": 21829
         }
       },
       "lineage": "wilson-defyer",
@@ -14526,7 +14930,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Defyer_v1_98Pro_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-hyper-hammer-5-3-stretch-os",
@@ -14604,8 +15009,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-pro-staff-97-v14.glb",
-          "bytes": 38796,
-          "triangles": 4536
+          "bytes": 130880,
+          "triangles": 20775
         }
       },
       "lineage": "wilson-pro-staff",
@@ -14634,8 +15039,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/wilson-pro-staff-97-v14--classic.glb",
-              "bytes": 38120,
-              "triangles": 4568
+              "bytes": 124976,
+              "triangles": 20275
             }
           }
         }
@@ -14671,7 +15076,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_v14_97_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-pro-staff-97l-classic",
@@ -14707,8 +15113,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-pro-staff-97l-classic.glb",
-          "bytes": 38316,
-          "triangles": 4568
+          "bytes": 125156,
+          "triangles": 20275
         }
       },
       "lineage": "wilson-pro-staff",
@@ -14746,7 +15152,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_Classic_97L_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-pro-staff-team-classic",
@@ -14782,8 +15189,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-pro-staff-team-classic.glb",
-          "bytes": 36972,
-          "triangles": 4376
+          "bytes": 124568,
+          "triangles": 20035
         }
       },
       "lineage": "wilson-pro-staff",
@@ -14821,7 +15228,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_ProStaff_Classic_Team_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-rf-01",
@@ -14857,8 +15265,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-rf-01.glb",
-          "bytes": 35460,
-          "triangles": 4056
+          "bytes": 128900,
+          "triangles": 20455
         }
       },
       "lineage": "wilson-rf-01",
@@ -14895,7 +15303,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/RF_01_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-rf-01-future",
@@ -14931,8 +15340,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-rf-01-future.glb",
-          "bytes": 35472,
-          "triangles": 4056
+          "bytes": 128912,
+          "triangles": 20455
         }
       },
       "lineage": "wilson-rf-01",
@@ -14969,7 +15378,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/RF_01_Future_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-rf-01-pro",
@@ -15005,8 +15415,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-rf-01-pro.glb",
-          "bytes": 35468,
-          "triangles": 4056
+          "bytes": 128908,
+          "triangles": 20455
         }
       },
       "lineage": "wilson-rf-01",
@@ -15057,7 +15467,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/RF_01_Pro_StringingInstructions.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-triad-five",
@@ -15093,8 +15504,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-triad-five.glb",
-          "bytes": 32876,
-          "triangles": 4348
+          "bytes": 129752,
+          "triangles": 21925
         }
       },
       "lineage": "wilson-triad",
@@ -15109,7 +15520,8 @@
           "label": "Three"
         }
       ],
-      "colourway": "Red"
+      "colourway": "Red",
+      "detail": "fine"
     },
     {
       "id": "wilson-triad-three",
@@ -15145,14 +15557,15 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-triad-three.glb",
-          "bytes": 32952,
-          "triangles": 4340
+          "bytes": 130436,
+          "triangles": 21769
         }
       },
       "lineage": "wilson-triad",
       "variantLabel": "Three",
       "variantOf": "wilson-triad-five",
-      "colourway": "Blue"
+      "colourway": "Blue",
+      "detail": "fine"
     },
     {
       "id": "wilson-ultra-100-v5-2025",
@@ -15188,8 +15601,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-ultra-100-v5-2025.glb",
-          "bytes": 32952,
-          "triangles": 4376
+          "bytes": 136432,
+          "triangles": 22241
         }
       },
       "lineage": "wilson-ultra",
@@ -15254,7 +15667,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-ultra-100l-v5-2025",
@@ -15290,8 +15704,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-ultra-100l-v5-2025.glb",
-          "bytes": 32952,
-          "triangles": 4376
+          "bytes": 136432,
+          "triangles": 22241
         }
       },
       "lineage": "wilson-ultra",
@@ -15326,7 +15740,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100L.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-ultra-100ul-v5-2025",
@@ -15362,8 +15777,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-ultra-100ul-v5-2025.glb",
-          "bytes": 32956,
-          "triangles": 4376
+          "bytes": 136436,
+          "triangles": 22241
         }
       },
       "lineage": "wilson-ultra",
@@ -15398,7 +15813,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_100UL.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-ultra-111-v5-2025",
@@ -15434,8 +15850,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-ultra-111-v5-2025.glb",
-          "bytes": 33084,
-          "triangles": 4368
+          "bytes": 135612,
+          "triangles": 22135
         }
       },
       "lineage": "wilson-ultra",
@@ -15472,7 +15888,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_111.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-ultra-25-v5",
@@ -15508,8 +15925,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-ultra-25-v5.glb",
-          "bytes": 33020,
-          "triangles": 4376
+          "bytes": 136260,
+          "triangles": 22281
         }
       },
       "lineage": "wilson-ultra",
@@ -15544,7 +15961,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_25-26.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-ultra-99-pro-v5",
@@ -15580,8 +15998,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-ultra-99-pro-v5.glb",
-          "bytes": 32920,
-          "triangles": 4368
+          "bytes": 135300,
+          "triangles": 22105
         }
       },
       "lineage": "wilson-ultra",
@@ -15618,7 +16036,8 @@
           "url": "https://storage.googleapis.com/wilson-public/stringing/Wilson_Ultra_v5_99Pro.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "wilson-ultra-pro-16x19-v4",
@@ -15809,13 +16228,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/wilson-ultra-team-v5-2025.glb",
-          "bytes": 32948,
-          "triangles": 4376
+          "bytes": 136592,
+          "triangles": 22241
         }
       },
       "lineage": "wilson-ultra",
       "variantLabel": "Team",
-      "variantOf": "wilson-ultra-100-v5-2025"
+      "variantOf": "wilson-ultra-100-v5-2025",
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-100",
@@ -15852,8 +16272,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100.glb",
-          "bytes": 171072,
-          "triangles": 25164
+          "bytes": 170320,
+          "triangles": 25364
         }
       },
       "lineage": "yonex-ezone",
@@ -15910,6 +16330,10 @@
         {
           "id": "yonex-ezone-junior-25",
           "label": "Junior 25"
+        },
+        {
+          "id": "yonex-ezone-98l-2025",
+          "label": "98L"
         }
       ],
       "colourway": "Blast Blue",
@@ -15922,8 +16346,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-100--espresso-brown.glb",
-              "bytes": 169848,
-              "triangles": 25164
+              "bytes": 169052,
+              "triangles": 25364
             }
           }
         }
@@ -15950,6 +16374,128 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-100-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 100",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.8,
+          26.5,
+          22.5
+        ],
+        "unstrungWeightG": 300,
+        "balanceMm": 320
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-100-2022.glb",
+          "bytes": 160296,
+          "triangles": 24725
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "100",
+      "variants": [
+        {
+          "id": "yonex-ezone-100-2022",
+          "label": "100"
+        },
+        {
+          "id": "yonex-ezone-98-2022",
+          "label": "98"
+        },
+        {
+          "id": "yonex-ezone-98l-2022",
+          "label": "98L"
+        },
+        {
+          "id": "yonex-ezone-98-tour-2022",
+          "label": "98 Tour"
+        },
+        {
+          "id": "yonex-ezone-98-plus-2022",
+          "label": "98+"
+        },
+        {
+          "id": "yonex-ezone-100-plus-2022",
+          "label": "100+"
+        },
+        {
+          "id": "yonex-ezone-100l-2022",
+          "label": "100L"
+        },
+        {
+          "id": "yonex-ezone-100sl-2022",
+          "label": "100SL"
+        },
+        {
+          "id": "yonex-ezone-105-2022",
+          "label": "105"
+        },
+        {
+          "id": "yonex-ezone-110-2022",
+          "label": "110"
+        },
+        {
+          "id": "yonex-ezone-game-2022",
+          "label": "Game"
+        },
+        {
+          "id": "yonex-ezone-feel-2022",
+          "label": "Feel"
+        },
+        {
+          "id": "yonex-ezone-ace-2022",
+          "label": "Ace"
+        },
+        {
+          "id": "yonex-ezone-junior-25-2022",
+          "label": "Junior 25"
+        },
+        {
+          "id": "yonex-ezone-junior-26-2022",
+          "label": "Junior 26"
+        }
+      ],
+      "colourway": "Sky Blue",
+      "colourways": [
+        {
+          "id": "aqua-night-black",
+          "name": "Aqua Night Black",
+          "year": 2024,
+          "swatch": "#111519",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-100-2022--aqua-night-black.glb",
+              "bytes": 160220,
+              "triangles": 24725
+            }
+          }
+        }
+      ],
       "detail": "fine"
     },
     {
@@ -15986,8 +16532,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100-sl-2025.glb",
-          "bytes": 169340,
-          "triangles": 24888
+          "bytes": 168588,
+          "triangles": 25088
         }
       },
       "lineage": "yonex-ezone",
@@ -16003,8 +16549,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-100-sl-2025--espresso-brown.glb",
-              "bytes": 168152,
-              "triangles": 24888
+              "bytes": 167356,
+              "triangles": 25088
             }
           }
         }
@@ -16031,6 +16577,52 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-100-plus-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 100+",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27.5,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.8,
+          26.5,
+          22.5
+        ],
+        "unstrungWeightG": 300,
+        "balanceMm": 330
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-100-plus-2022.glb",
+          "bytes": 161132,
+          "triangles": 24801
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "100+",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
       "detail": "fine"
     },
     {
@@ -16067,8 +16659,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100-plus-2025.glb",
-          "bytes": 171868,
-          "triangles": 25299
+          "bytes": 171152,
+          "triangles": 25511
         }
       },
       "lineage": "yonex-ezone",
@@ -16096,6 +16688,67 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-100l-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 100L",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.8,
+          26.5,
+          22.5
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 325
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-100l-2022.glb",
+          "bytes": 160296,
+          "triangles": 24725
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "100L",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "colourways": [
+        {
+          "id": "aqua-night-black",
+          "name": "Aqua Night Black",
+          "year": 2024,
+          "swatch": "#111519",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-100l-2022--aqua-night-black.glb",
+              "bytes": 160220,
+              "triangles": 24725
+            }
+          }
+        }
+      ],
       "detail": "fine"
     },
     {
@@ -16132,8 +16785,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-100l-2025.glb",
-          "bytes": 171084,
-          "triangles": 25164
+          "bytes": 170332,
+          "triangles": 25364
         }
       },
       "lineage": "yonex-ezone",
@@ -16149,8 +16802,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-100l-2025--espresso-brown.glb",
-              "bytes": 169860,
-              "triangles": 25164
+              "bytes": 169064,
+              "triangles": 25364
             }
           }
         }
@@ -16177,6 +16830,98 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-100sl-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 100SL",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          23.8,
+          26.5,
+          22.5
+        ],
+        "unstrungWeightG": 270,
+        "balanceMm": 330
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-100sl-2022.glb",
+          "bytes": 159264,
+          "triangles": 24569
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "100SL",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-105-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 105",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 105,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          24,
+          26.5,
+          23.5
+        ],
+        "unstrungWeightG": 275,
+        "balanceMm": 330
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-105-2022.glb",
+          "bytes": 159596,
+          "triangles": 24713
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "105",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
       "detail": "fine"
     },
     {
@@ -16213,8 +16958,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-105-2025.glb",
-          "bytes": 173180,
-          "triangles": 25525
+          "bytes": 172620,
+          "triangles": 25729
         }
       },
       "lineage": "yonex-ezone",
@@ -16230,8 +16975,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-105-2025--espresso-brown.glb",
-              "bytes": 171948,
-              "triangles": 25525
+              "bytes": 171344,
+              "triangles": 25729
             }
           }
         }
@@ -16255,6 +17000,73 @@
         "source": {
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
+        }
+      },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-110-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 110",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 110,
+        "lengthIn": 27.25,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          26,
+          29,
+          24
+        ],
+        "unstrungWeightG": 255,
+        "balanceMm": 335
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-110-2022.glb",
+          "bytes": 159368,
+          "triangles": 24607
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "110",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "8T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "7T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "11T"
+          ]
+        },
+        "source": {
+          "url": "https://klipperusa.com/pages/yonex-tennis-racquet-patterns",
+          "by": "chart"
         }
       },
       "detail": "fine"
@@ -16293,8 +17105,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-110-2025.glb",
-          "bytes": 172192,
-          "triangles": 25307
+          "bytes": 171660,
+          "triangles": 25511
         }
       },
       "lineage": "yonex-ezone",
@@ -16310,8 +17122,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-110-2025--espresso-brown.glb",
-              "bytes": 170980,
-              "triangles": 25307
+              "bytes": 170408,
+              "triangles": 25511
             }
           }
         }
@@ -16373,8 +17185,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-115-2025.glb",
-          "bytes": 172692,
-          "triangles": 25378
+          "bytes": 171916,
+          "triangles": 25538
         }
       },
       "lineage": "yonex-ezone",
@@ -16390,8 +17202,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-115-2025--espresso-brown.glb",
-              "bytes": 171464,
-              "triangles": 25378
+              "bytes": 170636,
+              "triangles": 25538
             }
           }
         }
@@ -16453,8 +17265,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-junior-25.glb",
-          "bytes": 169724,
-          "triangles": 25089
+          "bytes": 169100,
+          "triangles": 25253
         }
       },
       "lineage": "yonex-ezone",
@@ -16482,6 +17294,52 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-junior-25-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 25\" Junior",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 25,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24,
+          27,
+          24
+        ],
+        "unstrungWeightG": 240,
+        "balanceMm": 325
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-junior-25-2022.glb",
+          "bytes": 158432,
+          "triangles": 24505
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "Junior 25",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
       "detail": "fine"
     },
     {
@@ -16518,8 +17376,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-junior-26.glb",
-          "bytes": 170200,
-          "triangles": 25128
+          "bytes": 169780,
+          "triangles": 25332
         }
       },
       "lineage": "yonex-ezone",
@@ -16547,6 +17405,113 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-junior-26-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 26\" Junior",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 26,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24,
+          27,
+          24
+        ],
+        "unstrungWeightG": 250,
+        "balanceMm": 330
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-junior-26-2022.glb",
+          "bytes": 157924,
+          "triangles": 24453
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "Junior 26",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-98-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 98",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 305,
+        "balanceMm": 315
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-98-2022.glb",
+          "bytes": 159984,
+          "triangles": 24729
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "98",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "colourways": [
+        {
+          "id": "aqua-night-black",
+          "name": "Aqua Night Black",
+          "year": 2024,
+          "swatch": "#111519",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-98-2022--aqua-night-black.glb",
+              "bytes": 159912,
+              "triangles": 24729
+            }
+          }
+        }
+      ],
       "detail": "fine"
     },
     {
@@ -16583,8 +17548,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-98-2025.glb",
-          "bytes": 170508,
-          "triangles": 25157
+          "bytes": 169808,
+          "triangles": 25357
         }
       },
       "lineage": "yonex-ezone",
@@ -16600,8 +17565,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-98-2025--espresso-brown.glb",
-              "bytes": 169264,
-              "triangles": 25157
+              "bytes": 168544,
+              "triangles": 25357
             }
           }
         }
@@ -16627,6 +17592,52 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-98-tour-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 98 Tour",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 315,
+        "balanceMm": 320
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-98-tour-2022.glb",
+          "bytes": 159996,
+          "triangles": 24729
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "98 Tour",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
       "detail": "fine"
     },
     {
@@ -16663,8 +17674,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-98-tour-2025.glb",
-          "bytes": 170520,
-          "triangles": 25157
+          "bytes": 169816,
+          "triangles": 25357
         }
       },
       "lineage": "yonex-ezone",
@@ -16680,8 +17691,8 @@
           "assets": {
             "realistic": {
               "path": "realistic/yonex-ezone-98-tour-2025--espresso-brown.glb",
-              "bytes": 169276,
-              "triangles": 25157
+              "bytes": 168552,
+              "triangles": 25357
             }
           }
         }
@@ -16707,6 +17718,52 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-98-plus-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 98+",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27.5,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 305,
+        "balanceMm": 325
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-98-plus-2022.glb",
+          "bytes": 160708,
+          "triangles": 24795
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "98+",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
       "detail": "fine"
     },
     {
@@ -16743,8 +17800,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-98-plus-2025.glb",
-          "bytes": 170568,
-          "triangles": 25185
+          "bytes": 170004,
+          "triangles": 25401
         }
       },
       "lineage": "yonex-ezone",
@@ -16771,6 +17828,113 @@
           "by": "maker"
         }
       },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-98l-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 98L",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 330
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-98l-2022.glb",
+          "bytes": 159988,
+          "triangles": 24729
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "98L",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-98l-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE 98L",
+      "generation": "8th gen",
+      "year": 2025,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.8,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 330
+      },
+      "swatch": "#395eb5",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-98l-2025.glb",
+          "bytes": 169808,
+          "triangles": 25357
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "98L",
+      "variantOf": "yonex-ezone-100",
+      "colourway": "Blast Blue",
+      "colourways": [
+        {
+          "id": "espresso-brown",
+          "name": "Espresso Brown",
+          "year": 2026,
+          "swatch": "#594138",
+          "assets": {
+            "realistic": {
+              "path": "realistic/yonex-ezone-98l-2025--espresso-brown.glb",
+              "bytes": 168544,
+              "triangles": 25357
+            }
+          }
+        }
+      ],
       "detail": "fine"
     },
     {
@@ -16853,6 +18017,52 @@
           "by": "maker"
         }
       }
+    },
+    {
+      "id": "yonex-ezone-ace-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE Ace",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          24,
+          26.5,
+          23
+        ],
+        "unstrungWeightG": 260,
+        "balanceMm": 345
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-ace-2022.glb",
+          "bytes": 158876,
+          "triangles": 24583
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "Ace",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "detail": "fine"
     },
     {
       "id": "yonex-ezone-alpha",
@@ -17047,6 +18257,98 @@
       }
     },
     {
+      "id": "yonex-ezone-feel-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE Feel",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 102,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24,
+          27,
+          24
+        ],
+        "unstrungWeightG": 250,
+        "balanceMm": 350
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-feel-2022.glb",
+          "bytes": 158892,
+          "triangles": 24567
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "Feel",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-ezone-game-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "model": "EZONE Game",
+      "generation": "7th gen",
+      "year": 2022,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.5,
+          25,
+          21
+        ],
+        "unstrungWeightG": 270,
+        "balanceMm": 330
+      },
+      "swatch": "#1b2338",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-ezone-game-2022.glb",
+          "bytes": 160316,
+          "triangles": 24729
+        }
+      },
+      "lineage": "yonex-ezone",
+      "variantLabel": "Game",
+      "variantOf": "yonex-ezone-100-2022",
+      "colourway": "Sky Blue",
+      "detail": "fine"
+    },
+    {
       "id": "yonex-ezone-jr-25",
       "brand": "Yonex",
       "line": "EZONE",
@@ -17080,8 +18382,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-ezone-jr-25.glb",
-          "bytes": 169716,
-          "triangles": 25089
+          "bytes": 169092,
+          "triangles": 25253
         }
       },
       "lineage": "yonex-ezone",
@@ -17123,8 +18425,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-junior-25.glb",
-          "bytes": 38184,
-          "triangles": 5604
+          "bytes": 127108,
+          "triangles": 22269
         }
       },
       "lineage": "yonex-junior",
@@ -17155,7 +18457,8 @@
           "label": "17"
         }
       ],
-      "colourway": "Ocean Blue"
+      "colourway": "Ocean Blue",
+      "detail": "fine"
     },
     {
       "id": "yonex-muse-100-2026",
@@ -17177,7 +18480,7 @@
           18
         ]
       },
-      "swatch": "#c9d3df",
+      "swatch": "#c8d4df",
       "parts": [
         "frame",
         "bumper",
@@ -17191,8 +18494,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-muse-100-2026.glb",
-          "bytes": 33264,
-          "triangles": 4432
+          "bytes": 133196,
+          "triangles": 21825
         }
       },
       "lineage": "yonex-muse",
@@ -17219,7 +18522,8 @@
           "label": "100SL"
         }
       ],
-      "colourway": "Silver"
+      "colourway": "Silver",
+      "detail": "fine"
     },
     {
       "id": "yonex-muse-100l-2026",
@@ -17241,7 +18545,7 @@
           18
         ]
       },
-      "swatch": "#c9d3df",
+      "swatch": "#c8d4df",
       "parts": [
         "frame",
         "bumper",
@@ -17255,13 +18559,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-muse-100l-2026.glb",
-          "bytes": 33264,
-          "triangles": 4432
+          "bytes": 133200,
+          "triangles": 21825
         }
       },
       "lineage": "yonex-muse",
       "variantLabel": "100L",
-      "variantOf": "yonex-muse-100-2026"
+      "variantOf": "yonex-muse-100-2026",
+      "detail": "fine"
     },
     {
       "id": "yonex-muse-100sl-2026",
@@ -17283,7 +18588,7 @@
           18
         ]
       },
-      "swatch": "#c9d3df",
+      "swatch": "#c8d4df",
       "parts": [
         "frame",
         "bumper",
@@ -17297,13 +18602,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-muse-100sl-2026.glb",
-          "bytes": 33268,
-          "triangles": 4432
+          "bytes": 133200,
+          "triangles": 21825
         }
       },
       "lineage": "yonex-muse",
       "variantLabel": "100SL",
-      "variantOf": "yonex-muse-100-2026"
+      "variantOf": "yonex-muse-100-2026",
+      "detail": "fine"
     },
     {
       "id": "yonex-muse-107-2026",
@@ -17325,7 +18631,7 @@
           18
         ]
       },
-      "swatch": "#c9d3df",
+      "swatch": "#c8d4df",
       "parts": [
         "frame",
         "bumper",
@@ -17339,13 +18645,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-muse-107-2026.glb",
-          "bytes": 33188,
-          "triangles": 4432
+          "bytes": 133176,
+          "triangles": 21825
         }
       },
       "lineage": "yonex-muse",
       "variantLabel": "107",
-      "variantOf": "yonex-muse-100-2026"
+      "variantOf": "yonex-muse-100-2026",
+      "detail": "fine"
     },
     {
       "id": "yonex-muse-98-2026",
@@ -17367,7 +18674,7 @@
           18
         ]
       },
-      "swatch": "#c9d3df",
+      "swatch": "#c8d4df",
       "parts": [
         "frame",
         "bumper",
@@ -17381,13 +18688,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-muse-98-2026.glb",
-          "bytes": 33288,
-          "triangles": 4432
+          "bytes": 132064,
+          "triangles": 21685
         }
       },
       "lineage": "yonex-muse",
       "variantLabel": "98",
-      "variantOf": "yonex-muse-100-2026"
+      "variantOf": "yonex-muse-100-2026",
+      "detail": "fine"
     },
     {
       "id": "yonex-percept-100-2023",
@@ -17840,7 +19148,7 @@
       "line": "Percept",
       "model": "Percept Game",
       "generation": "2023",
-      "year": 2023,
+      "year": 2025,
       "specs": {
         "headSizeSqIn": 100,
         "lengthIn": 27,
@@ -17855,7 +19163,7 @@
         ],
         "unstrungWeightG": 270
       },
-      "swatch": "#66688a",
+      "swatch": "#192a40",
       "parts": [
         "frame",
         "bumper",
@@ -17869,13 +19177,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-percept-game-2025.glb",
-          "bytes": 37840,
-          "triangles": 4568
+          "bytes": 128632,
+          "triangles": 20315
         }
       },
       "lineage": "yonex-percept",
       "variantLabel": "Game",
       "variantOf": "yonex-percept-97",
+      "colourway": "Navy",
       "stringing": {
         "mainsStart": "head",
         "mainsSkip": [
@@ -17898,7 +19207,8 @@
           "url": "https://cdn.shopify.com/s/files/1/0710/8457/2893/files/stringing_instructions_tennis.pdf",
           "by": "maker"
         }
-      }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-100",
@@ -17921,7 +19231,7 @@
         ],
         "unstrungWeightG": 300
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -17935,8 +19245,8 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-100.glb",
-          "bytes": 37956,
-          "triangles": 4856
+          "bytes": 146576,
+          "triangles": 23701
         }
       },
       "lineage": "yonex-vcore",
@@ -17973,8 +19283,22 @@
         {
           "id": "yonex-vcore-100d-2026",
           "label": "100D"
+        },
+        {
+          "id": "yonex-vcore-98l-2026",
+          "label": "98L"
+        },
+        {
+          "id": "yonex-vcore-26-junior-2026",
+          "label": "Junior 26"
+        },
+        {
+          "id": "yonex-vcore-25-junior-2026",
+          "label": "Junior 25"
         }
-      ]
+      ],
+      "colourway": "Ruby Red",
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-100-plus-2026",
@@ -17996,7 +19320,7 @@
           23
         ]
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -18010,13 +19334,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-100-plus-2026.glb",
-          "bytes": 37916,
-          "triangles": 4856
+          "bytes": 147220,
+          "triangles": 23763
         }
       },
       "lineage": "yonex-vcore",
       "variantLabel": "100 Plus",
-      "variantOf": "yonex-vcore-100"
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-100d-2026",
@@ -18038,7 +19363,7 @@
           23
         ]
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -18052,13 +19377,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-100d-2026.glb",
-          "bytes": 38056,
-          "triangles": 4864
+          "bytes": 148344,
+          "triangles": 23977
         }
       },
       "lineage": "yonex-vcore",
       "variantLabel": "100D",
-      "variantOf": "yonex-vcore-100"
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-100l-2026",
@@ -18080,7 +19406,7 @@
           23
         ]
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -18094,13 +19420,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-100l-2026.glb",
-          "bytes": 37968,
-          "triangles": 4856
+          "bytes": 146588,
+          "triangles": 23701
         }
       },
       "lineage": "yonex-vcore",
       "variantLabel": "100L",
-      "variantOf": "yonex-vcore-100"
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-95-2026",
@@ -18122,7 +19449,7 @@
           22
         ]
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -18136,13 +19463,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-95-2026.glb",
-          "bytes": 36916,
-          "triangles": 4864
+          "bytes": 145740,
+          "triangles": 23977
         }
       },
       "lineage": "yonex-vcore",
       "variantLabel": "95",
-      "variantOf": "yonex-vcore-100"
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-98-2026",
@@ -18164,7 +19492,7 @@
           22
         ]
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -18178,13 +19506,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-98-2026.glb",
-          "bytes": 37436,
-          "triangles": 4856
+          "bytes": 145612,
+          "triangles": 23701
         }
       },
       "lineage": "yonex-vcore",
       "variantLabel": "98",
-      "variantOf": "yonex-vcore-100"
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-98-tour-2026",
@@ -18206,7 +19535,7 @@
           22
         ]
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -18220,13 +19549,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-98-tour-2026.glb",
-          "bytes": 37448,
-          "triangles": 4856
+          "bytes": 145620,
+          "triangles": 23701
         }
       },
       "lineage": "yonex-vcore",
       "variantLabel": "98 Tour",
-      "variantOf": "yonex-vcore-100"
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
     },
     {
       "id": "yonex-vcore-98-plus-2026",
@@ -18248,7 +19578,7 @@
           22
         ]
       },
-      "swatch": "#c41f3a",
+      "swatch": "#c61737",
       "parts": [
         "frame",
         "bumper",
@@ -18262,13 +19592,193 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-vcore-98-plus-2026.glb",
-          "bytes": 37428,
-          "triangles": 4856
+          "bytes": 146264,
+          "triangles": 23763
         }
       },
       "lineage": "yonex-vcore",
       "variantLabel": "98 Plus",
-      "variantOf": "yonex-vcore-100"
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-vcore-98l-2026",
+      "brand": "Yonex",
+      "line": "VCORE",
+      "model": "VCORE 98L",
+      "generation": "8th gen",
+      "year": 2026,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23,
+          23.5,
+          22
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 325
+      },
+      "swatch": "#c61737",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-vcore-98l-2026.glb",
+          "bytes": 145612,
+          "triangles": 23701
+        }
+      },
+      "lineage": "yonex-vcore",
+      "variantLabel": "98L",
+      "variantOf": "yonex-vcore-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://www.yonex.com/tennis/08vc98l",
+          "by": "maker"
+        }
+      },
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-vcore-25-junior-2026",
+      "brand": "Yonex",
+      "line": "VCORE",
+      "model": "VCORE Junior 25",
+      "generation": "8th gen",
+      "year": 2026,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 25,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24.5,
+          26.5,
+          23
+        ],
+        "unstrungWeightG": 225,
+        "balanceMm": 305
+      },
+      "swatch": "#c61737",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-vcore-25-junior-2026.glb",
+          "bytes": 145780,
+          "triangles": 23601
+        }
+      },
+      "lineage": "yonex-vcore",
+      "variantLabel": "Junior 25",
+      "variantOf": "yonex-vcore-100",
+      "detail": "fine"
+    },
+    {
+      "id": "yonex-vcore-26-junior-2026",
+      "brand": "Yonex",
+      "line": "VCORE",
+      "model": "VCORE Junior 26",
+      "generation": "8th gen",
+      "year": 2026,
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 26,
+        "stringPattern": [
+          16,
+          18
+        ],
+        "beamMm": [
+          24.5,
+          26.5,
+          23
+        ],
+        "unstrungWeightG": 235,
+        "balanceMm": 315
+      },
+      "swatch": "#c61737",
+      "parts": [
+        "frame",
+        "bumper",
+        "grommets",
+        "strings_mains",
+        "strings_crosses",
+        "grip",
+        "collar",
+        "butt_cap"
+      ],
+      "assets": {
+        "realistic": {
+          "path": "realistic/yonex-vcore-26-junior-2026.glb",
+          "bytes": 143936,
+          "triangles": 23321
+        }
+      },
+      "lineage": "yonex-vcore",
+      "variantLabel": "Junior 26",
+      "variantOf": "yonex-vcore-100",
+      "stringing": {
+        "mainsStart": "throat",
+        "mainsSkip": [
+          "8H",
+          "7T",
+          "9T"
+        ],
+        "twoPiece": {
+          "mainsTieOff": [
+            "8T"
+          ],
+          "crossesStart": "8H",
+          "crossesTieOff": [
+            "6H",
+            "9T"
+          ]
+        },
+        "source": {
+          "url": "https://www.yonex.com/tennis/racquets/junior/08vc26g",
+          "by": "maker"
+        }
+      },
+      "detail": "fine"
     },
     {
       "id": "yonex-junior-17",
@@ -18304,13 +19814,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-junior-17.glb",
-          "bytes": 37852,
-          "triangles": 5564
+          "bytes": 111920,
+          "triangles": 20237
         }
       },
       "lineage": "yonex-junior",
       "variantLabel": "17",
-      "variantOf": "yonex-junior-25"
+      "variantOf": "yonex-junior-25",
+      "detail": "fine"
     },
     {
       "id": "yonex-junior-19",
@@ -18346,13 +19857,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-junior-19.glb",
-          "bytes": 38056,
-          "triangles": 5572
+          "bytes": 117124,
+          "triangles": 20887
         }
       },
       "lineage": "yonex-junior",
       "variantLabel": "19",
-      "variantOf": "yonex-junior-25"
+      "variantOf": "yonex-junior-25",
+      "detail": "fine"
     },
     {
       "id": "yonex-junior-21",
@@ -18388,13 +19900,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-junior-21.glb",
-          "bytes": 38008,
-          "triangles": 5596
+          "bytes": 121632,
+          "triangles": 21537
         }
       },
       "lineage": "yonex-junior",
       "variantLabel": "21",
-      "variantOf": "yonex-junior-25"
+      "variantOf": "yonex-junior-25",
+      "detail": "fine"
     },
     {
       "id": "yonex-junior-23",
@@ -18430,13 +19943,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-junior-23.glb",
-          "bytes": 38252,
-          "triangles": 5604
+          "bytes": 125300,
+          "triangles": 22053
         }
       },
       "lineage": "yonex-junior",
       "variantLabel": "23",
-      "variantOf": "yonex-junior-25"
+      "variantOf": "yonex-junior-25",
+      "detail": "fine"
     },
     {
       "id": "yonex-junior-26",
@@ -18472,13 +19986,14 @@
       "assets": {
         "realistic": {
           "path": "realistic/yonex-junior-26.glb",
-          "bytes": 38324,
-          "triangles": 5612
+          "bytes": 129916,
+          "triangles": 22665
         }
       },
       "lineage": "yonex-junior",
       "variantLabel": "26",
-      "variantOf": "yonex-junior-25"
+      "variantOf": "yonex-junior-25",
+      "detail": "fine"
     }
   ],
   "files": [
@@ -18495,7 +20010,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-aero-junior-25-2026.glb",
-      "bytes": 174484
+      "bytes": 176120
     },
     {
       "id": "babolat-aero-junior-26",
@@ -18525,7 +20040,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-aero-junior-26-2026.glb",
-      "bytes": 180604
+      "bytes": 182192
     },
     {
       "id": "babolat-b-fly-19-2023",
@@ -18600,7 +20115,7 @@
       "colourwayName": "Grey/Fluorescent yellow",
       "style": "realistic",
       "path": "realistic/babolat-boost-aero-2026.glb",
-      "bytes": 35760
+      "bytes": 133848
     },
     {
       "id": "babolat-boost-aero-2026",
@@ -18615,7 +20130,7 @@
       "colourwayName": "Raspberry Pink",
       "style": "realistic",
       "path": "realistic/babolat-boost-aero-2026--raspberry-pink.glb",
-      "bytes": 36308
+      "bytes": 137028
     },
     {
       "id": "babolat-boost-aero-rafa",
@@ -18645,7 +20160,7 @@
       "colourwayName": "Black/Orange/White",
       "style": "realistic",
       "path": "realistic/babolat-boost-drive-2025.glb",
-      "bytes": 34476
+      "bytes": 129528
     },
     {
       "id": "babolat-boost-drive-2025",
@@ -18660,7 +20175,22 @@
       "colourwayName": "White Coral",
       "style": "realistic",
       "path": "realistic/babolat-boost-drive-2025--white-coral.glb",
-      "bytes": 34460
+      "bytes": 130136
+    },
+    {
+      "id": "babolat-boost-drive-2025",
+      "brand": "Babolat",
+      "line": "Boost Drive",
+      "lineage": "babolat-boost-drive",
+      "model": "Boost Drive",
+      "generation": "2025",
+      "year": 2025,
+      "variant": null,
+      "colourway": "wimbledon-2026",
+      "colourwayName": "Wimbledon 2026",
+      "style": "realistic",
+      "path": "realistic/babolat-boost-drive-2025--wimbledon-2026.glb",
+      "bytes": 129564
     },
     {
       "id": "babolat-boost-strike-current",
@@ -18675,7 +20205,7 @@
       "colourwayName": "Grey/Red",
       "style": "realistic",
       "path": "realistic/babolat-boost-strike-current.glb",
-      "bytes": 39376
+      "bytes": 129400
     },
     {
       "id": "babolat-carlitos-junior-19",
@@ -18690,7 +20220,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-carlitos-junior-19.glb",
-      "bytes": 121824
+      "bytes": 123156
     },
     {
       "id": "babolat-carlitos-junior-21",
@@ -18705,7 +20235,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-carlitos-junior-21.glb",
-      "bytes": 123340
+      "bytes": 124680
     },
     {
       "id": "babolat-carlitos-junior-23",
@@ -18720,7 +20250,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-carlitos-junior-23.glb",
-      "bytes": 129176
+      "bytes": 130508
     },
     {
       "id": "babolat-carlitos-junior-25",
@@ -18735,7 +20265,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-carlitos-junior-25.glb",
-      "bytes": 131180
+      "bytes": 132568
     },
     {
       "id": "babolat-carlitos-junior-26",
@@ -18750,7 +20280,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-carlitos-junior-26.glb",
-      "bytes": 131248
+      "bytes": 132640
     },
     {
       "id": "babolat-drive-junior-23-2025",
@@ -18765,7 +20295,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-drive-junior-23-2025.glb",
-      "bytes": 172332
+      "bytes": 158668
     },
     {
       "id": "babolat-drive-junior-24-2025",
@@ -18780,7 +20310,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-drive-junior-24-2025.glb",
-      "bytes": 175148
+      "bytes": 160752
     },
     {
       "id": "babolat-drive-junior-25-2025",
@@ -18795,7 +20325,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-drive-junior-25-2025.glb",
-      "bytes": 172868
+      "bytes": 158772
     },
     {
       "id": "babolat-evo-aero-2022",
@@ -18825,7 +20355,22 @@
       "colourwayName": "Grey/Fluorescent yellow",
       "style": "realistic",
       "path": "realistic/babolat-evo-aero-2026.glb",
-      "bytes": 35752
+      "bytes": 134876
+    },
+    {
+      "id": "babolat-evo-aero-2026",
+      "brand": "Babolat",
+      "line": "Evo Aero",
+      "lineage": "babolat-evo-aero",
+      "model": "Evo Aero",
+      "generation": "Gen2",
+      "year": 2026,
+      "variant": "Evo Aero",
+      "colourway": "raspberry-pink",
+      "colourwayName": "Raspberry Pink",
+      "style": "realistic",
+      "path": "realistic/babolat-evo-aero-2026--raspberry-pink.glb",
+      "bytes": 134920
     },
     {
       "id": "babolat-evo-aero-lite-2023",
@@ -18852,10 +20397,25 @@
       "year": 2026,
       "variant": "Lite",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Grey/Fluorescent yellow",
       "style": "realistic",
       "path": "realistic/babolat-evo-aero-lite-2026.glb",
-      "bytes": 35764
+      "bytes": 134884
+    },
+    {
+      "id": "babolat-evo-aero-lite-2026",
+      "brand": "Babolat",
+      "line": "Evo Aero",
+      "lineage": "babolat-evo-aero",
+      "model": "Evo Aero Lite",
+      "generation": "Gen2",
+      "year": 2026,
+      "variant": "Lite",
+      "colourway": "raspberry-pink",
+      "colourwayName": "Raspberry Pink",
+      "style": "realistic",
+      "path": "realistic/babolat-evo-aero-lite-2026--raspberry-pink.glb",
+      "bytes": 134928
     },
     {
       "id": "babolat-evo-drive-2021gen",
@@ -18885,7 +20445,7 @@
       "colourwayName": "Blue",
       "style": "realistic",
       "path": "realistic/babolat-evo-drive-2025.glb",
-      "bytes": 35760
+      "bytes": 130852
     },
     {
       "id": "babolat-evo-drive-2025",
@@ -18900,7 +20460,7 @@
       "colourwayName": "White",
       "style": "realistic",
       "path": "realistic/babolat-evo-drive-2025--white.glb",
-      "bytes": 34540
+      "bytes": 129532
     },
     {
       "id": "babolat-evo-drive-115",
@@ -18915,7 +20475,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-evo-drive-115.glb",
-      "bytes": 35808
+      "bytes": 129488
     },
     {
       "id": "babolat-evo-drive-lite-2021gen",
@@ -18945,7 +20505,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-evo-drive-lite-2025.glb",
-      "bytes": 35512
+      "bytes": 129056
     },
     {
       "id": "babolat-evo-drive-tour-2025",
@@ -18960,7 +20520,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-evo-drive-tour-2025.glb",
-      "bytes": 35768
+      "bytes": 130860
     },
     {
       "id": "babolat-evo-strike-gen2",
@@ -18975,7 +20535,7 @@
       "colourwayName": "White/Red/Grey",
       "style": "realistic",
       "path": "realistic/babolat-evo-strike-gen2.glb",
-      "bytes": 38964
+      "bytes": 134772
     },
     {
       "id": "babolat-evoke-102",
@@ -19020,7 +20580,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-100.glb",
-      "bytes": 188324
+      "bytes": 189848
     },
     {
       "id": "babolat-pure-aero-100-2018",
@@ -19080,7 +20640,7 @@
       "colourwayName": "Grey/Yellow",
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-98-2026.glb",
-      "bytes": 187276
+      "bytes": 188872
     },
     {
       "id": "babolat-pure-aero-junior-25-2019gen",
@@ -19125,7 +20685,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-junior-25-2026.glb",
-      "bytes": 177308
+      "bytes": 178888
     },
     {
       "id": "babolat-pure-aero-junior-26-2019gen",
@@ -19170,7 +20730,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-junior-26-2026.glb",
-      "bytes": 184292
+      "bytes": 185884
     },
     {
       "id": "babolat-pure-aero-lite-2018",
@@ -19215,7 +20775,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-lite-2026.glb",
-      "bytes": 188336
+      "bytes": 189860
     },
     {
       "id": "babolat-pure-aero-plus-2019gen",
@@ -19260,7 +20820,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-plus-2026.glb",
-      "bytes": 188356
+      "bytes": 190000
     },
     {
       "id": "babolat-pure-aero-rafa-2021",
@@ -19365,7 +20925,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-super-lite-2026.glb",
-      "bytes": 188348
+      "bytes": 189872
     },
     {
       "id": "babolat-pure-aero-team-2018",
@@ -19410,7 +20970,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-aero-team-2026.glb",
-      "bytes": 188336
+      "bytes": 189860
     },
     {
       "id": "babolat-pure-aero-tour-2019",
@@ -19437,10 +20997,40 @@
       "year": 2025,
       "variant": "100",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-100.glb",
-      "bytes": 179624
+      "bytes": 165624
+    },
+    {
+      "id": "babolat-pure-drive-100",
+      "brand": "Babolat",
+      "line": "Pure Drive",
+      "lineage": "babolat-pure-drive",
+      "model": "Pure Drive 100",
+      "generation": "Gen 11",
+      "year": 2025,
+      "variant": "100",
+      "colourway": "wimbledon-2026",
+      "colourwayName": "Wimbledon 2026",
+      "style": "realistic",
+      "path": "realistic/babolat-pure-drive-100--wimbledon-2026.glb",
+      "bytes": 164108
+    },
+    {
+      "id": "babolat-pure-drive-100",
+      "brand": "Babolat",
+      "line": "Pure Drive",
+      "lineage": "babolat-pure-drive",
+      "model": "Pure Drive 100",
+      "generation": "Gen 11",
+      "year": 2025,
+      "variant": "100",
+      "colourway": "spectra",
+      "colourwayName": "Spectra Edition",
+      "style": "realistic",
+      "path": "realistic/babolat-pure-drive-100--spectra.glb",
+      "bytes": 167180
     },
     {
       "id": "babolat-pure-drive-100-2020",
@@ -19485,7 +21075,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-107-2025.glb",
-      "bytes": 179928
+      "bytes": 165632
     },
     {
       "id": "babolat-pure-drive-110-2021",
@@ -19530,7 +21120,7 @@
       "colourwayName": "Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-98-2025.glb",
-      "bytes": 178792
+      "bytes": 165268
     },
     {
       "id": "babolat-pure-drive-junior-25-2020",
@@ -19560,7 +21150,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-25-2025.glb",
-      "bytes": 174176
+      "bytes": 159620
     },
     {
       "id": "babolat-pure-drive-junior-25-light-blue-2025",
@@ -19575,7 +21165,7 @@
       "colourwayName": "Light Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-25-light-blue-2025.glb",
-      "bytes": 175204
+      "bytes": 160660
     },
     {
       "id": "babolat-pure-drive-junior-26-2020",
@@ -19605,7 +21195,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-26-2025.glb",
-      "bytes": 178808
+      "bytes": 164424
     },
     {
       "id": "babolat-pure-drive-junior-26-light-blue-2025",
@@ -19620,7 +21210,7 @@
       "colourwayName": "Light Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-junior-26-light-blue-2025.glb",
-      "bytes": 179904
+      "bytes": 165528
     },
     {
       "id": "babolat-pure-drive-lite-2021",
@@ -19650,7 +21240,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-lite-2025.glb",
-      "bytes": 179636
+      "bytes": 165636
     },
     {
       "id": "babolat-pure-drive-plus-2021",
@@ -19680,7 +21270,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-plus-2025.glb",
-      "bytes": 178176
+      "bytes": 164536
     },
     {
       "id": "babolat-pure-drive-super-lite-2025",
@@ -19695,7 +21285,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-super-lite-2025.glb",
-      "bytes": 179648
+      "bytes": 165648
     },
     {
       "id": "babolat-pure-drive-team-2021",
@@ -19722,10 +21312,25 @@
       "year": 2025,
       "variant": "Team",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Blue",
       "style": "realistic",
       "path": "realistic/babolat-pure-drive-team-2025.glb",
-      "bytes": 179636
+      "bytes": 165636
+    },
+    {
+      "id": "babolat-pure-drive-team-2025",
+      "brand": "Babolat",
+      "line": "Pure Drive",
+      "lineage": "babolat-pure-drive",
+      "model": "Pure Drive Team",
+      "generation": "Gen 11",
+      "year": 2025,
+      "variant": "Team",
+      "colourway": "spectra",
+      "colourwayName": "Spectra Edition",
+      "style": "realistic",
+      "path": "realistic/babolat-pure-drive-team-2025--spectra.glb",
+      "bytes": 167192
     },
     {
       "id": "babolat-pure-drive-tour-2021",
@@ -20580,7 +22185,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-boom-elite-2026.glb",
-      "bytes": 33656
+      "bytes": 134720
     },
     {
       "id": "head-boom-junior-25-2026",
@@ -20595,7 +22200,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-boom-junior-25-2026.glb",
-      "bytes": 33744
+      "bytes": 132564
     },
     {
       "id": "head-boom-junior-26-2026",
@@ -20610,7 +22215,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-boom-junior-26-2026.glb",
-      "bytes": 33728
+      "bytes": 133004
     },
     {
       "id": "head-boom-mp-2026",
@@ -20625,7 +22230,7 @@
       "colourwayName": "Light blue/Navy",
       "style": "realistic",
       "path": "realistic/head-boom-mp-2026.glb",
-      "bytes": 33668
+      "bytes": 134188
     },
     {
       "id": "head-boom-mp-l-2026",
@@ -20640,7 +22245,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-boom-mp-l-2026.glb",
-      "bytes": 33672
+      "bytes": 134192
     },
     {
       "id": "head-boom-mp-ul-2026",
@@ -20655,7 +22260,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-boom-mp-ul-2026.glb",
-      "bytes": 33676
+      "bytes": 134196
     },
     {
       "id": "head-boom-pro-2024",
@@ -20685,7 +22290,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-boom-pro-2026.glb",
-      "bytes": 33560
+      "bytes": 132932
     },
     {
       "id": "head-boom-team-2026",
@@ -20700,7 +22305,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-boom-team-2026.glb",
-      "bytes": 33544
+      "bytes": 134084
     },
     {
       "id": "head-extreme-elite-2026",
@@ -20715,7 +22320,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-extreme-elite-2026.glb",
-      "bytes": 33700
+      "bytes": 135460
     },
     {
       "id": "head-extreme-mp-2024",
@@ -20745,7 +22350,7 @@
       "colourwayName": "Lime/Black",
       "style": "realistic",
       "path": "realistic/head-extreme-mp-2026.glb",
-      "bytes": 33688
+      "bytes": 135632
     },
     {
       "id": "head-extreme-mp-l-2024",
@@ -20775,7 +22380,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-extreme-mp-l-2026.glb",
-      "bytes": 33692
+      "bytes": 135636
     },
     {
       "id": "head-extreme-mp-ul-2026",
@@ -20790,7 +22395,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-extreme-mp-ul-2026.glb",
-      "bytes": 33696
+      "bytes": 135636
     },
     {
       "id": "head-extreme-mp-xl",
@@ -20805,7 +22410,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-extreme-mp-xl.glb",
-      "bytes": 33688
+      "bytes": 135692
     },
     {
       "id": "head-extreme-pro-2024",
@@ -20835,7 +22440,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-extreme-pro-2026.glb",
-      "bytes": 33652
+      "bytes": 134344
     },
     {
       "id": "head-extreme-team-2024",
@@ -20865,7 +22470,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-extreme-team-2026.glb",
-      "bytes": 33688
+      "bytes": 137320
     },
     {
       "id": "head-graphene-360-extreme-mp",
@@ -20895,7 +22500,7 @@
       "colourwayName": "Blue/Black",
       "style": "realistic",
       "path": "realistic/head-gravity-mp-2025.glb",
-      "bytes": 35360
+      "bytes": 135616
     },
     {
       "id": "head-gravity-mp-l-2025",
@@ -20910,7 +22515,22 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-gravity-mp-l-2025.glb",
-      "bytes": 35364
+      "bytes": 135620
+    },
+    {
+      "id": "head-gravity-mp-xl",
+      "brand": "Head",
+      "line": "Gravity",
+      "lineage": "head-gravity",
+      "model": "Gravity MP XL",
+      "generation": "2025",
+      "year": 2025,
+      "variant": "MP XL",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/head-gravity-mp-xl.glb",
+      "bytes": 135596
     },
     {
       "id": "head-gravity-pro-2025",
@@ -20925,7 +22545,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-gravity-pro-2025.glb",
-      "bytes": 35520
+      "bytes": 138100
     },
     {
       "id": "head-gravity-team-2025",
@@ -20940,7 +22560,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-gravity-team-2025.glb",
-      "bytes": 35368
+      "bytes": 136028
     },
     {
       "id": "head-gravity-tour-2025",
@@ -20955,7 +22575,7 @@
       "colourwayName": "Black/Blue",
       "style": "realistic",
       "path": "realistic/head-gravity-tour-2025.glb",
-      "bytes": 35420
+      "bytes": 133500
     },
     {
       "id": "head-ig-boom-xceed",
@@ -20971,6 +22591,66 @@
       "style": "realistic",
       "path": "realistic/head-ig-boom-xceed.glb",
       "bytes": 34452
+    },
+    {
+      "id": "head-ig-speed-junior-21-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "lineage": "head-speed",
+      "model": "IG Speed Junior 21",
+      "generation": "2026",
+      "year": 2026,
+      "variant": "IG Junior 21",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/head-ig-speed-junior-21-2026.glb",
+      "bytes": 121208
+    },
+    {
+      "id": "head-ig-speed-junior-23-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "lineage": "head-speed",
+      "model": "IG Speed Junior 23",
+      "generation": "2026",
+      "year": 2026,
+      "variant": "IG Junior 23",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/head-ig-speed-junior-23-2026.glb",
+      "bytes": 124180
+    },
+    {
+      "id": "head-ig-speed-junior-25-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "lineage": "head-speed",
+      "model": "IG Speed Junior 25",
+      "generation": "2026",
+      "year": 2026,
+      "variant": "IG Junior 25",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/head-ig-speed-junior-25-2026.glb",
+      "bytes": 127524
+    },
+    {
+      "id": "head-ig-speed-junior-26-2026",
+      "brand": "Head",
+      "line": "Speed",
+      "lineage": "head-speed",
+      "model": "IG Speed Junior 26",
+      "generation": "2026",
+      "year": 2026,
+      "variant": "IG Junior 26",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/head-ig-speed-junior-26-2026.glb",
+      "bytes": 126864
     },
     {
       "id": "head-instinct-junior-21",
@@ -21030,7 +22710,7 @@
       "colourwayName": "White",
       "style": "realistic",
       "path": "realistic/head-pwr-110.glb",
-      "bytes": 32952
+      "bytes": 131852
     },
     {
       "id": "head-pwr-115-2026",
@@ -21045,7 +22725,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-pwr-115-2026.glb",
-      "bytes": 33068
+      "bytes": 131928
     },
     {
       "id": "head-paw-patrol-junior-17",
@@ -21135,7 +22815,7 @@
       "colourwayName": "Silver/Black",
       "style": "realistic",
       "path": "realistic/head-prestige-mp-limited.glb",
-      "bytes": 36336
+      "bytes": 125828
     },
     {
       "id": "head-prestige-pro-2023",
@@ -21180,7 +22860,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-radical-elite-2025.glb",
-      "bytes": 34688
+      "bytes": 136772
     },
     {
       "id": "head-radical-junior-21",
@@ -21195,7 +22875,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-radical-junior-21.glb",
-      "bytes": 34872
+      "bytes": 130524
     },
     {
       "id": "head-radical-junior-26-2025",
@@ -21210,7 +22890,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-radical-junior-26-2025.glb",
-      "bytes": 34744
+      "bytes": 135396
     },
     {
       "id": "head-radical-mp-2025",
@@ -21225,7 +22905,7 @@
       "colourwayName": "Orange",
       "style": "realistic",
       "path": "realistic/head-radical-mp-2025.glb",
-      "bytes": 34656
+      "bytes": 136408
     },
     {
       "id": "head-radical-pro-2025",
@@ -21240,7 +22920,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-radical-pro-2025.glb",
-      "bytes": 34668
+      "bytes": 135908
     },
     {
       "id": "head-radical-team-2025",
@@ -21255,7 +22935,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-radical-team-2025.glb",
-      "bytes": 34684
+      "bytes": 136768
     },
     {
       "id": "head-radical-tour-2025",
@@ -21270,7 +22950,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-radical-tour-2025.glb",
-      "bytes": 34928
+      "bytes": 139016
     },
     {
       "id": "head-ig-radical-xceed",
@@ -21300,7 +22980,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-elite-2026.glb",
-      "bytes": 33736
+      "bytes": 129720
     },
     {
       "id": "head-speed-junior-25",
@@ -21330,7 +23010,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-junior-25-2026.glb",
-      "bytes": 33764
+      "bytes": 128516
     },
     {
       "id": "head-speed-junior-26-2026",
@@ -21345,7 +23025,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-junior-26-2026.glb",
-      "bytes": 33772
+      "bytes": 127920
     },
     {
       "id": "head-speed-mp-2024",
@@ -21375,7 +23055,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-mp-2026.glb",
-      "bytes": 33704
+      "bytes": 129716
     },
     {
       "id": "head-speed-mp-l-2026",
@@ -21390,7 +23070,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-mp-l-2026.glb",
-      "bytes": 33708
+      "bytes": 129720
     },
     {
       "id": "head-speed-mp-ul-2026",
@@ -21405,7 +23085,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-mp-ul-2026.glb",
-      "bytes": 33708
+      "bytes": 129720
     },
     {
       "id": "head-speed-pro-2024",
@@ -21435,7 +23115,7 @@
       "colourwayName": "Charcoal/White",
       "style": "realistic",
       "path": "realistic/head-speed-pro-2026.glb",
-      "bytes": 33936
+      "bytes": 133888
     },
     {
       "id": "head-speed-sinner",
@@ -21450,7 +23130,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-sinner.glb",
-      "bytes": 33692
+      "bytes": 128512
     },
     {
       "id": "head-speed-team-2026",
@@ -21465,7 +23145,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/head-speed-team-2026.glb",
-      "bytes": 33632
+      "bytes": 129400
     },
     {
       "id": "head-speed-tour-2026",
@@ -21480,7 +23160,7 @@
       "colourwayName": "Charcoal/White",
       "style": "realistic",
       "path": "realistic/head-speed-tour-2026.glb",
-      "bytes": 33892
+      "bytes": 129576
     },
     {
       "id": "head-squared",
@@ -21495,7 +23175,7 @@
       "colourwayName": "Silver",
       "style": "realistic",
       "path": "realistic/head-squared.glb",
-      "bytes": 33260
+      "bytes": 130136
     },
     {
       "id": "head-ti-s6",
@@ -22620,7 +24300,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-100-v10-2026.glb",
-      "bytes": 36396
+      "bytes": 128764
     },
     {
       "id": "wilson-blade-100l-v10-2026",
@@ -22635,7 +24315,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-100l-v10-2026.glb",
-      "bytes": 36400
+      "bytes": 128764
     },
     {
       "id": "wilson-blade-100ul-v10-2026",
@@ -22650,7 +24330,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-100ul-v10-2026.glb",
-      "bytes": 36400
+      "bytes": 128768
     },
     {
       "id": "wilson-blade-104-v10-2026",
@@ -22665,7 +24345,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-104-v10-2026.glb",
-      "bytes": 36336
+      "bytes": 129492
     },
     {
       "id": "wilson-blade-25-v10-2026",
@@ -22680,7 +24360,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-25-v10-2026.glb",
-      "bytes": 36720
+      "bytes": 129028
     },
     {
       "id": "wilson-blade-26-v10-2026",
@@ -22695,7 +24375,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-26-v10-2026.glb",
-      "bytes": 36720
+      "bytes": 128352
     },
     {
       "id": "wilson-blade-98-v10",
@@ -22710,7 +24390,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-98-v10.glb",
-      "bytes": 36572
+      "bytes": 129344
     },
     {
       "id": "wilson-blade-98-18x20-v10-2026",
@@ -22725,7 +24405,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-98-18x20-v10-2026.glb",
-      "bytes": 36824
+      "bytes": 133600
     },
     {
       "id": "wilson-blade-98s-v9",
@@ -22755,7 +24435,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-pro-100-v10.glb",
-      "bytes": 36520
+      "bytes": 130852
     },
     {
       "id": "wilson-blade-pro-98-16x19-v10-2026",
@@ -22770,7 +24450,7 @@
       "colourwayName": "Green",
       "style": "realistic",
       "path": "realistic/wilson-blade-pro-98-16x19-v10-2026.glb",
-      "bytes": 35760
+      "bytes": 127700
     },
     {
       "id": "wilson-blade-pro-98-18x20-v10-2026",
@@ -22785,7 +24465,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-blade-pro-98-18x20-v10-2026.glb",
-      "bytes": 36512
+      "bytes": 132964
     },
     {
       "id": "wilson-burn-100ls-v6-2026",
@@ -22800,7 +24480,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-burn-100ls-v6-2026.glb",
-      "bytes": 32740
+      "bytes": 126748
     },
     {
       "id": "wilson-burn-100s-v6-2026",
@@ -22815,7 +24495,7 @@
       "colourwayName": "Orange/Black",
       "style": "realistic",
       "path": "realistic/wilson-burn-100s-v6-2026.glb",
-      "bytes": 32740
+      "bytes": 126748
     },
     {
       "id": "wilson-burn-pink-105s-v6-2026",
@@ -22830,7 +24510,7 @@
       "colourwayName": "Pink",
       "style": "realistic",
       "path": "realistic/wilson-burn-pink-105s-v6-2026.glb",
-      "bytes": 32952
+      "bytes": 127044
     },
     {
       "id": "wilson-clash-100-v3",
@@ -22845,7 +24525,7 @@
       "colourwayName": "Black/Orange",
       "style": "realistic",
       "path": "realistic/wilson-clash-100-v3.glb",
-      "bytes": 33616
+      "bytes": 132948
     },
     {
       "id": "wilson-clash-100-v3",
@@ -22860,7 +24540,7 @@
       "colourwayName": "Reverse",
       "style": "realistic",
       "path": "realistic/wilson-clash-100-v3--reverse.glb",
-      "bytes": 33088
+      "bytes": 133060
     },
     {
       "id": "wilson-clash-100-pro-v3-2025",
@@ -22875,7 +24555,7 @@
       "colourwayName": "Black/Red",
       "style": "realistic",
       "path": "realistic/wilson-clash-100-pro-v3-2025.glb",
-      "bytes": 33676
+      "bytes": 134816
     },
     {
       "id": "wilson-clash-100l-v3-2025",
@@ -22890,7 +24570,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-clash-100l-v3-2025.glb",
-      "bytes": 33628
+      "bytes": 132960
     },
     {
       "id": "wilson-clash-108-v3-2025",
@@ -22905,7 +24585,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-clash-108-v3-2025.glb",
-      "bytes": 33620
+      "bytes": 132904
     },
     {
       "id": "wilson-clash-25-v2",
@@ -22935,7 +24615,7 @@
       "colourwayName": "Red",
       "style": "realistic",
       "path": "realistic/wilson-defyer-100.glb",
-      "bytes": 33908
+      "bytes": 131896
     },
     {
       "id": "wilson-defyer-100l",
@@ -22950,7 +24630,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-defyer-100l.glb",
-      "bytes": 33908
+      "bytes": 131900
     },
     {
       "id": "wilson-defyer-100ul",
@@ -22965,7 +24645,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-defyer-100ul.glb",
-      "bytes": 33912
+      "bytes": 131900
     },
     {
       "id": "wilson-defyer-98-pro",
@@ -22980,7 +24660,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-defyer-98-pro.glb",
-      "bytes": 33440
+      "bytes": 132912
     },
     {
       "id": "wilson-hyper-hammer-5-3-stretch-os",
@@ -23010,7 +24690,7 @@
       "colourwayName": "Copper Iridescent",
       "style": "realistic",
       "path": "realistic/wilson-pro-staff-97-v14.glb",
-      "bytes": 38796
+      "bytes": 130880
     },
     {
       "id": "wilson-pro-staff-97-v14",
@@ -23025,7 +24705,7 @@
       "colourwayName": "Classic",
       "style": "realistic",
       "path": "realistic/wilson-pro-staff-97-v14--classic.glb",
-      "bytes": 38120
+      "bytes": 124976
     },
     {
       "id": "wilson-pro-staff-97l-classic",
@@ -23040,7 +24720,7 @@
       "colourwayName": "Classic",
       "style": "realistic",
       "path": "realistic/wilson-pro-staff-97l-classic.glb",
-      "bytes": 38316
+      "bytes": 125156
     },
     {
       "id": "wilson-pro-staff-team-classic",
@@ -23055,7 +24735,7 @@
       "colourwayName": "Classic",
       "style": "realistic",
       "path": "realistic/wilson-pro-staff-team-classic.glb",
-      "bytes": 36972
+      "bytes": 124568
     },
     {
       "id": "wilson-rf-01",
@@ -23070,7 +24750,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-rf-01.glb",
-      "bytes": 35460
+      "bytes": 128900
     },
     {
       "id": "wilson-rf-01-future",
@@ -23085,7 +24765,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-rf-01-future.glb",
-      "bytes": 35472
+      "bytes": 128912
     },
     {
       "id": "wilson-rf-01-pro",
@@ -23100,7 +24780,7 @@
       "colourwayName": "Black",
       "style": "realistic",
       "path": "realistic/wilson-rf-01-pro.glb",
-      "bytes": 35468
+      "bytes": 128908
     },
     {
       "id": "wilson-triad-five",
@@ -23115,7 +24795,7 @@
       "colourwayName": "Red",
       "style": "realistic",
       "path": "realistic/wilson-triad-five.glb",
-      "bytes": 32876
+      "bytes": 129752
     },
     {
       "id": "wilson-triad-three",
@@ -23130,7 +24810,7 @@
       "colourwayName": "Blue",
       "style": "realistic",
       "path": "realistic/wilson-triad-three.glb",
-      "bytes": 32952
+      "bytes": 130436
     },
     {
       "id": "wilson-ultra-100-v5-2025",
@@ -23145,7 +24825,7 @@
       "colourwayName": "Blue",
       "style": "realistic",
       "path": "realistic/wilson-ultra-100-v5-2025.glb",
-      "bytes": 32952
+      "bytes": 136432
     },
     {
       "id": "wilson-ultra-100l-v5-2025",
@@ -23160,7 +24840,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-ultra-100l-v5-2025.glb",
-      "bytes": 32952
+      "bytes": 136432
     },
     {
       "id": "wilson-ultra-100ul-v5-2025",
@@ -23175,7 +24855,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-ultra-100ul-v5-2025.glb",
-      "bytes": 32956
+      "bytes": 136436
     },
     {
       "id": "wilson-ultra-111-v5-2025",
@@ -23190,7 +24870,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-ultra-111-v5-2025.glb",
-      "bytes": 33084
+      "bytes": 135612
     },
     {
       "id": "wilson-ultra-25-v5",
@@ -23205,7 +24885,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-ultra-25-v5.glb",
-      "bytes": 33020
+      "bytes": 136260
     },
     {
       "id": "wilson-ultra-99-pro-v5",
@@ -23220,7 +24900,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-ultra-99-pro-v5.glb",
-      "bytes": 32920
+      "bytes": 135300
     },
     {
       "id": "wilson-ultra-pro-16x19-v4",
@@ -23265,7 +24945,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/wilson-ultra-team-v5-2025.glb",
-      "bytes": 32948
+      "bytes": 136592
     },
     {
       "id": "yonex-ezone-100",
@@ -23280,7 +24960,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100.glb",
-      "bytes": 171072
+      "bytes": 170320
     },
     {
       "id": "yonex-ezone-100",
@@ -23295,7 +24975,37 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100--espresso-brown.glb",
-      "bytes": 169848
+      "bytes": 169052
+    },
+    {
+      "id": "yonex-ezone-100-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "100",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100-2022.glb",
+      "bytes": 160296
+    },
+    {
+      "id": "yonex-ezone-100-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "100",
+      "colourway": "aqua-night-black",
+      "colourwayName": "Aqua Night Black",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100-2022--aqua-night-black.glb",
+      "bytes": 160220
     },
     {
       "id": "yonex-ezone-100-sl-2025",
@@ -23310,7 +25020,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100-sl-2025.glb",
-      "bytes": 169340
+      "bytes": 168588
     },
     {
       "id": "yonex-ezone-100-sl-2025",
@@ -23325,7 +25035,22 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100-sl-2025--espresso-brown.glb",
-      "bytes": 168152
+      "bytes": 167356
+    },
+    {
+      "id": "yonex-ezone-100-plus-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100+",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "100+",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100-plus-2022.glb",
+      "bytes": 161132
     },
     {
       "id": "yonex-ezone-100-plus-2025",
@@ -23340,7 +25065,37 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-100-plus-2025.glb",
-      "bytes": 171868
+      "bytes": 171152
+    },
+    {
+      "id": "yonex-ezone-100l-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100L",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "100L",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100l-2022.glb",
+      "bytes": 160296
+    },
+    {
+      "id": "yonex-ezone-100l-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100L",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "100L",
+      "colourway": "aqua-night-black",
+      "colourwayName": "Aqua Night Black",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100l-2022--aqua-night-black.glb",
+      "bytes": 160220
     },
     {
       "id": "yonex-ezone-100l-2025",
@@ -23355,7 +25110,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100l-2025.glb",
-      "bytes": 171084
+      "bytes": 170332
     },
     {
       "id": "yonex-ezone-100l-2025",
@@ -23370,7 +25125,37 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-100l-2025--espresso-brown.glb",
-      "bytes": 169860
+      "bytes": 169064
+    },
+    {
+      "id": "yonex-ezone-100sl-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 100SL",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "100SL",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-100sl-2022.glb",
+      "bytes": 159264
+    },
+    {
+      "id": "yonex-ezone-105-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 105",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "105",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-105-2022.glb",
+      "bytes": 159596
     },
     {
       "id": "yonex-ezone-105-2025",
@@ -23385,7 +25170,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-105-2025.glb",
-      "bytes": 173180
+      "bytes": 172620
     },
     {
       "id": "yonex-ezone-105-2025",
@@ -23400,7 +25185,22 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-105-2025--espresso-brown.glb",
-      "bytes": 171948
+      "bytes": 171344
+    },
+    {
+      "id": "yonex-ezone-110-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 110",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "110",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-110-2022.glb",
+      "bytes": 159368
     },
     {
       "id": "yonex-ezone-110-2025",
@@ -23415,7 +25215,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-110-2025.glb",
-      "bytes": 172192
+      "bytes": 171660
     },
     {
       "id": "yonex-ezone-110-2025",
@@ -23430,7 +25230,7 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-110-2025--espresso-brown.glb",
-      "bytes": 170980
+      "bytes": 170408
     },
     {
       "id": "yonex-ezone-115-2025",
@@ -23445,7 +25245,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-115-2025.glb",
-      "bytes": 172692
+      "bytes": 171916
     },
     {
       "id": "yonex-ezone-115-2025",
@@ -23460,7 +25260,7 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-115-2025--espresso-brown.glb",
-      "bytes": 171464
+      "bytes": 170636
     },
     {
       "id": "yonex-ezone-junior-25",
@@ -23475,7 +25275,22 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-junior-25.glb",
-      "bytes": 169724
+      "bytes": 169100
+    },
+    {
+      "id": "yonex-ezone-junior-25-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 25\" Junior",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "Junior 25",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-junior-25-2022.glb",
+      "bytes": 158432
     },
     {
       "id": "yonex-ezone-junior-26",
@@ -23490,7 +25305,52 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-junior-26.glb",
-      "bytes": 170200
+      "bytes": 169780
+    },
+    {
+      "id": "yonex-ezone-junior-26-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 26\" Junior",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "Junior 26",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-junior-26-2022.glb",
+      "bytes": 157924
+    },
+    {
+      "id": "yonex-ezone-98-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "98",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98-2022.glb",
+      "bytes": 159984
+    },
+    {
+      "id": "yonex-ezone-98-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "98",
+      "colourway": "aqua-night-black",
+      "colourwayName": "Aqua Night Black",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98-2022--aqua-night-black.glb",
+      "bytes": 159912
     },
     {
       "id": "yonex-ezone-98-2025",
@@ -23505,7 +25365,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-2025.glb",
-      "bytes": 170508
+      "bytes": 169808
     },
     {
       "id": "yonex-ezone-98-2025",
@@ -23520,7 +25380,22 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-2025--espresso-brown.glb",
-      "bytes": 169264
+      "bytes": 168544
+    },
+    {
+      "id": "yonex-ezone-98-tour-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98 Tour",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "98 Tour",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98-tour-2022.glb",
+      "bytes": 159996
     },
     {
       "id": "yonex-ezone-98-tour-2025",
@@ -23535,7 +25410,7 @@
       "colourwayName": "Blast Blue",
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-tour-2025.glb",
-      "bytes": 170520
+      "bytes": 169816
     },
     {
       "id": "yonex-ezone-98-tour-2025",
@@ -23550,7 +25425,22 @@
       "colourwayName": "Espresso Brown",
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-tour-2025--espresso-brown.glb",
-      "bytes": 169276
+      "bytes": 168552
+    },
+    {
+      "id": "yonex-ezone-98-plus-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98+",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "98+",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98-plus-2022.glb",
+      "bytes": 160708
     },
     {
       "id": "yonex-ezone-98-plus-2025",
@@ -23565,7 +25455,52 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-98-plus-2025.glb",
-      "bytes": 170568
+      "bytes": 170004
+    },
+    {
+      "id": "yonex-ezone-98l-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98L",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "98L",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98l-2022.glb",
+      "bytes": 159988
+    },
+    {
+      "id": "yonex-ezone-98l-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98L",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "98L",
+      "colourway": null,
+      "colourwayName": "Blast Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98l-2025.glb",
+      "bytes": 169808
+    },
+    {
+      "id": "yonex-ezone-98l-2025",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE 98L",
+      "generation": "8th gen",
+      "year": 2025,
+      "variant": "98L",
+      "colourway": "espresso-brown",
+      "colourwayName": "Espresso Brown",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-98l-2025--espresso-brown.glb",
+      "bytes": 168544
     },
     {
       "id": "yonex-ezone-ace",
@@ -23581,6 +25516,21 @@
       "style": "realistic",
       "path": "realistic/yonex-ezone-ace.glb",
       "bytes": 34748
+    },
+    {
+      "id": "yonex-ezone-ace-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE Ace",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "Ace",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-ace-2022.glb",
+      "bytes": 158876
     },
     {
       "id": "yonex-ezone-alpha",
@@ -23628,6 +25578,36 @@
       "bytes": 34916
     },
     {
+      "id": "yonex-ezone-feel-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE Feel",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "Feel",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-feel-2022.glb",
+      "bytes": 158892
+    },
+    {
+      "id": "yonex-ezone-game-2022",
+      "brand": "Yonex",
+      "line": "EZONE",
+      "lineage": "yonex-ezone",
+      "model": "EZONE Game",
+      "generation": "7th gen",
+      "year": 2022,
+      "variant": "Game",
+      "colourway": null,
+      "colourwayName": "Sky Blue",
+      "style": "realistic",
+      "path": "realistic/yonex-ezone-game-2022.glb",
+      "bytes": 160316
+    },
+    {
       "id": "yonex-ezone-jr-25",
       "brand": "Yonex",
       "line": "EZONE",
@@ -23640,7 +25620,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-ezone-jr-25.glb",
-      "bytes": 169716
+      "bytes": 169092
     },
     {
       "id": "yonex-junior-25",
@@ -23655,7 +25635,7 @@
       "colourwayName": "Ocean Blue",
       "style": "realistic",
       "path": "realistic/yonex-junior-25.glb",
-      "bytes": 38184
+      "bytes": 127108
     },
     {
       "id": "yonex-muse-100-2026",
@@ -23670,7 +25650,7 @@
       "colourwayName": "Silver",
       "style": "realistic",
       "path": "realistic/yonex-muse-100-2026.glb",
-      "bytes": 33264
+      "bytes": 133196
     },
     {
       "id": "yonex-muse-100l-2026",
@@ -23685,7 +25665,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-muse-100l-2026.glb",
-      "bytes": 33264
+      "bytes": 133200
     },
     {
       "id": "yonex-muse-100sl-2026",
@@ -23700,7 +25680,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-muse-100sl-2026.glb",
-      "bytes": 33268
+      "bytes": 133200
     },
     {
       "id": "yonex-muse-107-2026",
@@ -23715,7 +25695,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-muse-107-2026.glb",
-      "bytes": 33188
+      "bytes": 133176
     },
     {
       "id": "yonex-muse-98-2026",
@@ -23730,7 +25710,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-muse-98-2026.glb",
-      "bytes": 33288
+      "bytes": 132064
     },
     {
       "id": "yonex-percept-100-2023",
@@ -23844,13 +25824,13 @@
       "lineage": "yonex-percept",
       "model": "Percept Game",
       "generation": "2023",
-      "year": 2023,
+      "year": 2025,
       "variant": "Game",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Navy",
       "style": "realistic",
       "path": "realistic/yonex-percept-game-2025.glb",
-      "bytes": 37840
+      "bytes": 128632
     },
     {
       "id": "yonex-vcore-100",
@@ -23862,10 +25842,10 @@
       "year": 2026,
       "variant": "100",
       "colourway": null,
-      "colourwayName": null,
+      "colourwayName": "Ruby Red",
       "style": "realistic",
       "path": "realistic/yonex-vcore-100.glb",
-      "bytes": 37956
+      "bytes": 146576
     },
     {
       "id": "yonex-vcore-100-plus-2026",
@@ -23880,7 +25860,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-vcore-100-plus-2026.glb",
-      "bytes": 37916
+      "bytes": 147220
     },
     {
       "id": "yonex-vcore-100d-2026",
@@ -23895,7 +25875,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-vcore-100d-2026.glb",
-      "bytes": 38056
+      "bytes": 148344
     },
     {
       "id": "yonex-vcore-100l-2026",
@@ -23910,7 +25890,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-vcore-100l-2026.glb",
-      "bytes": 37968
+      "bytes": 146588
     },
     {
       "id": "yonex-vcore-95-2026",
@@ -23925,7 +25905,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-vcore-95-2026.glb",
-      "bytes": 36916
+      "bytes": 145740
     },
     {
       "id": "yonex-vcore-98-2026",
@@ -23940,7 +25920,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-vcore-98-2026.glb",
-      "bytes": 37436
+      "bytes": 145612
     },
     {
       "id": "yonex-vcore-98-tour-2026",
@@ -23955,7 +25935,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-vcore-98-tour-2026.glb",
-      "bytes": 37448
+      "bytes": 145620
     },
     {
       "id": "yonex-vcore-98-plus-2026",
@@ -23970,7 +25950,52 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-vcore-98-plus-2026.glb",
-      "bytes": 37428
+      "bytes": 146264
+    },
+    {
+      "id": "yonex-vcore-98l-2026",
+      "brand": "Yonex",
+      "line": "VCORE",
+      "lineage": "yonex-vcore",
+      "model": "VCORE 98L",
+      "generation": "8th gen",
+      "year": 2026,
+      "variant": "98L",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/yonex-vcore-98l-2026.glb",
+      "bytes": 145612
+    },
+    {
+      "id": "yonex-vcore-25-junior-2026",
+      "brand": "Yonex",
+      "line": "VCORE",
+      "lineage": "yonex-vcore",
+      "model": "VCORE Junior 25",
+      "generation": "8th gen",
+      "year": 2026,
+      "variant": "Junior 25",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/yonex-vcore-25-junior-2026.glb",
+      "bytes": 145780
+    },
+    {
+      "id": "yonex-vcore-26-junior-2026",
+      "brand": "Yonex",
+      "line": "VCORE",
+      "lineage": "yonex-vcore",
+      "model": "VCORE Junior 26",
+      "generation": "8th gen",
+      "year": 2026,
+      "variant": "Junior 26",
+      "colourway": null,
+      "colourwayName": null,
+      "style": "realistic",
+      "path": "realistic/yonex-vcore-26-junior-2026.glb",
+      "bytes": 143936
     },
     {
       "id": "yonex-junior-17",
@@ -23985,7 +26010,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-junior-17.glb",
-      "bytes": 37852
+      "bytes": 111920
     },
     {
       "id": "yonex-junior-19",
@@ -24000,7 +26025,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-junior-19.glb",
-      "bytes": 38056
+      "bytes": 117124
     },
     {
       "id": "yonex-junior-21",
@@ -24015,7 +26040,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-junior-21.glb",
-      "bytes": 38008
+      "bytes": 121632
     },
     {
       "id": "yonex-junior-23",
@@ -24030,7 +26055,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-junior-23.glb",
-      "bytes": 38252
+      "bytes": 125300
     },
     {
       "id": "yonex-junior-26",
@@ -24045,7 +26070,7 @@
       "colourwayName": null,
       "style": "realistic",
       "path": "realistic/yonex-junior-26.glb",
-      "bytes": 38324
+      "bytes": 129916
     }
   ],
   "placeholders": [
@@ -24486,38 +26511,6 @@
       "researched": "2026-11-20"
     },
     {
-      "id": "babolat-boost-wimbledon-2026",
-      "brand": "Babolat",
-      "line": "Boost Drive",
-      "model": "Boost Wimbledon",
-      "generation": null,
-      "releaseYear": 2026,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 105,
-        "lengthIn": 27,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": [
-          23,
-          26,
-          23
-        ],
-        "unstrungWeightG": 260,
-        "balanceMm": 345
-      },
-      "colourway": "White/Ivory",
-      "sources": [
-        "https://www.babolat.com/us/boost-wimbledon-2026-strung/121270.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
       "id": "babolat-drive-junior-23",
       "brand": "Babolat",
       "line": "Drive",
@@ -24540,72 +26533,6 @@
       "sources": [
         "https://web.archive.org/web/20230130100911/https://www.tennis-warehouse.com/Babolat_Drive_23_Junior/descpageRCBAB-BRD23J.html",
         "https://web.archive.org/web/20230130094634/https://www.tennis-warehouse.com/Babolatracquets.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "babolat-evo-aero-lite-pink-2026",
-      "brand": "Babolat",
-      "line": "Evo Aero",
-      "model": "Evo Aero Lite Pink",
-      "generation": "Gen2",
-      "releaseYear": 2026,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 102,
-        "lengthIn": 27,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": [
-          23,
-          26,
-          23
-        ],
-        "unstrungWeightG": 260,
-        "balanceMm": 325
-      },
-      "colourway": "Grey/Raspberry Pink",
-      "sources": [
-        "https://www.tennis-warehouse.com/Babolat_Evo_Aero_Lite_Pink_2026/descpageRCBAB-BEALPR.html",
-        "https://www.babolat.com/us/evo-aero-lite-pink-gen2-strung/102565.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "babolat-evo-aero-pink-2026",
-      "brand": "Babolat",
-      "line": "Evo Aero",
-      "model": "Evo Aero Pink",
-      "generation": "Gen2",
-      "releaseYear": null,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 102,
-        "lengthIn": 27,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": [
-          23,
-          26,
-          23
-        ],
-        "unstrungWeightG": 275,
-        "balanceMm": 320
-      },
-      "colourway": "Grey/Raspberry Pink",
-      "sources": [
-        "https://www.babolat.com/gb/evo-aero-pink-gen2-strung/102563.html",
-        "https://www.babolat.com/gb/tennis/racquets/adults.html"
       ],
       "researched": "2026-11-20"
     },
@@ -24645,39 +26572,6 @@
       "researched": "2026-11-20"
     },
     {
-      "id": "babolat-pure-drive-spectra-edition-2026",
-      "brand": "Babolat",
-      "line": "Pure Drive",
-      "model": "Pure Drive Spectra Edition",
-      "generation": "Gen11",
-      "releaseYear": null,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 100,
-        "lengthIn": 27,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": [
-          23,
-          26,
-          23
-        ],
-        "unstrungWeightG": 300,
-        "balanceMm": 320
-      },
-      "colourway": "Iridescent/Black",
-      "sources": [
-        "https://www.babolat.com/us/pure-drive-gen11-spectra-edition-unstrung/101584.html",
-        "https://www.babolat.com/us/tennis/racquets/adults.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
       "id": "babolat-pure-drive-team-2018",
       "brand": "Babolat",
       "line": "Pure Drive",
@@ -24708,38 +26602,6 @@
         "https://web.archive.org/web/20230130101046/https://www.tennis-warehouse.com/Babolat_Pure_Drive_Team/descpageRCBAB-BTPD.html",
         "https://web.archive.org/web/20230130094634/https://www.tennis-warehouse.com/Babolatracquets.html",
         "https://mijnracket.nl/en/blogs/news/babolat-pure-drive-20172018-nieuwe-pure-drive"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "babolat-pure-drive-team-spectra-edition-2026",
-      "brand": "Babolat",
-      "line": "Pure Drive",
-      "model": "Pure Drive Team Spectra Edition",
-      "generation": "Gen11",
-      "releaseYear": null,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 100,
-        "lengthIn": 27,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": [
-          23,
-          26,
-          23
-        ],
-        "unstrungWeightG": 285,
-        "balanceMm": 320
-      },
-      "colourway": "Iridescent/Black",
-      "sources": [
-        "https://www.babolat.com/gb/pure-drive-team-gen11-spectra-edition-unstrung/101585.html"
       ],
       "researched": "2026-11-20"
     },
@@ -24801,39 +26663,6 @@
         "https://web.archive.org/web/20220928190311/https://www.tennisexpress.com/babolat-2018-pure-drive-tour-tennis-racquet-58094",
         "https://web.archive.org/web/20230130094634/https://www.tennis-warehouse.com/Babolatracquets.html",
         "https://mijnracket.nl/en/blogs/news/babolat-pure-drive-20172018-nieuwe-pure-drive"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "babolat-pure-drive-wimbledon-2026",
-      "brand": "Babolat",
-      "line": "Pure Drive",
-      "model": "Pure Drive Wimbledon",
-      "generation": "Gen11",
-      "releaseYear": 2026,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 100,
-        "lengthIn": 27,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": [
-          23,
-          26,
-          23
-        ],
-        "unstrungWeightG": 300,
-        "balanceMm": 320
-      },
-      "colourway": "White/Black",
-      "sources": [
-        "https://www.babolat.com/gb/pure-drive-wimbledon-2026-unstrung/101566.html",
-        "https://www.babolat.com/gb/tennis/racquets/adults.html"
       ],
       "researched": "2026-11-20"
     },
@@ -25070,87 +26899,6 @@
       "colourway": "Black/White",
       "sources": [
         "https://www.tennis-warehouse.com/Head_Graphene_XT_Speed_S/descpageRCHEAD-GXSS.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "head-gravity-mp-xl",
-      "brand": "Head",
-      "line": "Gravity",
-      "model": "Gravity MP XL",
-      "generation": "2025",
-      "releaseYear": null,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": null,
-        "lengthIn": null,
-        "stringPattern": null,
-        "beamMm": null,
-        "unstrungWeightG": null,
-        "balanceMm": null
-      },
-      "colourway": null,
-      "sources": [
-        "https://www.tennis-warehouse.com/Head_Tennis_Racquets/catpage-HEADRACS.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "head-ig-speed-junior-25-2026",
-      "brand": "Head",
-      "line": "Speed",
-      "model": "IG Speed Junior 25",
-      "generation": "2026",
-      "releaseYear": 2026,
-      "category": "junior",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 100,
-        "lengthIn": 25,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": null,
-        "unstrungWeightG": null,
-        "balanceMm": null
-      },
-      "colourway": null,
-      "sources": [
-        "https://www.tennis-warehouse.com/Head_IG_Speed_25_Junior_Racquet/descpageRCHEAD-HIGSP25.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "head-ig-speed-junior-26-2026",
-      "brand": "Head",
-      "line": "Speed",
-      "model": "IG Speed Junior 26",
-      "generation": "2026",
-      "releaseYear": 2026,
-      "category": "junior",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": 100,
-        "lengthIn": 26,
-        "stringPattern": [
-          16,
-          19
-        ],
-        "beamMm": null,
-        "unstrungWeightG": null,
-        "balanceMm": null
-      },
-      "colourway": null,
-      "sources": [
-        "https://www.tennis-warehouse.com/Head_IG_Speed_26_Junior_Racquet/descpageRCHEAD-HIGSP26.html"
       ],
       "researched": "2026-11-20"
     },
@@ -25607,56 +27355,6 @@
       "colourway": "Red/Orange",
       "sources": [
         "https://www.tennis-warehouse.com/Wilson_US_Open_21_Junior/descpageRCWILSON-WSB21.html"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "yonex-vcore-26-junior-2026",
-      "brand": "Yonex",
-      "line": "VCORE",
-      "model": "VCORE 26 (strung)",
-      "generation": null,
-      "releaseYear": null,
-      "category": "junior",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": null,
-        "lengthIn": 26,
-        "stringPattern": null,
-        "beamMm": null,
-        "unstrungWeightG": null,
-        "balanceMm": null
-      },
-      "colourway": null,
-      "sources": [
-        "https://www.yonex.co.uk/pages/vcore"
-      ],
-      "researched": "2026-11-20"
-    },
-    {
-      "id": "yonex-vcore-98l-2026",
-      "brand": "Yonex",
-      "line": "VCORE",
-      "model": "VCORE 98L",
-      "generation": "8th gen",
-      "releaseYear": 2026,
-      "category": "adult",
-      "onSaleIn": [
-        2026
-      ],
-      "specs": {
-        "headSizeSqIn": null,
-        "lengthIn": null,
-        "stringPattern": null,
-        "beamMm": null,
-        "unstrungWeightG": null,
-        "balanceMm": null
-      },
-      "colourway": null,
-      "sources": [
-        "https://www.yonex.co.uk/pages/vcore"
       ],
       "researched": "2026-11-20"
     }

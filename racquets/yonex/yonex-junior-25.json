@@ -19,6 +19,7 @@
     ]
   },
   "geometry": {
+    "detail": "fine",
     "head": {
       "shape": "isometric",
       "aspect": 1.35

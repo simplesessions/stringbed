@@ -33,7 +33,8 @@
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#d8721f",
@@ -43,6 +44,24 @@
         "from": 0.665,
         "to": 1,
         "color": "#2b2e33"
+      },
+      {
+        "from": 0.67,
+        "to": 1,
+        "color": "#111317",
+        "blend": 0.16,
+        "faces": [
+          "inner"
+        ]
+      },
+      {
+        "from": 0.24,
+        "to": 0.261,
+        "color": "#16171b",
+        "faces": [
+          "outer"
+        ],
+        "side": "left"
       }
     ]
   },
@@ -110,6 +129,24 @@
             "to": 1,
             "color": "#f50d55",
             "blend": 0.04
+          },
+          {
+            "from": 0.67,
+            "to": 1,
+            "color": "#111317",
+            "blend": 0.16,
+            "faces": [
+              "inner"
+            ]
+          },
+          {
+            "from": 0.24,
+            "to": 0.261,
+            "color": "#16171b",
+            "faces": [
+              "outer"
+            ],
+            "side": "left"
           }
         ]
       },

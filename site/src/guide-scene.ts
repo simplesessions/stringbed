@@ -129,6 +129,9 @@ export class GuideScene implements Overlay {
   readonly node = new Group();
   readonly hides = ['strings_mains', 'strings_crosses'];
   private readonly frameParts: Mesh[] = [];
+  // The frame proxies stay in racquet coordinates even when the machine turns.
+  // Only fixed holes, clamp positions and mount points query these rays.
+  private readonly frameHits = new Map<string, readonly number[]>();
   private readonly centre: Vector3;
   private readonly stock: { color: string; finish: 'satin' };
   /** The stock strings, for a step shown with none chosen. */
@@ -215,9 +218,14 @@ export class GuideScene implements Overlay {
   }
 
   /** The frame's surfaces along a ray, nearest first, within `far`. */
-  private hits(origin: Vector3, dir: Vector3, far: number): number[] {
+  private hits(origin: Vector3, dir: Vector3, far: number): readonly number[] {
+    const key = `${origin.x},${origin.y},${origin.z}/${dir.x},${dir.y},${dir.z}/${far}`;
+    const cached = this.frameHits.get(key);
+    if (cached) return cached;
     const ray = new Raycaster(origin, dir.clone().normalize(), 0, far);
-    return ray.intersectObjects(this.frameParts, false).map((h) => h.distance).sort((a, b) => a - b);
+    const distances = ray.intersectObjects(this.frameParts, false).map((h) => h.distance);
+    this.frameHits.set(key, distances);
+    return distances;
   }
 
   /** Just outside the frame where a string through this point would leave it, heading `dir`. */
@@ -915,6 +923,7 @@ export class GuideScene implements Overlay {
 
   dispose(): void {
     this.clear();
+    this.frameHits.clear();
     this.onBeat = null;
     this.onFrame = null;
     this.stand(null);

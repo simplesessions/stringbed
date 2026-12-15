@@ -863,6 +863,31 @@
           "by": "maker"
         }
       }
+    },
+    {
+      "id": "yonex-ezone-98l-2025",
+      "model": "EZONE 98L",
+      "label": "98L",
+      "inheritColourways": true,
+      "specs": {
+        "headSizeSqIn": 98,
+        "lengthIn": 27,
+        "stringPattern": [
+          16,
+          19
+        ],
+        "beamMm": [
+          23.8,
+          24.5,
+          19.5
+        ],
+        "unstrungWeightG": 285,
+        "balanceMm": 330
+      },
+      "sources": [
+        "https://www.yonex.com/tennis/racquets/ezone/ez98l",
+        "https://www.yonex.com/media/wysiwyg/Tennis_Catalog_2025_1.pdf#page=9"
+      ]
     }
   ],
   "variantLabel": "100",

@@ -20,20 +20,21 @@
   },
   "geometry": {
     "head": {
-      "shape": "oval",
-      "aspect": 1.3
+      "shape": "teardrop",
+      "aspect": 1.29
     },
     "beam": {
       "profile": "ellipse"
     },
     "throat": {
-      "style": "open-v",
+      "style": "arched-v",
       "bridge": "curved"
     },
     "features": [],
     "handle": {
       "elongationMm": 2.8
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#15181c",
@@ -44,8 +45,7 @@
         "to": 0.404,
         "color": "#1f97a8",
         "faces": [
-          "front",
-          "back"
+          "front"
         ],
         "side": "left"
       },
@@ -54,12 +54,48 @@
         "to": 0.657,
         "color": "#1f97a8",
         "faces": [
-          "front",
+          "front"
+        ],
+        "side": "right"
+      },
+      {
+        "from": 0.163,
+        "to": 0.404,
+        "color": "#1f97a8",
+        "faces": [
           "back"
         ],
         "side": "right"
+      },
+      {
+        "from": 0.215,
+        "to": 0.657,
+        "color": "#1f97a8",
+        "faces": [
+          "back"
+        ],
+        "side": "left"
+      },
+      {
+        "from": 0.33,
+        "to": 0.71,
+        "color": "#15616f",
+        "blend": 0.13,
+        "faces": [
+          "inner"
+        ]
+      },
+      {
+        "from": 0.51,
+        "to": 0.85,
+        "color": "#234046",
+        "blend": 0.14,
+        "faces": [
+          "outer"
+        ]
       }
-    ]
+    ],
+    "metallic": 0.27
   },
   "parts": {
     "grip": {
@@ -117,8 +153,7 @@
             "to": 0.366,
             "color": "#2aa0b8",
             "faces": [
-              "front",
-              "back"
+              "front"
             ],
             "side": "left"
           },
@@ -127,12 +162,48 @@
             "to": 0.633,
             "color": "#2aa0b8",
             "faces": [
-              "front",
+              "front"
+            ],
+            "side": "right"
+          },
+          {
+            "from": 0.161,
+            "to": 0.366,
+            "color": "#2aa0b8",
+            "faces": [
               "back"
             ],
             "side": "right"
+          },
+          {
+            "from": 0.21,
+            "to": 0.633,
+            "color": "#2aa0b8",
+            "faces": [
+              "back"
+            ],
+            "side": "left"
+          },
+          {
+            "from": 0.33,
+            "to": 0.71,
+            "color": "#15616f",
+            "blend": 0.13,
+            "faces": [
+              "inner"
+            ]
+          },
+          {
+            "from": 0.51,
+            "to": 0.85,
+            "color": "#234046",
+            "blend": 0.14,
+            "faces": [
+              "outer"
+            ]
           }
-        ]
+        ],
+        "metallic": 0.27
       },
       "parts": {
         "grip": {
@@ -224,6 +295,28 @@
       },
       "sources": [
         "https://www.tennis-warehouse.com/Head_Gravity_MP_L_2025/descpageRCHEAD-HGMLPG.html"
+      ]
+    },
+    {
+      "id": "head-gravity-mp-xl",
+      "label": "MP XL",
+      "model": "Gravity MP XL",
+      "specs": {
+        "headSizeSqIn": 100,
+        "lengthIn": 27.5,
+        "stringPattern": [
+          16,
+          20
+        ],
+        "beamMm": [
+          22,
+          22,
+          22
+        ]
+      },
+      "sources": [
+        "https://www.padelwarehouse.com/learning_center/racquet_reviews/HGMPXLreview.html",
+        "https://www.tennis-warehouse.com/Head_Tennis_Racquets/catpage-HEADRACS.html"
       ]
     }
   ]

@@ -30,13 +30,14 @@
       "profile": "aero"
     },
     "throat": {
-      "style": "open-v",
+      "style": "swept-v",
       "bridge": "curved"
     },
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#3a3f45",
@@ -52,8 +53,18 @@
         "to": 0.383,
         "color": "#a8f03c",
         "bridge": false
+      },
+      {
+        "from": 0.595,
+        "to": 1,
+        "color": "#57595e",
+        "blend": 0.18,
+        "faces": [
+          "inner"
+        ]
       }
-    ]
+    ],
+    "metallic": 0.14
   },
   "parts": {
     "grip": {
@@ -111,8 +122,18 @@
             "faces": [
               "inner"
             ]
+          },
+          {
+            "from": 0.595,
+            "to": 1,
+            "color": "#57595e",
+            "blend": 0.18,
+            "faces": [
+              "inner"
+            ]
           }
-        ]
+        ],
+        "metallic": 0.14
       },
       "parts": {
         "grip": {

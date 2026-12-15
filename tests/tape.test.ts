@@ -62,7 +62,7 @@ test.each([PURE_AERO, 'yonex-ezone-100', O_PORT, JUNIOR])('%s: hoop tape at 12, 
 });
 
 test('every racquet takes side tape at 60 and 150 mm on both sides', async () => {
-  expect(catalog.racquets).toHaveLength(358);
+  expect(catalog.racquets).toHaveLength(382);
   for (const r of catalog.racquets) {
     const { root, beds } = await open(r.id);
     for (const zone of ['l', 'r'] as const) for (const at of [60, 150]) {

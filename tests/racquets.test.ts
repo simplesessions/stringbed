@@ -4,9 +4,9 @@ import { lineageOf, loadAllSpecs } from '../src/core/spec';
 const specs = loadAllSpecs();
 
 test('every spec parses and ids are unique', () => {
-  // 87 frame families (one per generation); 271 more are their variants (other sizes).
-  expect(specs.length).toBe(358);
-  expect(specs.filter((s) => !s.variantOf)).toHaveLength(87);
+  // 88 frame families (one per generation); 294 more are their variants (other sizes).
+  expect(specs.length).toBe(382);
+  expect(specs.filter((s) => !s.variantOf)).toHaveLength(88);
   expect(new Set(specs.map((s) => s.id)).size).toBe(specs.length);
 });
 test('a variant never carries another generation (sizes of one frame only)', () => {

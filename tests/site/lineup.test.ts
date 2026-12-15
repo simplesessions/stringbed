@@ -41,8 +41,8 @@ test("a racquet's own colourways are listed on its row", () => {
 });
 
 test('a version in one colour lists no colours', () => {
-  const team = lineupOf(catalog, get('babolat-pure-drive-100')).adult.find((v) => v.racquet.variantLabel === 'Team')!;
-  expect(team.colours).toEqual([]);
+  const lite = lineupOf(catalog, get('babolat-pure-drive-100')).adult.find((v) => v.racquet.variantLabel === 'Lite')!;
+  expect(lite.colours).toEqual([]);
 });
 
 test('every variant of every family is reachable from its line-up exactly once', () => {
@@ -125,11 +125,22 @@ test('a step into another brand says so', () => {
   expect(stepName(get('babolat-pure-aero-rafa-2023'), 'Babolat')).toBe('Pure Aero Rafa');
 });
 
-test('the eight Espresso Brown sizes offer Blast Blue and their own brown model', () => {
+test('the nine Espresso Brown sizes offer Blast Blue and their own brown model', () => {
   const sizes = lineupOf(catalog, get('yonex-ezone-100')).adult.filter(v => v.colours.some(c => c.colourway === 'espresso-brown'));
-  expect(labels(sizes).sort()).toEqual(['100', '100 SL', '100L', '105', '110', '115', '98', '98 Tour']);
+  expect(labels(sizes).sort()).toEqual(['100', '100 SL', '100L', '105', '110', '115', '98', '98 Tour', '98L']);
   for (const v of sizes) {
     expect(v.colours.map(c => c.name)).toEqual(['Blast Blue', 'Espresso Brown']);
     expect(v.racquet.colourways?.[0].assets.realistic.path).toBe(`realistic/${v.racquet.id}--espresso-brown.glb`);
   }
+});
+
+test('seventh generation EZONE keeps its own beams, juniors and three night finishes', () => {
+  const e7 = get('yonex-ezone-100-2022');
+  const { adult, junior } = lineupOf(catalog, e7);
+  expect(e7.lineage).toBe(get('yonex-ezone-100').lineage);
+  expect(e7.generation).toBe('7th gen');
+  expect(e7.specs.beamMm).toEqual([23.8, 26.5, 22.5]);
+  expect(adult).toHaveLength(13);
+  expect(labels(junior)).toEqual(['Junior 25', 'Junior 26']);
+  expect(labels(adult.filter(v => v.colours.some(c => c.colourway === 'aqua-night-black'))).sort()).toEqual(['100', '100L', '98']);
 });

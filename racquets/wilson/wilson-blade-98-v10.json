@@ -34,7 +34,8 @@
     "features": [],
     "handle": {
       "elongationMm": 3.9
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#2e8c66",
@@ -50,8 +51,37 @@
         "to": 0.333,
         "color": "#ea4436",
         "side": "right"
+      },
+      {
+        "from": 0.21,
+        "to": 0.69,
+        "color": "#22ac6c",
+        "blend": 0.18,
+        "faces": [
+          "outer"
+        ]
+      },
+      {
+        "from": 0.54,
+        "to": 1,
+        "color": "#10593e",
+        "blend": 0.33,
+        "faces": [
+          "inner"
+        ]
+      },
+      {
+        "from": 0.56,
+        "to": 1,
+        "color": "#287554",
+        "blend": 0.21,
+        "faces": [
+          "front",
+          "back"
+        ]
       }
-    ]
+    ],
+    "metallic": 0.35
   },
   "parts": {
     "grip": {
@@ -117,7 +147,8 @@
         "features": [],
         "handle": {
           "elongationMm": 3.9
-        }
+        },
+        "detail": "fine"
       },
       "paint": {
         "base": "#1f7a46",
@@ -128,8 +159,37 @@
             "to": 0.337,
             "color": "#f0523a",
             "side": "right"
+          },
+          {
+            "from": 0.21,
+            "to": 0.69,
+            "color": "#22ac6c",
+            "blend": 0.18,
+            "faces": [
+              "outer"
+            ]
+          },
+          {
+            "from": 0.54,
+            "to": 1,
+            "color": "#10593e",
+            "blend": 0.33,
+            "faces": [
+              "inner"
+            ]
+          },
+          {
+            "from": 0.56,
+            "to": 1,
+            "color": "#287554",
+            "blend": 0.21,
+            "faces": [
+              "front",
+              "back"
+            ]
           }
-        ]
+        ],
+        "metallic": 0.35
       },
       "parts": {
         "grip": {

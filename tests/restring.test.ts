@@ -16,7 +16,7 @@ const state = (m: Mesh) => ({ geometry: m.geometry, material: m.material, positi
 const snap = (root: Object3D) => parts.map((n) => { part(root, n).updateMatrix(); return state(part(root, n)); });
 
 test('every published file gives back its string pattern', async () => {
-  expect(catalog.files).toHaveLength(371);
+  expect(catalog.files).toHaveLength(405);
   const pattern = new Map(catalog.racquets.map((r) => [r.id, r.specs.stringPattern]));
   for (const f of catalog.files) {
     const beds = bedLines(await load(f.path))!;

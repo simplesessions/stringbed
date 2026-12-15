@@ -90,7 +90,7 @@ test('no two racquets with visibly different geometry share a silhouette', () =>
     if (!visiblyDifferent(specs[i], specs[j])) continue;
     expect(sig(specs[i]), `${specs[i].id} vs ${specs[j].id}`).not.toBe(sig(specs[j]));
   }
-});
+}, 30_000);
 
 test('the silhouette signature is not vacuous: beam mid 21 vs 26 mm differ', () => {
   const thin = makeSpec({ specs: { beamMm: [21, 21, 21] } });

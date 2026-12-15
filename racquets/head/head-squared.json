@@ -33,7 +33,8 @@
     "features": [],
     "handle": {
       "elongationMm": 2.8
-    }
+    },
+    "detail": "fine"
   },
   "paint": {
     "base": "#b5b6bd",
@@ -44,8 +45,30 @@
         "to": 0.83,
         "color": "#3a3f45",
         "side": "right"
+      },
+      {
+        "from": 0.375,
+        "to": 0.675,
+        "color": "#b09d91",
+        "blend": 0.14,
+        "faces": [
+          "inner"
+        ],
+        "side": "left"
+      },
+      {
+        "from": 0.66,
+        "to": 1,
+        "color": "#d6cdc5",
+        "blend": 0.17,
+        "faces": [
+          "front",
+          "back"
+        ],
+        "side": "left"
       }
-    ]
+    ],
+    "metallic": 0.35
   },
   "parts": {
     "grip": {
